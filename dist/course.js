@@ -1,13 +1,16 @@
-// First option in source is the key. Display order is randomized in the app.
+import {extensions, practiceTopics} from './practice.js'
+import {papers} from './papers.js'
+import {prompts} from './prompts.js'
+// Short multiple-choice items use the first option as the key. The full papers store explicit answer indices.
 export const skills = {
   vocab: {label:'Vocabulary', hint:'Choose the word or phrase that best fits the Danish context.'},
   build: {label:'Sentence building', hint:'Select the chunks in order. The first chunk is fixed. Select a placed chunk to return it.'},
-  read: {label:'Reading', hint:'Read the passage and choose the answer supported by the text.'},
+  read: {label:'Reading', hint:'Find details, select missing sentences or supply one word in context.'},
   write: {label:'Timed writing', hint:'Choose a task, set your practice time and review your draft against the checklist.'}
 }
 export const sets = [], bank = {}
 function add(skill,id,name,intro,rows,passage=''){
- const ids=rows.map((row,i)=>{
+ const ids=[...rows,...(extensions[id]||[])].map((row,i)=>{
   const key=id+'-'+i
   let [prompt,a,b,c,tip]=row
   if(skill==='build'){
@@ -150,6 +153,35 @@ De fleste ville gerne prøve en ret uden kød. [2] For at holde prisen nede valg
 Den første onsdag solgte kantinen 30 portioner. [3] Salget var altså fordoblet på en uge.
 
 Efter en måned besluttede køkkenet at beholde retten. [4] De andre dage kan man stadig vælge mellem de sædvanlige retter.`)
+for(const group of practiceTopics) add(...group)
+
+const formats = ['Vælg et ord eller udtryk','Find den manglende sætning','Skriv ét ord','Læs en kort tekst']
+const instructions = ['Choose from four options for each gap.','Choose the sentence that fits both sides of each gap. Two sentences are extra.','Supply one word per gap. Other natural answers may be possible.','Read six different everyday messages. Watch for conditions and exceptions.']
+export const readingRuns = []
+for(const [p,sections] of papers.entries()){
+ const run={name:'Læseprøve '+(p+1),ids:[]}
+ sections.forEach(({key,name,passage='',items},part)=>{
+  let ids=items.map((item,k)=>{
+   const id=key+'-'+k, n=k+1
+   const q={id,set:key,skill:'read',part:part+1,gap:n,prompt:formats[part]+' til ['+n+']'}
+   if(part===2){
+    const [accepted,tip]=item
+    Object.assign(q,{typed:true,answer:accepted[0],accepted,tip})
+   }else if(part===3){
+    const [heading,text,options,index,tip]=item
+    Object.assign(q,{prompt:'Hvad er rigtigt?',heading,passage:text,options,answer:options[index],tip})
+   }else{
+    const [options,index,tip]=item
+    Object.assign(q,{options,answer:options[index],tip})
+   }
+   bank[id]=q
+   return id
+  })
+  sets.push({id:key,skill:'read',name:run.name+' · '+(part+1)+'. '+name,passage,ids,intro:instructions[part]})
+  run.ids.push(...ids)
+ })
+ readingRuns.push(run)
+}
 export const tasks = {
  w1a:['En ny studiecafé','Din klasse vil åbne en studiecafé på skolen. Skriv tre forslag til elevrådet i punktform.', ['Hvornår skal studiecaféen være åben?', 'Hvilke fag skal man kunne få hjælp til?', 'Hvordan kan I få flere elever til at komme?']],
  w1b:['En fælles frokost','På fredag skal dit hold spise frokost sammen i kantinen. Skriv tre punkter til klassens opslagstavle.', ['Hvilken ret tager du med?', 'Hvad skal de andre huske at tage med?', 'Hvordan kan I undgå madspild?']],
@@ -158,10 +190,19 @@ export const tasks = {
  w2b:['Et år før studiet','Hej! Jeg bliver student til sommer. Jeg overvejer at tage et sabbatår, men jeg er også blevet tilbudt en plads på en uddannelse i Aarhus. Jeg har brug for dit råd.\nKh.\nMads',['Hvad gjorde du selv, da du var færdig med skolen?', 'Hvad kan jeg bruge et sabbatår til?', 'Hvad synes du, jeg skal vælge, og hvorfor?'],'Mads'],
  w2c:['En grøn aften','Hej! Min klasse holder en fest på skolen fredag den 22. januar kl. 18. Vi vil servere et måltid helt uden animalske produkter. Jeg håber, du kan hjælpe!\nHilsen\nAmina',['Kan du være med til festen, og hvorfor eller hvorfor ikke?', 'Hvilken plantebaseret ret vil du foreslå?', 'Hvordan kan vi få flere til at prøve den nye mad?'],'Amina']
 }
+for(const task of prompts){
+ const {id,form,name,body,questions,person}=task
+ const type=person?1:2, min=person?125:100
+ const title='Opgave '+type+' · '+name
+ tasks[id]=[name,body,questions,person]
+ bank[id]={id,set:id,skill:'write',form,type,title,body,questions,person,min,article:!person}
+ sets.push({id,skill:'write',name:title,intro:form+' · At least '+min+' words',ids:[id]})
+}
 for(const [id,[name,body,questions,person]] of Object.entries(tasks)){
- const type=person?2:1, title='Opgave '+type+' · '+name
- bank[id]={id,set:id,skill:'write',type,title,body,questions,person}
- sets.push({id,skill:'write',name:title,intro:type===1?'Bullet points only · 3 prompts':'Email · At least 90 words',ids:[id]})
+ if(bank[id])continue
+ const type=person?2:1, title='Warm-up · '+name
+ bank[id]={id,set:id,skill:'write',type,title,body,questions,person,legacy:true,bullets:!person,min:person?90:0,form:person?'Email':'Notes'}
+ sets.push({id,skill:'write',name:title,intro:type===1?'Planning practice · 3 bullet points':'Short email · At least 90 words',ids:[id]})
 }
 export const topics=Object.fromEntries(sets.map(t=>[t.id,t]))
 export const graded=Object.keys(bank).filter(k=>bank[k].skill!=='write')
@@ -209,3 +250,5 @@ Måske kan vi give eleverne en lille smagsprøve i kantinen dagen før festen. S
 Vi ses
 Alket`,'This answer keeps the time and place unchanged, includes a reason for accepting, suggests a fully plant-based meal and explains how a tasting might encourage others.']
 }
+
+for(const {id,sample,tip} of prompts) models[id]=[sample,tip]

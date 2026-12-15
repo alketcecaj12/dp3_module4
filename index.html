@@ -252,6 +252,32 @@ input[type=checkbox]{width:19px;height:19px;accent-color:#217962;margin:3px 0 0;
 @media(max-width:590px){.writehead.editable:has([data-action=timer]):not(:has(input)) .timing{width:auto}.writehead .back{font-size:.87rem}.writehead.editable .timing .small{padding-inline:10px}}
 
 @media(max-width:355px){.head nav a svg{display:none}.badge{padding-inline:4px}.day b{width:26px;height:26px}.week .panel{padding:15px}.card{padding:11px 9px}.card .count{font-size:.77rem}.card h3{font-size:.88rem}}
+/* Extended reading and speaking practice */
+.moreTopics summary{padding:18px 22px;color:var(--ink);border-top:1px solid var(--line);font-size:.98rem}
+.moreTopics summary:hover,.oralink:hover{background:var(--tint)}
+.oralink{display:flex;align-items:center;gap:12px}
+.oralink small{display:block;color:var(--muted);margin-top:3px}
+.runners,.oral{margin:22px 0}
+.runs,.letters,.topicpair{display:flex;gap:10px;flex-wrap:wrap}
+.runners .note,.oral .note{margin:10px 0 18px}
+.reader mark{border-radius:5px;background:#ffe5a0;padding:1px 5px;color:var(--ink);font-weight:700}
+#answerWord{margin:10px 0;width:100%;padding:12px 14px;border:1px solid #adbdc9;border-radius:10px;background:white;font-size:1.15rem}
+.letters button{min-width:45px;font-size:1.05rem}
+.breakdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px auto}
+.breakdown div{background:var(--tint);padding:12px;border-radius:11px;font-size:.95rem}
+.breakdown strong{display:block;margin-top:3px}
+.oral .between{flex-wrap:wrap}
+.oral .between+h2{margin-top:20px}
+.picker{flex:1 1 270px;min-width:0;font-weight:600}
+.picker select{width:100%;margin-top:6px;min-height:44px;text-overflow:ellipsis}
+.spoken{background:#edf4fc;border-radius:12px;line-height:1.55;padding:20px;margin:20px 0;font-size:1.22rem}
+.oral ul{padding-left:22px;line-height:1.8}
+@media(max-width:760px){.breakdown{grid-template-columns:repeat(2,1fr)}.lower:has(#topicRows) .week{display:contents}.lower:has(#topicRows) .oralink{grid-row:1;margin:0}.lower:has(#topicRows) .week h2{margin-bottom:-20px}.lower:has(#topicRows) .week .panel:not(.oralink){margin-top:0}}
+
+.solved{font-weight:600;color:#137256}
+.snippet{display:none}
+@media(min-width:761px) and (min-height:730px){.reader:has(mark)+.question:not(:has(.choice:nth-child(5))){position:sticky;top:15px}}
+@media(max-width:760px){.snippet{display:block}.reader .whole{display:none}.snippet details{margin-top:14px}.question,.reader{min-width:0;overflow-wrap:anywhere}}
 </style>
 
 </head>
@@ -274,16 +300,1618 @@ function changeUrl(method,hash){
     else location.hash=hash
   }
 }
-// First option in source is the key. Display order is randomized in the app.
+// Original DU3 practice. The array order is part of the saved question IDs.
+const extensions = {
+  "small": [
+    [
+      "Du vil dæmpe et forslag. “Vi kunne ___ tage en kop kaffe, hvis du har tid.”",
+      "måske",
+      "aldrig",
+      "derfor",
+      "Måske softens the invitation. It leaves the other person free to decide."
+    ],
+    [
+      "“Vi har jo allerede betalt.” Hvad viser jo her?",
+      "Taleren minder om noget, begge ved.",
+      "Taleren lover at betale i morgen.",
+      "Taleren er i tvivl om beløbet.",
+      "Jo treats the payment as shared knowledge. Already is expressed by allerede."
+    ],
+    [
+      "“Du må hellere ringe nu.” Hvad gør taleren?",
+      "Giver et råd",
+      "Fortæller om sin hobby",
+      "Forbyder et opkald",
+      "Må hellere means had better. The speaker is recommending an action."
+    ],
+    [
+      "“Det var altså ikke mig!” Hvad bruges altså til her?",
+      "At understrege en protest",
+      "At angive et tidspunkt",
+      "At præsentere to muligheder",
+      "Here altså makes the denial stronger. In other contexts it can introduce a conclusion."
+    ]
+  ],
+  "pairs": [
+    [
+      "Ordningen skal leve ___ til de nye krav.",
+      "op",
+      "ud",
+      "ned",
+      "Leve op til means to meet a requirement or expectation."
+    ],
+    [
+      "Om vi kan holde festen ude, afhænger ___ vejret.",
+      "af",
+      "med",
+      "til",
+      "Afhænge af means to depend on. The whole opening clause is the subject."
+    ],
+    [
+      "Forældrene sørger ___, at alle får en plads.",
+      "for",
+      "på",
+      "efter",
+      "Sørge for, at means to make sure that something happens."
+    ],
+    [
+      "Alle har ret ___ at sige deres mening.",
+      "til",
+      "om",
+      "ved",
+      "Have ret til expresses a right. Follow it with a noun or an infinitive."
+    ]
+  ],
+  "school": [
+    [
+      "Læreren giver eleverne forskellige opgaver, så de passer til deres niveau. Hvad kaldes det?",
+      "Differentieret undervisning",
+      "Udenadslære",
+      "Fravær",
+      "The tasks are adapted to each learner. Udenadslære means rote learning."
+    ],
+    [
+      "“Han kommer bagud i matematik.” Hvad sker der?",
+      "Han kan ikke følge med de andre.",
+      "Han er færdig før de andre.",
+      "Han underviser resten af klassen.",
+      "At komme bagud means to fall behind. It describes progress, not physical position."
+    ],
+    [
+      "En elev er væk fra undervisningen tre dage i træk. Skolen registrerer elevens ___.",
+      "fravær",
+      "fritid",
+      "fremtid",
+      "Fravær means absence. Fremmøde is attendance."
+    ],
+    [
+      "Hvilket udtryk handler om, hvordan eleverne har det i hverdagen?",
+      "Elevernes trivsel",
+      "Elevernes skema",
+      "Elevernes karakterbog",
+      "Trivsel is well-being. A timetable can affect well-being, but it does not describe it."
+    ]
+  ],
+  "trends": [
+    [
+      "Før købte 80 elever frokost. Nu køber 60. Antallet er faldet med ___.",
+      "25 procent",
+      "20 procent",
+      "75 procent",
+      "The drop is 20 out of the original 80. Divide the difference by the starting value."
+    ],
+    [
+      "I januar kom der 50 gæster. I februar kom der 25. Antallet blev ___.",
+      "halveret",
+      "fordoblet",
+      "uændret",
+      "Halveret means reduced to half the previous amount."
+    ],
+    [
+      "I 2024 læste 40 % hver dag. I 2025 var det 35 %. Andelen faldt ___ fem procentpoint.",
+      "med",
+      "til",
+      "op",
+      "Med gives the size of the change. Til would introduce the new level of 35 percent."
+    ],
+    [
+      "“Prisen er steget en smule.” Hvilken ændring passer bedst?",
+      "Fra 100 kr. til 102 kr.",
+      "Fra 100 kr. til 60 kr.",
+      "Fra 100 kr. til 300 kr.",
+      "En smule means a little. A rise of two kroner is the only small increase."
+    ]
+  ],
+  "order": [
+    [
+      "Begynd med tidsudtrykket.",
+      "Efter frokost|arbejder|eleverne|i grupper",
+      "The time phrase comes first, so arbejder precedes eleverne."
+    ],
+    [
+      "Sæt aldrig i ledsætningen.",
+      "Hun fortæller, at|hun|aldrig|har prøvet det",
+      "The adverb precedes the finite verb har in this at-clause."
+    ],
+    [
+      "Vis en følge med så.",
+      "Min cykel var punkteret, så|jeg|tog|bussen",
+      "Here så joins two main clauses as a conjunction meaning so. The subject comes before tog."
+    ],
+    [
+      "Lav en hovedsætning efter en betingelse.",
+      "Hvis du ikke har tid,|kan|vi|vente",
+      "The whole if-clause is the first element. The main clause starts with kan."
+    ]
+  ],
+  "passive": [
+    [
+      "Man serverer maden i store skåle. Brug s-passiv.",
+      "Maden|serveres|i|store skåle",
+      "The object becomes the subject. Servere takes the passive ending -s."
+    ],
+    [
+      "De reparerede telefonen i går. Brug blive-passiv.",
+      "Telefonen|blev|repareret|i går",
+      "Blev puts the repair in the past. Repareret is the past participle."
+    ],
+    [
+      "Skolen har indført en ny regel. Brug førnutid.",
+      "En ny regel|er|blevet|indført",
+      "The perfect passive is er blevet plus a participle."
+    ],
+    [
+      "Man skal sortere affaldet efter type. Brug s-passiv.",
+      "Affaldet|skal|sorteres|efter type",
+      "A modal can be followed by a passive infinitive such as sorteres."
+    ]
+  ],
+  "reflexive": [
+    [
+      "Brug at melde sig til i datid.",
+      "I går|meldte|jeg|mig|til kurset",
+      "The reflexive form of jeg is mig. The opening time phrase triggers inversion."
+    ],
+    [
+      "Afslut med at glæde sig til.",
+      "Børnene|glæder|sig|til ferien",
+      "For a third-person plural subject, the reflexive pronoun is sig."
+    ],
+    [
+      "Sæt ikke i ledsætningen.",
+      "Læreren spørger, hvorfor|vi|ikke|forbereder|os",
+      "The pronoun for vi is os. In the indirect question, ikke comes before forbereder."
+    ],
+    [
+      "Brug at skynde sig med et modalverbum.",
+      "I|skal|skynde|jer",
+      "The plural you is I. The corresponding reflexive pronoun is jer."
+    ]
+  ],
+  "contrast": [
+    [
+      "Brug derimod først i den anden hovedsætning.",
+      "Jeg spiser sjældent kød. Derimod|spiser|jeg|ofte fisk",
+      "Derimod takes the first position, so spiser comes before jeg."
+    ],
+    [
+      "Sammenlign med hvorimod.",
+      "Min søster arbejder hjemme, hvorimod|jeg|altid|møder på kontoret",
+      "Hvorimod introduces a subordinate clause. Altid goes before møder."
+    ],
+    [
+      "Sæt derimod efter verbet.",
+      "Bussen er billig. Toget|er|derimod|hurtigt",
+      "With Toget first, place the finite verb before derimod."
+    ],
+    [
+      "Sæt ikke i den sidste ledsætning.",
+      "De voksne drikker kaffe, hvorimod|børnene|ikke|kan lide det",
+      "The subordinate clause has subject, negation, then finite verb."
+    ]
+  ]
+}
+
+const practiceTopics = [
+  [
+    "vocab",
+    "food",
+    "Kost og skolemad",
+    "Discuss everyday food choices, packaging and the cost of a shared meal.",
+    [
+      [
+        "Kokken køber friske ___ som gulerødder og kartofler.",
+        "råvarer",
+        "madpakker",
+        "opskrifter",
+        "Råvarer are the ingredients you start with. An opskrift is a recipe."
+      ],
+      [
+        "Hvad betyder “portionsanrettet”?",
+        "Maden er delt op til hver enkelt.",
+        "Alle tager selv fra samme fad.",
+        "Maden bliver tilberedt uden varme.",
+        "Portion describes the quantity prepared for a single person."
+      ],
+      [
+        "Børnene tager kun det, de kan spise. Derfor er der mindre ___.",
+        "madspild",
+        "madmod",
+        "madglæde",
+        "Madspild refers to food that goes to waste. Madmod is willingness to try unfamiliar food."
+      ],
+      [
+        "“Jeg er mæt.” Hvad mener personen?",
+        "Jeg har spist nok.",
+        "Jeg har glemt min mad.",
+        "Jeg har lyst til en portion mere.",
+        "Mæt means full after eating. Sulten means hungry."
+      ],
+      [
+        "Hvilket ord beskriver noget, man typisk gør, når man spiser?",
+        "En kostvane",
+        "En køkkenskuffe",
+        "En råvare",
+        "Kost means diet and vane means habit. The compound concerns a regular pattern."
+      ],
+      [
+        "Vi skal ___ hensyn til elever med allergi.",
+        "tage",
+        "holde",
+        "sætte",
+        "Tage hensyn til means to take someone’s needs into account."
+      ],
+      [
+        "Hvad er engangsemballage beregnet til?",
+        "At blive brugt én gang",
+        "At holde maden varm i flere dage",
+        "At blive sendt tilbage hver uge",
+        "Engangs- means single-use. Emballage is packaging."
+      ],
+      [
+        "“Jo dyrere emballagen er, desto færre penge er der til maden.” Hvad hænger sammen?",
+        "Udgifter til emballage og madbudgettet",
+        "Antal elever og antallet af lærere",
+        "Spisetid og længden af pausen",
+        "Jo … desto … connects two changing quantities. One rises as the other falls here."
+      ]
+    ]
+  ],
+  [
+    "vocab",
+    "repair",
+    "Genbrug og reparation",
+    "Interpret repair quotes, clothing exchanges and expressions about sustainable choices.",
+    [
+      [
+        "“Det kan ikke betale sig at reparere den.” Hvad mener kunden?",
+        "En reparation er ikke pengene værd.",
+        "Butikken tager kun imod kontanter.",
+        "Kunden har allerede betalt.",
+        "Det kan betale sig describes whether something is worthwhile."
+      ],
+      [
+        "En telefon er designet til hurtigt at blive ubrugelig. Hvilket begreb passer?",
+        "Indbygget forældelse",
+        "En frivillig aftale",
+        "En forlænget garanti",
+        "Indbygget means built in, and forældelse here means obsolescence."
+      ],
+      [
+        "“Den gamle skjorte ryger ud.” Hvad sker der?",
+        "Ejeren skiller sig af med den.",
+        "Ejeren tager den på.",
+        "Ejeren syr en knap i den.",
+        "Ryge ud can mean to be discarded. There is no literal smoke involved."
+      ],
+      [
+        "Jeg vil hellere låne en boremaskine ___ selv at købe en.",
+        "end",
+        "som",
+        "hvis",
+        "Hellere … end expresses a preference between alternatives."
+      ],
+      [
+        "En frivillig hjælper mig med at ___ min lampe i stand.",
+        "sætte",
+        "lave",
+        "stille",
+        "Sætte i stand means to restore something to working condition."
+      ],
+      [
+        "Du har købt en jakke, som en anden har gået med. Du har købt den ___.",
+        "brugt",
+        "ubrugt",
+        "på forhånd",
+        "Købe brugt means to buy second-hand. På forhånd concerns timing."
+      ],
+      [
+        "“Det er en sidegevinst, at vi lærer naboerne at kende.” Hvad er en sidegevinst?",
+        "En ekstra fordel",
+        "En skjult regning",
+        "En nødvendig reservedel",
+        "The main purpose might be repair. Meeting neighbours is an additional benefit."
+      ],
+      [
+        "Hun købte tre bluser uden at have planlagt det. Det var ___.",
+        "impulskøb",
+        "byttepenge",
+        "en opsigelse",
+        "Impulskøb means unplanned purchases. Byttepenge is change after paying."
+      ]
+    ]
+  ],
+  [
+    "vocab",
+    "work",
+    "Arbejdsliv og ligestilling",
+    "Read between the lines in workplace messages and discuss fair access to opportunities.",
+    [
+      [
+        "“Kan du tage min vagt?” Hvad spørger din kollega Ida om?",
+        "Om du kan arbejde i stedet for hende",
+        "Om du kan få mere i løn",
+        "Om du vil søge et andet job",
+        "Tage en vagt means to cover a shift."
+      ],
+      [
+        "Maria kan selv vælge, hvornår hun møder mellem otte og ti. Hun har ___.",
+        "fleksibel mødetid",
+        "fast aftenvagt",
+        "ulønnet orlov",
+        "Fleksibel refers to a range of choices. Orlov is leave from work."
+      ],
+      [
+        "Kun to ud af tyve ledere er kvinder, selv om halvdelen af de ansatte er kvinder. Kvinder er ___ i ledelsen.",
+        "underrepræsenterede",
+        "i flertal",
+        "ligeligt fordelt",
+        "A group is underrepresented when its share in one group is comparatively low."
+      ],
+      [
+        "En medarbejder bliver hjemme i en periode efter sit barns fødsel. Hun er på ___.",
+        "barsel",
+        "efteruddannelse",
+        "prøvetid",
+        "Barsel is leave in connection with the birth of a child."
+      ],
+      [
+        "“Vi plejer at spise frokost sammen, men det står ingen steder.” Hvad er det?",
+        "En uskreven regel",
+        "Et skriftligt krav",
+        "En fyring",
+        "Uskreven describes a custom people follow without a formal instruction."
+      ],
+      [
+        "Han har flere kvalifikationer, end stillingen kræver. Han er ___.",
+        "overkvalificeret",
+        "ufaglært",
+        "nyansat",
+        "Overkvalificeret describes a mismatch between qualifications and job requirements."
+      ],
+      [
+        "Hun går fra 37 til 30 timer om ugen. Hun går ___ i tid.",
+        "ned",
+        "frem",
+        "ud",
+        "Gå ned i tid means to reduce working hours."
+      ],
+      [
+        "“Du har fri på fredag, hvis du arbejder lørdag.” Hvad er betingelsen?",
+        "Du skal arbejde lørdag for at få fri fredag.",
+        "Du skal have fri begge dage.",
+        "Du skal selv finde en afløser lørdag.",
+        "Hvis introduces the condition for taking Friday off."
+      ]
+    ]
+  ],
+  [
+    "vocab",
+    "reference",
+    "Pronominer og henvisninger",
+    "Choose possessives, object forms, formal subjects and relative pronouns in context.",
+    [
+      [
+        "Mia tog ___ eget barn med til festen.",
+        "sit",
+        "sin",
+        "sine",
+        "Barn is singular neuter. The owner is the subject Mia, so use sit."
+      ],
+      [
+        "Søren har glemt ___ egne handsker.",
+        "sine",
+        "sit",
+        "sin",
+        "The plural noun handsker requires sine when Søren owns them."
+      ],
+      [
+        "Jeg talte med begge forældre om ___ søn.",
+        "deres",
+        "sit",
+        "sine",
+        "Deres refers to the parents. The subject of the sentence is jeg."
+      ],
+      [
+        "___ står en cykel foran døren.",
+        "Der",
+        "Den",
+        "De",
+        "Der introduces an indefinite subject. With a known bicycle you could say Cyklen står …"
+      ],
+      [
+        "Hun kom til tiden, ___ overraskede os alle.",
+        "hvilket",
+        "hvem",
+        "hvilke",
+        "Hvilket points back to the entire event of arriving on time."
+      ],
+      [
+        "Her er den lærer, ___ jeg fortalte dig om.",
+        "som",
+        "der",
+        "hvor",
+        "Jeg is the subject of fortalte. Som can be an object, but der cannot."
+      ],
+      [
+        "Jeg kan ikke finde mine nøgler. Har du set ___?",
+        "dem",
+        "de",
+        "deres",
+        "Dem is the plural object form after set. De would be the subject."
+      ],
+      [
+        "Vil du have ___ at drikke?",
+        "noget",
+        "nogle",
+        "nogens",
+        "Noget is an unspecified thing. Nogle normally accompanies a countable plural."
+      ]
+    ]
+  ],
+  [
+    "vocab",
+    "linkers",
+    "Sammenhæng i teksten",
+    "Choose time, cause, condition and contrast markers from the surrounding sentences.",
+    [
+      [
+        "___ jeg begyndte på kurset sidste sommer, kendte jeg ingen.",
+        "Da",
+        "Når",
+        "Om",
+        "Da marks a single event located in the past."
+      ],
+      [
+        "___ jeg har aftenvagt, spiser jeg altid sent. Det sker hver tirsdag.",
+        "Når",
+        "Da",
+        "Om",
+        "Use når for repeated events. Hver tirsdag is the clue."
+      ],
+      [
+        "Jeg ved endnu ikke, ___ jeg kan komme.",
+        "om",
+        "hvis",
+        "så",
+        "Om introduces the indirect yes/no question. Hvis would introduce a condition."
+      ],
+      [
+        "___ bussen er forsinket i morgen, tager jeg toget.",
+        "Hvis",
+        "Om",
+        "Fordi",
+        "The delay is a possible future condition. Hvis means if."
+      ],
+      [
+        "Hun tager cyklen, ___ det regner. Hun lader sig ikke stoppe af vejret.",
+        "selvom",
+        "så",
+        "før",
+        "Selvom introduces an obstacle that does not change her decision."
+      ],
+      [
+        "Bussen var aflyst. ___ måtte vi gå hjem.",
+        "Derfor",
+        "Fordi",
+        "Mens",
+        "Derfor introduces a consequence and triggers inversion in the new main clause."
+      ],
+      [
+        "Vi tog bussen, ___ vores cykler var til reparation.",
+        "fordi",
+        "derfor",
+        "alligevel",
+        "Fordi introduces the reason, with the subject before the finite verb."
+      ],
+      [
+        "Hun læser både danske aviser ___ danske bøger.",
+        "og",
+        "eller",
+        "men",
+        "Både … og pairs two things that are both included."
+      ]
+    ]
+  ],
+  [
+    "vocab",
+    "culture",
+    "Sundhed, kultur og forskning",
+    "Distinguish observations, explanations and opinions in interviews and class discussions.",
+    [
+      [
+        "“Det tyder på, at flere går til sport.” Hvor sikker er taleren?",
+        "Der er tegn på det.",
+        "Det er umuligt.",
+        "Det er bevist uden tvivl.",
+        "Tyde på signals evidence pointing in a direction without claiming certainty."
+      ],
+      [
+        "“Faldet skyldes blandt andet prisen.” Hvad betyder blandt andet?",
+        "Der er også andre årsager.",
+        "Prisen er den eneste årsag.",
+        "Prisen har ingen betydning.",
+        "Blandt andet means among other things. Price is only one possible factor."
+      ],
+      [
+        "En kampagne havde den modsatte effekt. Hvad skete der?",
+        "Resultatet gik imod det ønskede.",
+        "Kampagnen virkede som planlagt.",
+        "Ingen lagde mærke til kampagnen.",
+        "Modsat means opposite. It describes the direction of the effect."
+      ],
+      [
+        "Forældrene blev opfordret ___ at tale sammen.",
+        "til",
+        "om",
+        "med",
+        "Opfordre nogen til at means to encourage someone to do something."
+      ],
+      [
+        "“Hvad mener du selv?” Hvad bliver du bedt om?",
+        "At tage stilling",
+        "At gentage spørgsmålet",
+        "At læse en statistik højt",
+        "Tage stilling means forming or expressing an opinion."
+      ],
+      [
+        "Forskerne bad deltagerne angive, ___ stærk smerten var.",
+        "hvor",
+        "hvad",
+        "hvem",
+        "Hvor plus an adjective asks about degree. The clause is an indirect question."
+      ],
+      [
+        "“Det hænger sammen med vores vaner.” Hvilket udtryk passer?",
+        "Det har forbindelse med dem.",
+        "Det erstatter dem.",
+        "Det forbyder dem.",
+        "Hænge sammen med describes a relationship. It does not by itself prove a cause."
+      ],
+      [
+        "Hun drikker sjældnere kaffe end før. Hvad ved vi?",
+        "Hun drikker kaffe færre gange.",
+        "Hun bruger mindre kopper.",
+        "Hun er helt holdt op med at drikke kaffe.",
+        "Sjældnere is about frequency. It does not specify portion size or a complete stop."
+      ]
+    ]
+  ],
+  [
+    "build",
+    "questions",
+    "Ledsætninger og spørgsmål",
+    "Report a question or move the negative into a subordinate clause.",
+    [
+      [
+        "Fortæl, hvad Maria spørger om.",
+        "Maria spørger, om|vi|stadig|har tid",
+        "The question becomes an om-clause. Place stadig before har."
+      ],
+      [
+        "Gør spørgsmålet indirekte. “Hvor bor han?”",
+        "Jeg vil gerne vide,|hvor|han|bor",
+        "An indirect question has subject before verb, even when it begins with hvor."
+      ],
+      [
+        "Sæt aldrig i ledsætningen.",
+        "Det undrer mig, at|du|aldrig|har smagt rugbrød",
+        "Aldrig comes before the auxiliary har in an at-clause."
+      ],
+      [
+        "Sæt ikke i hvis-sætningen.",
+        "Vi flytter mødet, hvis|læreren|ikke|kan komme",
+        "In this condition, the subject is followed by ikke and then the modal kan."
+      ],
+      [
+        "Forklar, hvem der mangler.",
+        "Vi savner en kollega,|der|kan|tale italiensk",
+        "Der acts as the subject of the relative clause. Follow it with the verb."
+      ],
+      [
+        "Brug datid i indirekte tale.",
+        "Han sagde, at|han|allerede|havde spist",
+        "The eating happened before the past act of speaking. Use havde spist."
+      ],
+      [
+        "Meld afbud, og giv en grund.",
+        "Jeg må melde afbud, fordi|jeg|desværre|er blevet syg",
+        "Desværre goes between the subject and the auxiliary in this reason clause."
+      ],
+      [
+        "Dan en helsætning med selvom først.",
+        "Selvom der er travlt,|holder|vi|altid|pause",
+        "The entire opening clause fills the first slot. Put holder before vi."
+      ]
+    ]
+  ],
+  [
+    "build",
+    "time",
+    "Verber og tidsudtryk",
+    "Link tenses to time phrases. Practise auxiliaries, modal verbs and indirect speech.",
+    [
+      [
+        "Brug datid med et afsluttet tidspunkt.",
+        "I sidste uge|købte|jeg|en brugt computer",
+        "I sidste uge locates a completed event. Købte is the simple past of købe."
+      ],
+      [
+        "Fortæl, hvor længe du har boet her.",
+        "Jeg|har|boet|her|siden april",
+        "Har boet with siden describes a situation continuing from a starting point."
+      ],
+      [
+        "Fortæl, hvad der skete først.",
+        "Da gæsterne kom,|havde|vi|allerede|dækket bord",
+        "Havde dækket marks an event completed before the guests arrived."
+      ],
+      [
+        "Fortæl, at en kollega er taget hjem.",
+        "Min kollega|er|lige|taget hjem",
+        "Tage hjem indicates a change of place. Use er in the perfect here."
+      ],
+      [
+        "Brug et modalverbum i passiv.",
+        "Ansøgningen|skal|sendes|inden fredag",
+        "A modal is followed by a bare infinitive. Sendes is the passive infinitive."
+      ],
+      [
+        "Vis, hvad barnet er i gang med.",
+        "Barnet|sidder|og|tegner",
+        "Sidde og plus another present tense describes an ongoing activity."
+      ],
+      [
+        "Brug infinitiv efter håber.",
+        "Vi|håber|at få|svar",
+        "Håbe takes an infinitive with at when the subject remains the same."
+      ],
+      [
+        "Beskriv en vane i fortiden.",
+        "Som barn|plejede|jeg|at gå i skole",
+        "Plejede at describes a former habit. Som barn takes the first position."
+      ]
+    ]
+  ],
+  [
+    "build",
+    "comparison",
+    "Adjektiver og sammenligninger",
+    "Build descriptions using agreement, comparisons and fixed pairs such as jo … desto.",
+    [
+      [
+        "Sammenlign de to priser.",
+        "Det nye kort|er|billigere|end det gamle",
+        "The definite phrase det gamle omits the repeated noun kort. Use end after a comparative."
+      ],
+      [
+        "Vis, at begge klasser er lige store.",
+        "Min klasse|er|lige så stor|som din",
+        "Use lige så … som for equality. Klasse takes the common-gender form stor."
+      ],
+      [
+        "Tal om et bestemt måltid.",
+        "Børnene|spiser|det|varme|måltid",
+        "The definite noun phrase uses det and the adjective ending -e."
+      ],
+      [
+        "Brug et adjektiv efter et intetkønsord.",
+        "Forslaget|er|meget|interessant",
+        "Interessant is unchanged with a neuter subject because it already ends in -t."
+      ],
+      [
+        "Sammenlign skolerne med et tillægsord i højeste grad.",
+        "Det er|byens|ældste|skole",
+        "After the possessive byens, use the definite superlative ældste."
+      ],
+      [
+        "Brug jo og desto.",
+        "Jo mere vi øver os,|desto lettere|bliver|det",
+        "The comparative phrase desto lettere fills the first slot, followed by bliver."
+      ],
+      [
+        "Beskriv et godt samarbejde i flertal.",
+        "De to grupper|er|gode|til at samarbejde",
+        "The plural subject takes gode, even when the adjective follows er."
+      ],
+      [
+        "Beskriv, hvordan hun forklarer reglerne.",
+        "Hun|forklarer|reglerne|tydeligt",
+        "Tydeligt describes how she explains, so it functions as an adverb."
+      ]
+    ]
+  ]
+]
+
+// Original DU3 practice. The array order is part of the saved question IDs.
+const papers = [
+  [
+    {
+      "key": "fjord1",
+      "name": "En ny vane på vej til arbejde",
+      "passage": "I flere år tog Lene bilen til kontoret, selv om hun kun boede fem kilometer derfra. Da hendes arbejdsplads flyttede til en bygning uden parkeringspladser, besluttede hun at give cyklen en [1]. I begyndelsen var hun i tvivl [2], om hun kunne nå at aflevere sin datter og stadig møde til tiden.\n\nDen korteste rute gik langs en stor vej. Her var der så meget trafik, at Lene ofte følte sig [3]. En kollega viste hende en sti gennem en park. Turen tager fem minutter længere. [4] vælger hun næsten altid stien, fordi der er roligt, og datteren kan cykle ved siden af hende.\n\nPå kontoret er der hverken bad eller omklædningsrum. Det er en [5], især på varme dage. Til gengæld har Lene fået mere energi, og hun slipper [6] at lede efter en plads til bilen.\n\nNu har flere kolleger spurgt, om de må følges med hende. De har [7] at mødes ved parken hver onsdag, og nu cykler de sammen hver uge. Hvis det regner kraftigt, tager Lene stadig bussen. For hende handler det ikke om at cykle hver eneste dag, [8] om at have et godt alternativ til bilen.",
+      "items": [
+        [
+          [
+            "forskel",
+            "chance",
+            "besked",
+            "vane"
+          ],
+          1,
+          "Give noget en chance means to give something a try."
+        ],
+        [
+          [
+            "til",
+            "af",
+            "på",
+            "om"
+          ],
+          3,
+          "The fixed phrase is være i tvivl om. The next om means whether."
+        ],
+        [
+          [
+            "utryg",
+            "lettet",
+            "tilfreds",
+            "tryg"
+          ],
+          0,
+          "The heavy traffic explains why she feels unsafe and changes her route."
+        ],
+        [
+          [
+            "Derfor",
+            "Desuden",
+            "Alligevel",
+            "Ellers"
+          ],
+          2,
+          "She chooses the route despite the extra time. Alligevel expresses that contrast."
+        ],
+        [
+          [
+            "mulighed",
+            "fordel",
+            "løsning",
+            "ulempe"
+          ],
+          3,
+          "No shower on a hot day is a drawback. Til gengæld introduces the benefit afterwards."
+        ],
+        [
+          [
+            "til",
+            "for",
+            "over",
+            "ved"
+          ],
+          1,
+          "Slippe for at means to avoid having to do something."
+        ],
+        [
+          [
+            "aftalt",
+            "opfundet",
+            "undgået",
+            "nægtet"
+          ],
+          0,
+          "A weekly meeting is an arrangement. Aftale at mødes is the usual phrase."
+        ],
+        [
+          [
+            "for",
+            "eller",
+            "men",
+            "så"
+          ],
+          2,
+          "Ikke … men … contrasts two alternatives."
+        ]
+      ]
+    },
+    {
+      "key": "fjord2",
+      "name": "Et værksted for alle",
+      "passage": "Da biblioteket i Højby fik et ledigt lokale, foreslog en gruppe borgere at åbne et værksted. De savnede et sted, hvor de kunne lære at reparere ting sammen. Det viste sig snart, at flere hundrede mennesker i byen havde det samme ønske.\n\nI begyndelsen kom de fleste for at få ordnet en lampe eller syet en knap i en jakke. Mange regnede med, at de kunne aflevere deres ting og hente dem senere. [1] Derfor står der nu på døren, at gæsterne selv skal være med til at reparere deres ting.\n\nEn af de frivillige er Birgit, der i mange år arbejdede som skrædder. Hun var først i tvivl om, hvor meget hun kunne bidrage med. [2] Nu er der næsten altid kø ved hendes symaskine.\n\nVærkstedet havde i starten kun åbent onsdag formiddag. Flere unge skrev til biblioteket, at de sad til undervisning på det tidspunkt. [3] Den nye åbningstid har især fået mange studerende til at kigge forbi efter en lang dag på uddannelsen.\n\nVærktøjet er doneret af lokale firmaer, og de frivillige får ingen løn. [4] Det gælder blandt andet tråd, lim og små reservedele. Derfor står der en lille kasse på bordet, hvor gæsterne kan lægge et frivilligt bidrag.\n\nBibliotekaren troede, at succesen skulle måles på antallet af reparerede ting. Men flere gæster fortæller, at de også kommer for at møde andre. [5] De mødes nu hver fredag til en kop kaffe, selv når de ikke har noget, der skal repareres.",
+      "items": [
+        [
+          [
+            "Alligevel er der nogle udgifter, som biblioteket må dække.",
+            "Derfor valgte man at lukke værkstedet i hele vinterperioden.",
+            "Det var dog aldrig meningen, at de frivillige skulle gøre arbejdet alene.",
+            "To af dem har endda lært hinanden så godt at kende, at de ses privat.",
+            "Derfor holder værkstedet nu også åbent om torsdagen fra klokken 17 til 20.",
+            "Det viste sig dog, at mange havde brug for hjælp til at lægge bukser op.",
+            "Alle gæster skal derfor betale et fast beløb for at komme ind."
+          ],
+          2,
+          "The visitors expected a drop-off service. The missing sentence explains why the sign asks them to help."
+        ],
+        [
+          [
+            "Alligevel er der nogle udgifter, som biblioteket må dække.",
+            "Derfor valgte man at lukke værkstedet i hele vinterperioden.",
+            "Det var dog aldrig meningen, at de frivillige skulle gøre arbejdet alene.",
+            "To af dem har endda lært hinanden så godt at kende, at de ses privat.",
+            "Derfor holder værkstedet nu også åbent om torsdagen fra klokken 17 til 20.",
+            "Det viste sig dog, at mange havde brug for hjælp til at lægge bukser op.",
+            "Alle gæster skal derfor betale et fast beløb for at komme ind."
+          ],
+          5,
+          "The requests to shorten trousers explain why the tailor now has a queue."
+        ],
+        [
+          [
+            "Alligevel er der nogle udgifter, som biblioteket må dække.",
+            "Derfor valgte man at lukke værkstedet i hele vinterperioden.",
+            "Det var dog aldrig meningen, at de frivillige skulle gøre arbejdet alene.",
+            "To af dem har endda lært hinanden så godt at kende, at de ses privat.",
+            "Derfor holder værkstedet nu også åbent om torsdagen fra klokken 17 til 20.",
+            "Det viste sig dog, at mange havde brug for hjælp til at lægge bukser op.",
+            "Alle gæster skal derfor betale et fast beløb for at komme ind."
+          ],
+          4,
+          "A Thursday evening solves the clash with classes. Look for den nye åbningstid."
+        ],
+        [
+          [
+            "Alligevel er der nogle udgifter, som biblioteket må dække.",
+            "Derfor valgte man at lukke værkstedet i hele vinterperioden.",
+            "Det var dog aldrig meningen, at de frivillige skulle gøre arbejdet alene.",
+            "To af dem har endda lært hinanden så godt at kende, at de ses privat.",
+            "Derfor holder værkstedet nu også åbent om torsdagen fra klokken 17 til 20.",
+            "Det viste sig dog, at mange havde brug for hjælp til at lægge bukser op.",
+            "Alle gæster skal derfor betale et fast beløb for at komme ind."
+          ],
+          0,
+          "The free labour contrasts with costs. Det gælder points to the expenses that follow."
+        ],
+        [
+          [
+            "Alligevel er der nogle udgifter, som biblioteket må dække.",
+            "Derfor valgte man at lukke værkstedet i hele vinterperioden.",
+            "Det var dog aldrig meningen, at de frivillige skulle gøre arbejdet alene.",
+            "To af dem har endda lært hinanden så godt at kende, at de ses privat.",
+            "Derfor holder værkstedet nu også åbent om torsdagen fra klokken 17 til 20.",
+            "Det viste sig dog, at mange havde brug for hjælp til at lægge bukser op.",
+            "Alle gæster skal derfor betale et fast beløb for at komme ind."
+          ],
+          3,
+          "Two guests become the specific pair referred to by De in the next sentence."
+        ]
+      ]
+    },
+    {
+      "key": "fjord3",
+      "name": "Mikkel fortæller om sit danskkursus",
+      "passage": "Jeg har boet i Danmark [1] tre år. Da jeg kom hertil, talte jeg engelsk med alle. Jeg ville gerne lære dansk, men jeg havde svært [2] at finde et kursus, der passede til mine arbejdstider.\n\nEn dag fortalte en kollega mig [3] et hold, hvor undervisningen foregik om aftenen. Jeg meldte mig [4] med det samme. I begyndelsen forstod jeg kun lidt af det, læreren sagde. Jeg var bange [5] at sige noget forkert, så jeg sagde næsten ingenting.\n\nEfter et par uger begyndte jeg at følges med en kursist på vej hjem. Vi besluttede, at vi kun måtte tale dansk med [6]. Hvis jeg ikke kendte et ord, prøvede jeg at forklare, [7] det betød, med andre ord.\n\nNu deltager jeg mere aktivt [8] undervisningen. Det bedste ved kurset er, at jeg har fået mod [9] at tale med mine naboer. Jeg laver stadig fejl, men det gør ikke så [10]. Det vigtigste er, at vi forstår hinanden.",
+      "items": [
+        [
+          [
+            "i"
+          ],
+          "A duration that continues to the present takes i here."
+        ],
+        [
+          [
+            "ved"
+          ],
+          "Have svært ved at means to find something difficult."
+        ],
+        [
+          [
+            "om"
+          ],
+          "Fortælle nogen om noget means to tell someone about something."
+        ],
+        [
+          [
+            "til"
+          ],
+          "Melde sig til means to sign up. The course is understood from context."
+        ],
+        [
+          [
+            "for"
+          ],
+          "Være bange for at means to be afraid of doing something."
+        ],
+        [
+          [
+            "hinanden"
+          ],
+          "The two learners speak with each other."
+        ],
+        [
+          [
+            "hvad"
+          ],
+          "Hvad det betød is an indirect question, with the subject before the verb."
+        ],
+        [
+          [
+            "i"
+          ],
+          "Deltage i means to take part in."
+        ],
+        [
+          [
+            "på",
+            "til"
+          ],
+          "Få mod på at and få mod til at can both express gaining confidence to act."
+        ],
+        [
+          [
+            "meget"
+          ],
+          "Det gør ikke så meget means it does not matter very much."
+        ]
+      ]
+    },
+    {
+      "key": "fjord4",
+      "name": "Seks korte tekster",
+      "items": [
+        [
+          "Afhentning af reserverede bøger",
+          "Du får besked, når en bog er klar. Bogen står på hylden i syv dage, fra vi sender beskeden. Hvis du er bortrejst, kan en anden hente bogen for dig ved at vise din afhentningskode.",
+          [
+            "Du har syv dage fra den dag, du reserverer bogen.",
+            "En anden kan hente bogen med din kode.",
+            "Du skal selv møde op for at få bogen."
+          ],
+          1,
+          "The seven days start with the notification. A person with your code may collect it."
+        ],
+        [
+          "En besked fra Line",
+          "Hej Niels. Jeg har fået fri lidt tidligere, så jeg kan godt hente børnene som aftalt. Vil du i stedet købe det, vi mangler til aftensmaden, på vej hjem? Kh Line",
+          [
+            "Line beder Niels hente børnene.",
+            "Line foreslår at spise ude.",
+            "Line vil gerne have Niels til at handle."
+          ],
+          2,
+          "Line can collect the children. The request to Niels is to shop."
+        ],
+        [
+          "Pas på cykelparkeringen",
+          "På fredag fjerner vi cykler, der stadig har et gult mærke på styret. Bruger du din cykel, skal du blot tage mærket af inden fredag. Fjernede cykler kan hentes hos viceværten i fire uger.",
+          [
+            "Du kan beholde din cykel på pladsen ved at fjerne mærket i tide.",
+            "Alle cykler fjernes fredag.",
+            "Du skal hente din cykel hos viceværten inden fredag."
+          ],
+          0,
+          "Only bicycles still carrying the yellow label are removed."
+        ],
+        [
+          "Prøv en træningstime",
+          "Din første prøvetime er gratis, men du skal tilmelde dig på forhånd. Bliver du forhindret, skal du melde afbud senest to timer før start. Ellers koster det 50 kr. at udeblive.",
+          [
+            "Du kan møde op uden tilmelding.",
+            "Du skal melde afbud mindst to timer før for at undgå gebyret, hvis du ikke kommer.",
+            "Du skal altid betale 50 kr. for en prøvetime."
+          ],
+          1,
+          "The charge applies if you miss the session without cancelling in time."
+        ],
+        [
+          "Fra en kollega",
+          "Hej Iben. Tak, fordi du tilbød at tage min vagt på søndag. Min søster har fundet en anden dag til festen, så jeg kan alligevel selv tage vagten. Vi ses! Ali",
+          [
+            "Ali har brug for at bytte en anden vagt.",
+            "Ali vil gerne have Iben til at arbejde på søndag.",
+            "Ali behøver ikke længere hjælp på søndag."
+          ],
+          2,
+          "Alligevel signals a change. Ali can now work the shift."
+        ],
+        [
+          "Reparation af tøj",
+          "Vi lægger gerne bukser op, også selv om du har købt dem i en anden butik. Har du købt dem her inden for den sidste måned, er det gratis, hvis du viser kvitteringen. Ellers koster det 90 kr.",
+          [
+            "Du kan få lagt bukser op fra andre butikker mod betaling.",
+            "Du skal altid vise en kvittering for at få bukser lagt op.",
+            "Alle bukser købt her bliver lagt gratis op."
+          ],
+          0,
+          "The receipt and time limit are conditions for free service. Other trousers can be altered for a fee."
+        ]
+      ]
+    }
+  ],
+  [
+    {
+      "key": "bro1",
+      "name": "En anden slags frokost",
+      "passage": "På Engskolen har eleverne i et halvt år haft mulighed for at købe et varmt måltid. Før blev maden leveret i små plastbakker. Hver bakke indeholdt præcis den samme [1] mad, uanset hvor sulten eleven var.\n\nDet var let for lærerne at dele bakkerne ud. [2] opstod der hurtigt et problem. Når børnene var færdige, lå der ofte urørt mad i skraldespanden. Nogle elever kunne slet ikke spise op, [3] andre måtte gå sultne fra bordet.\n\nElevrådet foreslog, at man i stedet satte store fade på bordene. Skolelederen var først i tvivl om, hvorvidt det kunne [4] sig at ændre ordningen. Der skulle jo også bruges tid på opvask. Hun gav dog klassen lov til at prøve i en måned.\n\nI starten tog flere elever for meget. Lærerne [5] dem derfor til at begynde med en lille portion. De kunne altid tage en gang til. Det viste sig også, at eleverne blev mere [6] til at smage nye retter, når de så deres venner gøre det.\n\nEfter forsøget vejede skolen resterne igen. Mængden var faldet [7] en tredjedel. Nu vil skolen fortsætte med de store fade, [8] det tager fem minutter længere at rydde op.",
+      "items": [
+        [
+          [
+            "smag",
+            "mængde",
+            "pris",
+            "opskrift"
+          ],
+          1,
+          "The passage concerns portion size. En mængde mad means a quantity of food."
+        ],
+        [
+          [
+            "Alligevel",
+            "Derfor",
+            "Desuden",
+            "Især"
+          ],
+          0,
+          "The apparent convenience is followed by an unexpected problem. Alligevel means even so."
+        ],
+        [
+          [
+            "indtil",
+            "så",
+            "mens",
+            "fordi"
+          ],
+          2,
+          "Mens contrasts two groups in the same situation. One has food left and the other is hungry."
+        ],
+        [
+          [
+            "lære",
+            "sælge",
+            "holde",
+            "betale"
+          ],
+          3,
+          "Kunne betale sig means to be worth the cost or effort. Here opvask is the extra effort."
+        ],
+        [
+          [
+            "opfordrede",
+            "bad",
+            "tvang til",
+            "foreslog"
+          ],
+          0,
+          "Opfordre nogen til at uses til. Bede nogen om at would require om."
+        ],
+        [
+          [
+            "enige",
+            "villige",
+            "færdige",
+            "trætte"
+          ],
+          1,
+          "Villig til at means willing to. The other adjectives need a different preposition or meaning."
+        ],
+        [
+          [
+            "mellem",
+            "fra",
+            "med",
+            "inden"
+          ],
+          2,
+          "Med gives the size of the reduction. One third was saved."
+        ],
+        [
+          [
+            "så",
+            "derfor",
+            "indtil",
+            "selvom"
+          ],
+          3,
+          "The extra time is a drawback that does not change the decision. Use selvom."
+        ]
+      ]
+    },
+    {
+      "key": "bro2",
+      "name": "Samtaler på biblioteket",
+      "passage": "Tre kolleger ville starte en samtalecafé for voksne, der var ved at lære dansk. Det lokale bibliotek tilbød dem et lille rum bag læsesalen. [1] De blev enige om, at alle skulle kunne komme gratis og uden at tilmelde sig.\n\nTil at begynde med inviterede de interesserede til kaffe hver tirsdag klokken ti om formiddagen. [2] Først da caféen flyttede til om aftenen, kom der rigtig mange.\n\nBlandt de nye gæster var Aisha. Hun havde ingen problemer med at tale dansk med én person, men til frokost på arbejdet mistede hun hurtigt tråden. Derfor var det netop de store grupper, hun søgte. [3] Det var en udfordring, som flere andre også kendte.\n\nNogle få deltagere talte så længe, at andre slet ikke nåede at sige noget. Gruppen besluttede derfor, at hver person højst måtte tale i to minutter ad gangen. [4] Alligevel var det svært at holde øje med tiden, mens man lyttede.\n\nDe tre kolleger diskuterede, hvad de kunne gøre. [5] Da den ringede første gang, begyndte alle at grine. Nu bruger de den hver uge.",
+      "items": [
+        [
+          [
+            "Det viste sig dog, at de fleste af dem var på arbejde på det tidspunkt.",
+            "Her kunne de tre kolleger holde deres første møde i fred.",
+            "Den regel gjorde det lettere for de nye at komme til orde.",
+            "Derfor valgte biblioteket at opkræve betaling ved døren.",
+            "Hun ville nemlig gerne lære at følge med, når flere talte på én gang.",
+            "På den måde fik hun både talt dansk og lært sin egen by bedre at kende.",
+            "En af dem foreslog at lægge en telefon med en alarm midt på bordet."
+          ],
+          1,
+          "Her refers to the library room. The following sentence reports a decision made at the meeting."
+        ],
+        [
+          [
+            "Det viste sig dog, at de fleste af dem var på arbejde på det tidspunkt.",
+            "Her kunne de tre kolleger holde deres første møde i fred.",
+            "Den regel gjorde det lettere for de nye at komme til orde.",
+            "Derfor valgte biblioteket at opkræve betaling ved døren.",
+            "Hun ville nemlig gerne lære at følge med, når flere talte på én gang.",
+            "På den måde fik hun både talt dansk og lært sin egen by bedre at kende.",
+            "En af dem foreslog at lægge en telefon med en alarm midt på bordet."
+          ],
+          0,
+          "The morning time conflicts with working hours and explains the switch to evenings."
+        ],
+        [
+          [
+            "Det viste sig dog, at de fleste af dem var på arbejde på det tidspunkt.",
+            "Her kunne de tre kolleger holde deres første møde i fred.",
+            "Den regel gjorde det lettere for de nye at komme til orde.",
+            "Derfor valgte biblioteket at opkræve betaling ved døren.",
+            "Hun ville nemlig gerne lære at følge med, når flere talte på én gang.",
+            "På den måde fik hun både talt dansk og lært sin egen by bedre at kende.",
+            "En af dem foreslog at lægge en telefon med en alarm midt på bordet."
+          ],
+          4,
+          "Hun is Aisha. The sentence explains why she seeks a group despite the difficulty."
+        ],
+        [
+          [
+            "Det viste sig dog, at de fleste af dem var på arbejde på det tidspunkt.",
+            "Her kunne de tre kolleger holde deres første møde i fred.",
+            "Den regel gjorde det lettere for de nye at komme til orde.",
+            "Derfor valgte biblioteket at opkræve betaling ved døren.",
+            "Hun ville nemlig gerne lære at følge med, når flere talte på én gang.",
+            "På den måde fik hun både talt dansk og lært sin egen by bedre at kende.",
+            "En af dem foreslog at lægge en telefon med en alarm midt på bordet."
+          ],
+          2,
+          "Den regel refers to the two-minute limit. Komme til orde means to get a chance to speak."
+        ],
+        [
+          [
+            "Det viste sig dog, at de fleste af dem var på arbejde på det tidspunkt.",
+            "Her kunne de tre kolleger holde deres første møde i fred.",
+            "Den regel gjorde det lettere for de nye at komme til orde.",
+            "Derfor valgte biblioteket at opkræve betaling ved døren.",
+            "Hun ville nemlig gerne lære at følge med, når flere talte på én gang.",
+            "På den måde fik hun både talt dansk og lært sin egen by bedre at kende.",
+            "En af dem foreslog at lægge en telefon med en alarm midt på bordet."
+          ],
+          6,
+          "The alarm supplies the missing reference for den ringede in the next sentence."
+        ]
+      ]
+    },
+    {
+      "key": "bro3",
+      "name": "Mit første job i en genbrugsbutik",
+      "passage": "For et år siden begyndte jeg at arbejde i en genbrugsbutik. Det var min nabo, der gjorde mig opmærksom [1] annoncen. Jeg havde aldrig arbejdet i en butik [2], så jeg var lidt nervøs den første dag.\n\nMin første opgave var at finde ud [3], hvor tøjet skulle hænge. Alt var sorteret efter størrelse. Hvis jeg var i tvivl [4] noget, kunne jeg spørge en af de andre.\n\nI begyndelsen troede jeg, at vi kun skulle sælge tøj. Men det viste [5], at en stor del af arbejdet bestod i at reparere det. En af mine kolleger lærte mig at sy en knap [6] en skjorte.\n\nDet bedste ved arbejdet er alle de mennesker, jeg lærer at [7]. Flere af kunderne kommer hver uge, og efterhånden kan jeg huske, [8] de hedder.\n\nDa jeg startede, arbejdede jeg kun om lørdagen. Nu er jeg der også en aften [9] ugen. Jeg har så meget glæde af arbejdet, at jeg har besluttet mig [10] at fortsætte, selv når jeg begynder på min uddannelse.",
+      "items": [
+        [
+          [
+            "på"
+          ],
+          "Gøre nogen opmærksom på means to draw attention to something."
+        ],
+        [
+          [
+            "før",
+            "tidligere",
+            "forinden"
+          ],
+          "Before the first day she had never worked in a shop. Før means before."
+        ],
+        [
+          [
+            "af"
+          ],
+          "Finde ud af means to find out. The following clause explains what she needed to learn."
+        ],
+        [
+          [
+            "om"
+          ],
+          "Være i tvivl om means to be unsure about."
+        ],
+        [
+          [
+            "sig"
+          ],
+          "Det viste sig means it turned out. The pronoun belongs to the expression."
+        ],
+        [
+          [
+            "i",
+            "på"
+          ],
+          "Sy en knap i en skjorte and sy en knap på en skjorte describe attaching a button."
+        ],
+        [
+          [
+            "kende"
+          ],
+          "Lære nogen at kende means to get to know someone."
+        ],
+        [
+          [
+            "hvad"
+          ],
+          "A name is asked for with Hvad hedder de? An indirect question has the order hvad de hedder."
+        ],
+        [
+          [
+            "om"
+          ],
+          "En aften om ugen means one evening a week."
+        ],
+        [
+          [
+            "for"
+          ],
+          "Beslutte sig for at means to decide to do something."
+        ]
+      ]
+    },
+    {
+      "key": "bro4",
+      "name": "Seks korte tekster",
+      "items": [
+        [
+          "En ny tid",
+          "Hej Malik. Vi har fået et afbud kl. 13. Hvis du vil komme der i stedet for kl. 16, skal du ringe inden kl. 11. Hører vi ikke fra dig, beholder du tiden kl. 16. Hilsen klinikken",
+          [
+            "Malik skal ringe for at beholde tiden kl. 16.",
+            "Klinikken har aflyst tiden kl. 16.",
+            "Malik kan få en tidligere tid, hvis han ringer i tide."
+          ],
+          2,
+          "If he does nothing the original booking stands. Calling before eleven is required to switch."
+        ],
+        [
+          "Lån en ladcykel",
+          "Beboere kan låne gårdens ladcykel gratis i op til fire timer. Nøglen hentes hos viceværten. Når kontoret er lukket, kan nøglen afleveres i postkassen ved siden af døren.",
+          [
+            "Man må beholde cyklen hele dagen.",
+            "Nøglen kan leveres tilbage efter lukketid.",
+            "Man henter nøglen i postkassen."
+          ],
+          1,
+          "The mailbox is for returning the key. The caretaker hands it out."
+        ],
+        [
+          "Ny besked om klassefesten",
+          "Kære forældre. Tak for alle jeres tilbud om at bage. Vi har nu rigeligt med kage. Er der i stedet et par stykker, der vil blive en halv time efter festen og hjælpe med oprydningen?",
+          [
+            "Der mangler hjælp, når festen er slut.",
+            "Alle forældre skal komme en halv time før festen.",
+            "Der er brug for flere kager."
+          ],
+          0,
+          "Rigeligt means plenty. The new request is for help with cleaning up afterwards."
+        ],
+        [
+          "På vej til arbejde",
+          "Hej Bo. Mit tog holder stille igen. Du skal bare begynde mødet uden mig. Jeg har sendt dig de tal, du skal bruge, og jeg regner med at være der, før I når sidste punkt. Mvh Rita",
+          [
+            "Rita vil have mødet udsat.",
+            "Rita beder Bo sende tallene.",
+            "Rita forventer at nå en del af mødet."
+          ],
+          2,
+          "She expects to arrive before the last item. She has already sent the figures."
+        ],
+        [
+          "Byt en bog",
+          "Til bogbyttedagen kan du tage én bog med hjem for hver bog, du afleverer. Vi tager kun imod bøger i god stand. Børnebøger kan godt byttes til bøger for voksne.",
+          [
+            "Du må kun vælge bøger til samme aldersgruppe.",
+            "Du kan bytte to hele, pæne børnebøger til to voksenbøger.",
+            "Du kan aflevere en ødelagt bog og få en ny."
+          ],
+          1,
+          "The exchange is one for one, with a condition on book quality and no matching age requirement."
+        ],
+        [
+          "Musik i gården",
+          "Hvis det regner lørdag, flytter vi koncerten ind i salen. Der er kun plads til 50 personer indenfor. Derfor er man i tilfælde af regn kun sikret en plads, hvis man har bestilt billet på forhånd.",
+          [
+            "En reservation sikrer dig plads, hvis koncerten foregår indendørs.",
+            "Koncerten bliver aflyst, hvis det regner.",
+            "Der er plads til højst 50 personer ude i gården."
+          ],
+          0,
+          "The limit applies indoors. The concert moves rather than being cancelled."
+        ]
+      ]
+    }
+  ]
+]
+
+// Original DU3 practice. The array order is part of the saved question IDs.
+const prompts = [
+  {
+    "id": "mail-class",
+    "form": "Email",
+    "name": "Mit nye danskkursus",
+    "person": "Maja",
+    "body": "Hej! Jeg overvejer at gå til dansk om aftenen ligesom dig. Jeg er dog lidt bekymret for, om jeg kan nå det hele efter arbejde. Kan vi mødes i weekenden?\nKh Maja",
+    "questions": [
+      "Hvordan foregår en typisk undervisningstime?",
+      "Hvad er det sværeste, og hvordan øver du dig?",
+      "Hvornår og hvor kan vi mødes i weekenden?"
+    ],
+    "sample": "Hej Maja\n\nHvor er det dejligt at høre fra dig! Jeg kan godt forstå, at du er i tvivl om aftenholdet. Det var jeg også, før jeg begyndte.\n\nVi starter som regel med at tale om en tekst, som vi har læst hjemme. Bagefter arbejder vi i små grupper. I går skulle vi for eksempel diskutere, om elever må bruge mobilen i skolen.\n\nDet sværeste for mig er at forstå folk, når de taler hurtigt. Derfor hører jeg en kort dansk podcast på vej til arbejde. Jeg lytter til det samme afsnit to gange og prøver derefter at fortælle min kollega, hvad det handlede om.\n\nJeg vil meget gerne mødes på lørdag. Skal vi sige klokken ti på caféen ved stationen? Så kan jeg tage min bog med og vise dig nogle af opgaverne.\n\nMange hilsner\nEmil",
+    "tip": "Notice the order after Derfor and the shift to an indirect question after fortælle. The meeting has both a time and a place."
+  },
+  {
+    "id": "mail-work",
+    "form": "Email",
+    "name": "Den første arbejdsuge",
+    "person": "Jonas",
+    "body": "Hej med dig! Hvordan er det at være startet på et nyt arbejde? Jeg er også nysgerrig efter at høre om dine kolleger. Skal vi tage på en tur sammen snart?\nKh Jonas",
+    "questions": [
+      "Hvordan gik din første uge?",
+      "Fortæl om noget, en kollega gjorde for dig.",
+      "Hvad skal vi lave sammen, og hvornår passer det dig?"
+    ],
+    "sample": "Kære Jonas\n\nTak for din mail. Jeg har faktisk tænkt på dig flere gange i denne uge, fordi mit nye kontor ligger lige ved siden af din gamle skole.\n\nDen første dag var jeg ret nervøs. Jeg kendte ingen, og jeg kunne ikke finde det lokale, hvor vi skulle mødes. Heldigvis kom en af mine nye kolleger forbi og viste mig vej. Hun inviterede mig også med til frokost og fortalte mig lidt om de andre i gruppen. Det gjorde resten af ugen meget lettere.\n\nJeg har virkelig lyst til at komme lidt ud efter en hel uge foran skærmen. Har du tid på søndag? Vi kunne tage toget til skoven ved nitiden og gå en lang tur. Hvis du tager kaffe med, sørger jeg for brød og ost. Ring gerne i morgen, så vi kan aftale detaljerne.\n\nVi ses\nNina",
+    "tip": "A concrete incident answers the question about colleagues. After Hvis du tager kaffe med, the main verb sørger precedes jeg."
+  },
+  {
+    "id": "mail-trip",
+    "form": "Email",
+    "name": "Besøg fra en ven",
+    "person": "Sara",
+    "body": "Hej! Jeg glæder mig til at besøge dig i Danmark næste måned. Jeg kommer fredag aften og rejser søndag efter frokost. Jeg vil gerne opleve din hverdag.\nHilsen Sara",
+    "questions": [
+      "Hvad kan du bedst lide ved at bo i Danmark?",
+      "Hvad savner du fra dit hjemland?",
+      "Hvad vil du foreslå, at vi laver, mens jeg er hos dig?"
+    ],
+    "sample": "Hej Sara\n\nJeg glæder mig også til at se dig! Det bliver hyggeligt at have dig på besøg, selvom vi kun har en enkelt hel dag sammen i den weekend.\n\nDet bedste ved at bo her er, at jeg kan klare det meste på cykel. Jeg cykler både til arbejde og til sprogskole, og på vejen hjem køber jeg ind. Når du kommer, kan du låne min nabos cykel.\n\nJeg savner især de lange frokoster med min familie i Italien. Derhjemme kom der næsten altid gæster om søndagen, og alle hjalp til i køkkenet.\n\nFredag aften kan vi bare spise hjemme. Lørdag vil jeg vise dig markedet og den lille havn, hvor jeg tit går tur. Søndag kunne vi lave en tidlig frokost sammen, så du har god tid til at nå toget bagefter.\n\nKærlig hilsen\nLuca",
+    "tip": "The itinerary respects the arrival and departure in the prompt. Både … og links two destinations and især identifies the main thing the writer misses."
+  },
+  {
+    "id": "mail-food",
+    "form": "Email",
+    "name": "Fælles aftensmad",
+    "person": "Selma",
+    "body": "Hej! På torsdag kommer der otte gæster til middag hos mig. To spiser ikke kød, og jeg har først fri kl. 16. Du er så god til at lave mad til mange mennesker. Kan du hjælpe mig?\nKh Selma",
+    "questions": [
+      "Hvilken ret kan alle spise, og hvorfor passer den til os?",
+      "Hvad kan jeg forberede dagen før?",
+      "Kan du hjælpe på torsdag, og hvad kan du gøre?"
+    ],
+    "sample": "Hej Selma\n\nDet lyder som en rigtig hyggelig aften. Jeg vil foreslå, at du laver en stor gryde suppe med tomater, røde linser og gulerødder. Hvis du bruger grøntsagsbouillon, kan alle spise den, og du behøver kun at lave én ret. Det er også en billig måde at lave mad til mange på, hvis du køber grøntsagerne på tilbud.\n\nDu kan sagtens lave suppen onsdag aften. Når du kommer hjem fra arbejde torsdag, skal du bare varme den op og smage den til. Stil gerne tallerkener og glas frem dagen før, så der er mindre at tænke på.\n\nJeg har fri klokken fire på torsdag og kan være hos dig ved halv fem. Jeg køber brød på vejen og tager min store skål med. Så kan jeg lave en salat, mens du byder gæsterne velkommen.\n\nVenlig hilsen\nIda",
+    "tip": "Instead of listing ingredients only, explain why the dish fits the guests and the schedule. The last paragraph makes a specific offer."
+  },
+  {
+    "id": "debate-meals",
+    "form": "Debate",
+    "name": "Hvordan skal skolemaden serveres?",
+    "person": null,
+    "body": "Din lokale avis diskuterer, om elever skal have hver sin madbakke eller dele maden ved bordet. Skriv et debatindlæg.",
+    "questions": [
+      "Hvad foreslår du, og hvorfor?",
+      "Hvad kan være en ulempe ved dit forslag?",
+      "Hvordan kan skolen løse problemet?"
+    ],
+    "sample": "Lad børnene selv vælge, hvor meget de vil spise\n\nJeg synes, at skolen skal servere frokosten på fælles fade. Børn er ikke lige sultne, og når alle får den samme portion, ender noget af maden let i skraldespanden. Hvis børnene selv kan vælge, tør de måske også smage en ny ret.\n\nDet kan selvfølgelig tage længere tid at rydde op. Jeg forstår godt, at lærerne er bekymrede for, om de kan nå det i en kort frokostpause.\n\nDerfor foreslår jeg, at to elever ved hvert bord får ansvar for at samle tallerkenerne sammen. Klassen kan prøve ordningen i en måned og bagefter tale om, hvad der fungerede bedst for både børn og voksne.",
+    "tip": "A clear heading, an objection and a practical response form a connected argument. Notice the indirect question om de kan nå det."
+  },
+  {
+    "id": "debate-homework",
+    "form": "Debate",
+    "name": "Lektier i skoletiden",
+    "person": null,
+    "body": "Skolebestyrelsen overvejer at give eleverne tid til alle lektier på skolen. Skriv et indlæg til skolens debatforum.",
+    "questions": [
+      "Hvad mener du om forslaget?",
+      "Hvilken forskel kan det gøre for familierne?",
+      "Hvilken ulempe skal skolen tage hensyn til?"
+    ],
+    "sample": "Giv alle elever mulighed for at få hjælp\n\nJeg synes, at eleverne skal have tid til at lave lektier på skolen. Nogle børn har en voksen derhjemme, der kan hjælpe dem, mens andre sidder alene med svære opgaver. På skolen kan de spørge en lærer, når de går i stå.\n\nDet vil også gøre aftenerne mere rolige for mange familier. I stedet for at diskutere matematik lige før sengetid kan forældre og børn bruge tiden sammen.\n\nPå den anden side må skoledagen ikke blive for lang. Derfor skal lektietiden efter min mening ligge inden for det normale skema. Lad os begynde med to dage om ugen og spørge eleverne, hvad de synes.",
+    "tip": "Mens contrasts the two groups. The final paragraph gives a limit and suggests a trial."
+  },
+  {
+    "id": "complaint-coffee",
+    "form": "Complaint",
+    "name": "En defekt kaffemaskine",
+    "person": "kundeservice",
+    "body": "Du købte en kaffemaskine i butikken Kaffehjørnet den 4. marts. Ordrenummeret er 284. Maskinen virker ikke længere. Skriv en klage til kundeservice.",
+    "questions": [
+      "Hvornår opstod problemet, og hvad sker der?",
+      "Hvad har du allerede gjort for at få hjælp?",
+      "Hvilken løsning ønsker du, og hvordan kan butikken kontakte dig?"
+    ],
+    "sample": "Kære kundeservice\n\nJeg skriver, fordi jeg den 4. marts købte en kaffemaskine i jeres butik Kaffehjørnet. Mit ordrenummer er 284. De første dage virkede maskinen fint, men siden i mandags er der ikke kommet vand ud af den, selvom den lyder, som den plejer.\n\nJeg har fulgt vejledningen i den lille bog, der fulgte med maskinen. Desuden ringede jeg til butikken i går. En medarbejder bad mig sende en beskrivelse af problemet sammen med en kopi af kvitteringen. Den har jeg vedhæftet denne mail, så I nemt kan finde mit køb.\n\nJeg vil gerne have maskinen repareret eller byttet. Kan I fortælle mig, om jeg skal tage den med til butikken? Jeg vil også gerne vide, hvor lang tid en reparation normalt tager. I må meget gerne svare på denne mail.\n\nVenlig hilsen\nPeter Holm",
+    "tip": "The order number and date identify the purchase. Polite indirect questions make the requested next step clear."
+  },
+  {
+    "id": "complaint-class",
+    "form": "Complaint",
+    "name": "Et ændret kursus",
+    "person": "kursuskontor",
+    "body": "Du betalte for et aftenkursus med otte møder om tirsdagen kl. 18. Efter to møder blev resten flyttet til onsdag kl. 15. Skriv til kursuskontoret.",
+    "questions": [
+      "Hvad har ændret sig?",
+      "Hvorfor passer den nye tid dig dårligt?",
+      "Hvad foreslår du, og hvornår har du brug for et svar?"
+    ],
+    "sample": "Kære kursuskontor\n\nJeg skriver angående det aftenkursus i fotografering, som jeg tilmeldte mig i sidste måned. Da jeg betalte for kurset, stod der i programmet, at vi skulle mødes otte tirsdage klokken 18. Jeg har været med de første to gange og er meget glad for undervisningen.\n\nI går fik vi imidlertid besked om, at de sidste seks møder er flyttet til onsdag klokken 15. Det giver mig et problem, fordi jeg arbejder til klokken 17 hver onsdag. Jeg kan desværre ikke bytte vagt så mange uger i træk.\n\nKan I tilbyde mig en plads på et andet aftenhold? Hvis det ikke er muligt, vil jeg gerne have pengene tilbage for de sidste seks gange. Jeg håber, at I kan svare inden fredag, så jeg kan planlægge næste uge.\n\nMed venlig hilsen\nAsta Lund",
+    "tip": "The old and new arrangements are kept separate. The proposed alternative and response deadline make the complaint actionable."
+  },
+  {
+    "id": "review-gym",
+    "form": "Review",
+    "name": "En prøvetime i et træningscenter",
+    "person": null,
+    "body": "Du har deltaget i en gratis prøvetime for begyndere. Skriv en anmeldelse til et lokalt forum.",
+    "questions": [
+      "Hvordan foregik timen?",
+      "Hvad fungerede godt, og hvad kunne være bedre?",
+      "Hvem vil du anbefale timen til, og hvorfor?"
+    ],
+    "sample": "En tryg start, men lidt for mange deltagere\n\nI går prøvede jeg en gratis træningstime for begyndere i det nye center. Først viste træneren os tre øvelser. Derefter gik vi sammen to og to og skiftedes til at træne og holde pause.\n\nJeg kunne godt lide, at træneren forklarede hver øvelse med almindelige ord. Hun viste også en lettere måde at lave øvelserne på. Desværre var vi så mange, at jeg måtte vente længe på hjælp, da jeg blev usikker.\n\nJeg vil anbefale timen til folk, der gerne vil prøve at træne sammen med andre. Hvis man har brug for meget personlig vejledning, ville jeg dog vælge et mindre hold.",
+    "tip": "The heading gives a balanced verdict. The closing recommendation identifies who would benefit and who might prefer a smaller class."
+  },
+  {
+    "id": "review-repair",
+    "form": "Review",
+    "name": "Besøg på en reparationscafé",
+    "person": null,
+    "body": "Dit bibliotek har åbnet en reparationscafé. Skriv en anmeldelse af dit første besøg på byens hjemmeside.",
+    "questions": [
+      "Hvad tog du med, og hvilken hjælp fik du?",
+      "Hvad overraskede dig ved besøget?",
+      "Vil du anbefale stedet, og hvad bør nye gæster vide?"
+    ],
+    "sample": "Tag din gamle lampe med og lær noget nyt\n\nI lørdags besøgte jeg bibliotekets nye reparationscafé med en gammel læselampe. Jeg regnede med, at jeg bare skulle aflevere den og komme tilbage senere. I stedet satte en frivillig sig ved siden af mig og forklarede, hvad der var galt med lampen.\n\nDet overraskede mig, hvor hyggeligt det var at vente. Mens jeg sad med en kop kaffe, talte jeg med en nabo, som jeg ellers kun plejer at hilse på.\n\nJeg vil bestemt anbefale caféen til alle, der har lyst til at lære noget. Kom dog i god tid, for da jeg gik hjem ved middagstid, stod der allerede ti mennesker i kø.",
+    "tip": "The contrast between expectation and experience gives the review a focus. Mens introduces two simultaneous actions."
+  },
+  {
+    "id": "comment-phones",
+    "form": "Comment",
+    "name": "Mobilfri frikvarterer",
+    "person": null,
+    "body": "En forælder skriver på skolens forum. “Alle elever bør lægge mobilen væk i frikvartererne.” Skriv en kommentar til forslaget.",
+    "questions": [
+      "Er du enig i forslaget?",
+      "Hvilken erfaring eller hvilket eksempel bygger du din mening på?",
+      "Hvilken regel vil du foreslå?"
+    ],
+    "sample": "Lad mobilen blive i tasken i den første pause\n\nJeg er enig i, at børnene har brug for tid sammen uden en skærm. Jeg synes dog ikke, at skolen behøver at forbyde telefoner i alle pauser.\n\nDa jeg besøgte en klasse sidste år, så jeg en gruppe elever, der brugte deres telefoner til at lave en lille film sammen. De talte meget med hinanden, selvom de havde mobilen i hånden. Det synes jeg også er en form for fællesskab.\n\nMit forslag er, at alle lader mobilen ligge i tasken i dagens første pause. I de andre pauser kan lærerne og eleverne sammen beslutte, hvornår det giver mening at bruge den.",
+    "tip": "The writer partly agrees and uses a counterexample. Note the contrast between dog in a main clause and selvom in a subordinate clause."
+  },
+  {
+    "id": "comment-clothes",
+    "form": "Comment",
+    "name": "En garderobe fuld af tøj",
+    "person": null,
+    "body": "En blogger vil smide alt det tøj ud, som hun ikke har brugt i et år. En læser foreslår, at hun i stedet holder en byttedag. Skriv din egen kommentar.",
+    "questions": [
+      "Hvilket forslag støtter du, og hvorfor?",
+      "Hvordan har du selv håndteret tøj, du ikke bruger?",
+      "Hvad kan bloggeren gøre for at undgå problemet fremover?"
+    ],
+    "sample": "Hold en byttedag før du køber mere\n\nJeg synes, at læserens idé om en byttedag er rigtig god. Bare fordi man ikke længere bruger en jakke, betyder det jo ikke, at andre ikke kan få glæde af den.\n\nSidste vinter inviterede jeg fire venner hjem til mig. Vi tog hver især noget tøj med, som vi gerne ville af med. Min gamle frakke passede perfekt til en af mine venner, og jeg fik selv en varm trøje. Resten afleverede vi i en genbrugsbutik.\n\nHvis du vil undgå at fylde skabet igen, kan du prøve at vente en uge, før du køber noget nyt. Det har hjulpet mig med at bruge færre penge på tøj.",
+    "tip": "One story supports the recommendation. The final conditional moves from the writer’s experience to the reader’s next step."
+  }
+]
+
+// Prompts are for speaking aloud. No microphone or recording is required.
+const oralTopics = [
+ ['Kostvaner og sund livsstil','vaner · ændringer · priser · eksempel · forslag',[
+  'Hvordan har dine kostvaner ændret sig gennem årene?',
+  'Hvorfor kan det være svært at ændre sine vaner?',
+  'Hvilken rolle spiller prisen, når du køber mad?',
+  'Hvordan kan skoler gøre det lettere at vælge sund mad?',
+  'Hvad ville du ændre, hvis du havde mere tid i hverdagen?']],
+ ['Undervisningsformer i Danmark','gruppearbejde · fag · feedback · erfaring · forskelle',[
+  'Hvad kan elever lære af hinanden?',
+  'Hvornår foretrækker du selv at arbejde alene?',
+  'Hvordan kan en lærer hjælpe en elev, der er kommet bagud?',
+  'Hvordan fik du selv feedback, da du gik i skole?',
+  'Hvad ville du ændre ved undervisningen, hvis du var lærer?']],
+ ['Jobmuligheder for udlændinge','erfaring · netværk · sprog · ansøgninger · råd',[
+  'Hvorfor kan det være svært at få sit første job i et nyt land?',
+  'Hvornår er det særlig vigtigt at kunne dansk?',
+  'Hvordan kan en virksomhed tage godt imod en ny kollega?',
+  'Hvad kan man gøre, hvis man er overkvalificeret til et job?',
+  'Hvilket råd ville du give en ven, der søger arbejde i Danmark?']],
+ ['Fleksible arbejdstider','frihed · mødetider · børn · samarbejde · grænser',[
+  'Hvordan ser en god arbejdsdag ud for dig?',
+  'Hvilke fag egner sig bedst til fleksible arbejdstider?',
+  'Kan fleksibilitet gøre det sværere at holde fri? Hvorfor?',
+  'Hvordan kan kolleger sikre, at de stadig mødes?',
+  'Hvilke fordele kan der være ved faste arbejdstider?']],
+ ['Ligestilling på arbejdsmarkedet','uddannelse · løn · ledelse · barsel · løsninger',[
+  'Hvorfor vælger nogle unge stadig traditionelle fag?',
+  'Hvilken betydning kan rollemodeller have?',
+  'Hvilke fordele og ulemper ser du ved kønskvoter?',
+  'Hvordan kan barselsorlov påvirke ens arbejdsliv?',
+  'Hvad kan en arbejdsplads gøre for at skabe lige muligheder?']],
+ ['Motion i hverdagen','tid · transport · vaner · motivation · fællesskab',[
+  'Hvordan kan man få mere bevægelse ind i en travl hverdag?',
+  'Hvad gør det lettere at holde fast i en god vane?',
+  'Hvilken forskel gør det at træne sammen med andre?',
+  'Hvad kan kommunen gøre for folk, der ikke har råd til et fitnesscenter?',
+  'Hvordan har dit eget forhold til motion ændret sig?']],
+ ['Psykisk trivsel og sociale medier','kontakt · sammenligning · søvn · regler · balance',[
+  'Hvornår hjælper sociale medier dig med at holde kontakt?',
+  'Hvilke problemer kan der opstå, når man sammenligner sig med andre?',
+  'Hvad mener du om mobilfri pauser i skolen?',
+  'Hvilket ansvar har forældre for børns vaner på nettet?',
+  'Hvordan ville en uge uden sociale medier være for dig?']],
+ ['Frivilligt arbejde','foreninger · fællesskab · tid · erfaring · ansvar',[
+  'Hvilken slags frivilligt arbejde kunne du tænke dig at lave?',
+  'Hvad kan en frivillig selv få ud af arbejdet?',
+  'Hvorfor har nogle svært ved at finde tid til det?',
+  'Hvordan kan foreninger hjælpe nye borgere med at lære dansk?',
+  'Hvilke opgaver bør efter din mening løses af ansatte?']],
+ ['Ligestilling i familien','arbejdstid · husarbejde · børn · aftaler · forventninger',[
+  'Hvad er en retfærdig fordeling af opgaverne i et hjem?',
+  'Hvilken betydning har forældrenes arbejdstider?',
+  'Hvad kan børn lære af at hjælpe til derhjemme?',
+  'Hvordan kan man tale om forskellige forventninger i en familie?',
+  'Hvad har ændret sig fra den ene generation til den næste?']],
+ ['Tøjforbrug og miljø','reklamer · genbrug · pris · kvalitet · valg',[
+  'Hvad lægger du selv vægt på, når du køber tøj?',
+  'Hvorfor køber vi nogle gange mere, end vi har brug for?',
+  'Hvilke ulemper kan der være ved at købe brugt tøj?',
+  'Hvordan kunne en byttedag fungere i dit kvarter?',
+  'Hvilket ansvar har butikkerne for vores forbrug?']],
+ ['Brug-og-smid-væk-kulturen','holdbarhed · reparation · priser · producenter · vaner',[
+  'Hvorfor køber mange nyt, selv om det gamle kan repareres?',
+  'Har du selv prøvet at få noget repareret? Hvordan gik det?',
+  'Hvad kan man lære på en reparationscafé?',
+  'Hvordan kan producenter gøre det lettere at beholde tingene længere?',
+  'Hvornår synes du, det giver mening at købe noget nyt?']],
+ ['Bæredygtighed i hverdagen','transport · madspild · indkøb · økonomi · løsninger',[
+  'Hvilken lille ændring har gjort en forskel i din hverdag?',
+  'Hvad gør det svært at vælge offentlig transport?',
+  'Hvordan kan man undgå at smide så meget mad ud?',
+  'Kan man spare penge ved at leve mere bæredygtigt? Giv et eksempel.',
+  'Hvad bør kommunen gøre, og hvad kan borgerne selv gøre?']]
+]
+
+
+
+
+// Short multiple-choice items use the first option as the key. The full papers store explicit answer indices.
 const skills = {
   vocab: {label:'Vocabulary', hint:'Choose the word or phrase that best fits the Danish context.'},
   build: {label:'Sentence building', hint:'Select the chunks in order. The first chunk is fixed. Select a placed chunk to return it.'},
-  read: {label:'Reading', hint:'Read the passage and choose the answer supported by the text.'},
+  read: {label:'Reading', hint:'Find details, select missing sentences or supply one word in context.'},
   write: {label:'Timed writing', hint:'Choose a task, set your practice time and review your draft against the checklist.'}
 }
 const sets = [], bank = {}
 function add(skill,id,name,intro,rows,passage=''){
- const ids=rows.map((row,i)=>{
+ const ids=[...rows,...(extensions[id]||[])].map((row,i)=>{
   const key=id+'-'+i
   let [prompt,a,b,c,tip]=row
   if(skill==='build'){
@@ -426,6 +2054,35 @@ De fleste ville gerne prøve en ret uden kød. [2] For at holde prisen nede valg
 Den første onsdag solgte kantinen 30 portioner. [3] Salget var altså fordoblet på en uge.
 
 Efter en måned besluttede køkkenet at beholde retten. [4] De andre dage kan man stadig vælge mellem de sædvanlige retter.`)
+for(const group of practiceTopics) add(...group)
+
+const formats = ['Vælg et ord eller udtryk','Find den manglende sætning','Skriv ét ord','Læs en kort tekst']
+const instructions = ['Choose from four options for each gap.','Choose the sentence that fits both sides of each gap. Two sentences are extra.','Supply one word per gap. Other natural answers may be possible.','Read six different everyday messages. Watch for conditions and exceptions.']
+const readingRuns = []
+for(const [p,sections] of papers.entries()){
+ const run={name:'Læseprøve '+(p+1),ids:[]}
+ sections.forEach(({key,name,passage='',items},part)=>{
+  let ids=items.map((item,k)=>{
+   const id=key+'-'+k, n=k+1
+   const q={id,set:key,skill:'read',part:part+1,gap:n,prompt:formats[part]+' til ['+n+']'}
+   if(part===2){
+    const [accepted,tip]=item
+    Object.assign(q,{typed:true,answer:accepted[0],accepted,tip})
+   }else if(part===3){
+    const [heading,text,options,index,tip]=item
+    Object.assign(q,{prompt:'Hvad er rigtigt?',heading,passage:text,options,answer:options[index],tip})
+   }else{
+    const [options,index,tip]=item
+    Object.assign(q,{options,answer:options[index],tip})
+   }
+   bank[id]=q
+   return id
+  })
+  sets.push({id:key,skill:'read',name:run.name+' · '+(part+1)+'. '+name,passage,ids,intro:instructions[part]})
+  run.ids.push(...ids)
+ })
+ readingRuns.push(run)
+}
 const tasks = {
  w1a:['En ny studiecafé','Din klasse vil åbne en studiecafé på skolen. Skriv tre forslag til elevrådet i punktform.', ['Hvornår skal studiecaféen være åben?', 'Hvilke fag skal man kunne få hjælp til?', 'Hvordan kan I få flere elever til at komme?']],
  w1b:['En fælles frokost','På fredag skal dit hold spise frokost sammen i kantinen. Skriv tre punkter til klassens opslagstavle.', ['Hvilken ret tager du med?', 'Hvad skal de andre huske at tage med?', 'Hvordan kan I undgå madspild?']],
@@ -434,10 +2091,19 @@ const tasks = {
  w2b:['Et år før studiet','Hej! Jeg bliver student til sommer. Jeg overvejer at tage et sabbatår, men jeg er også blevet tilbudt en plads på en uddannelse i Aarhus. Jeg har brug for dit råd.\nKh.\nMads',['Hvad gjorde du selv, da du var færdig med skolen?', 'Hvad kan jeg bruge et sabbatår til?', 'Hvad synes du, jeg skal vælge, og hvorfor?'],'Mads'],
  w2c:['En grøn aften','Hej! Min klasse holder en fest på skolen fredag den 22. januar kl. 18. Vi vil servere et måltid helt uden animalske produkter. Jeg håber, du kan hjælpe!\nHilsen\nAmina',['Kan du være med til festen, og hvorfor eller hvorfor ikke?', 'Hvilken plantebaseret ret vil du foreslå?', 'Hvordan kan vi få flere til at prøve den nye mad?'],'Amina']
 }
+for(const task of prompts){
+ const {id,form,name,body,questions,person}=task
+ const type=person?1:2, min=person?125:100
+ const title='Opgave '+type+' · '+name
+ tasks[id]=[name,body,questions,person]
+ bank[id]={id,set:id,skill:'write',form,type,title,body,questions,person,min,article:!person}
+ sets.push({id,skill:'write',name:title,intro:form+' · At least '+min+' words',ids:[id]})
+}
 for(const [id,[name,body,questions,person]] of Object.entries(tasks)){
- const type=person?2:1, title='Opgave '+type+' · '+name
- bank[id]={id,set:id,skill:'write',type,title,body,questions,person}
- sets.push({id,skill:'write',name:title,intro:type===1?'Bullet points only · 3 prompts':'Email · At least 90 words',ids:[id]})
+ if(bank[id])continue
+ const type=person?2:1, title='Warm-up · '+name
+ bank[id]={id,set:id,skill:'write',type,title,body,questions,person,legacy:true,bullets:!person,min:person?90:0,form:person?'Email':'Notes'}
+ sets.push({id,skill:'write',name:title,intro:type===1?'Planning practice · 3 bullet points':'Short email · At least 90 words',ids:[id]})
 }
 const topics=Object.fromEntries(sets.map(t=>[t.id,t]))
 const graded=Object.keys(bank).filter(k=>bank[k].skill!=='write')
@@ -486,6 +2152,8 @@ Vi ses
 Alket`,'This answer keeps the time and place unchanged, includes a reason for accepting, suggests a fully plant-based meal and explains how a tasting might encourage others.']
 }
 
+for(const {id,sample,tip} of prompts) models[id]=[sample,tip]
+
 
 function shuffle(items){
  const a=items.slice()
@@ -500,25 +2168,41 @@ function scrambled(parts){
  if(pieces.join(' ')===parts.join(' ')) pieces.push(pieces.shift())
  return pieces
 }
-function mixed(results){
- let chosen=[]
- for(const [skill,count] of [['vocab',4],['build',4],['read',2]]){
-  let group=shuffle(sets.filter(t=>t.skill===skill))
-  for(let i=0;i<count;i++){
-   const choices=group[i].ids
-   const rank=id=>results[id]?.correct?2:results[id]?1:0
-   chosen.push(shuffle(choices).sort((a,b)=>rank(a)-rank(b))[0])
-  }
+// Prefer unseen items, then mistakes, then the least recently solved.
+function rotation(ids,results){
+ const rank=id=>!results[id]?0:results[id].correct?2:1
+ return shuffle(ids).sort((a,b)=>rank(a)-rank(b)||(results[a]?.last||0)-(results[b]?.last||0))
+}
+function sample(skill,count,results){
+ const queues=sets.filter(t=>t.skill===skill).map(t=>rotation(t.ids,results))
+ const picks=[]
+ while(picks.length<count&&queues.some(q=>q.length)){
+  const choices=rotation(queues.filter(q=>q.length).map(q=>q[0]),results)
+  const batch=choices.slice(0,count-picks.length)
+  picks.push(...batch)
+  for(const queue of queues)if(batch.includes(queue[0]))queue.shift()
  }
- return shuffle(chosen)
+ return picks
+}
+function mixed(results){
+ return shuffle([...sample('vocab',4,results),...sample('build',4,results),...sample('read',2,results)])
+}
+function matches(q,text){
+ if(!q.typed)return q.answer===text
+ return q.accepted.includes(text.trim().normalize('NFC').toLocaleLowerCase('da-DK'))
 }
 const countWords=text=>(text.match(/[\p{L}\p{N}]+(?:[-’'][\p{L}\p{N}]+)*/gu)||[]).length
 function writingChecks(t,lines){
- if(t.type===1) return lines.map(a=>countWords(a)>0)
+ if(t.bullets) return lines.map(a=>countWords(a)>0)
  let text=lines[0].trim()
  const parts=text.split(/\n+/).map(x=>x.trim()).filter(Boolean)
+ if(t.article)return [
+  countWords(parts.slice(1).join(' '))>=t.min,
+  parts.length>1&&countWords(parts[0])>0,
+  !parts.some(v=>/^(?:[•*-]|\d+\.)\s+/.test(v))
+ ]
  return [
- countWords(text)>=90,
+ countWords(text)>=t.min,
  /^(hej(?:sa)?|kære|goddag|godaften|godmorgen|halløj|dav)\b/iu.test(parts[0]||''),
  parts.slice(1).slice(-3).some(s=>/^(?:(?:med |de |mange |mine |en |den |de aller)?(?:kærlige? |venlige? |bedste |varme |søde? |kærligste )?(?:hilsen|hilsner)|mvh|kh|knus|kram|vi ses|hilsner herfra)(?:[\s!,.]|$)/iu.test(s))
  ]
@@ -528,10 +2212,11 @@ function localDay(date=new Date()){
 }
 function updateResult(state,id,attempt){
  const old=state.results[id]
- state.results[id]={correct:attempt===bank[id].answer,answer:attempt,tries:(old?.tries||0)+1,hits:(old?.hits||0)+Number(attempt===bank[id].answer),last:Date.now()}
+ state.results[id]={correct:matches(bank[id],attempt),answer:attempt,tries:(old?.tries||0)+1,hits:(old?.hits||0)+Number(matches(bank[id],attempt)),last:Date.now()}
  state.days[localDay()]=(state.days[localDay()]||0)+1
 }
 function errors(results){return graded.filter(id=>results[id]&&!results[id].correct).sort((a,b)=>results[b].last-results[a].last)}
+
 
 
 
@@ -603,7 +2288,8 @@ function week(){
  }
  const daily=state.days[localDay()]||0
  return `<section class="week"><h2>This week</h2><div class="panel"><div class="between"><strong class="daily">${icon('goal')}Daily goal</strong><strong>${daily} / ${state.goal}</strong></div>${bar(daily,state.goal)}
- <div class="days">${days}</div><div class="weekly">${active} active day${active===1?'':'s'} &nbsp;·&nbsp; ${n} exercise${n===1?'':'s'} finished</div></div></section>`
+ <div class="days">${days}</div><div class="weekly">${active} active day${active===1?'':'s'} &nbsp;·&nbsp; ${n} exercise${n===1?'':'s'} finished</div></div>
+ <a href="#speaking" class="panel oralink"><span class="tile build">${icon('play',18)}</span><div class="grow"><strong>Speaking practice</strong><small>${state.round?'Resume your round':state.spoken?state.spoken+' round'+(state.spoken===1?'':'s')+' completed':'Draw a topic · 90-second talk'}</small></div>${icon('right',17)}</a></section>`
 }
 function home(){
  const sess=state.session,ongoing=sess&&!sess.finished,more=ongoing&&sess.mode==='mix'
@@ -621,15 +2307,19 @@ function home(){
  <div class="panel rows" id="topicRows">${homeRows()}</div></section>${week()}</div>`
 }
 function homeRows(){
- const visible=filter==='all'?['small','pairs','order','passive','reflexive','school','contrast','trends',...sets.filter(t=>['read','write'].includes(t.skill)).map(t=>t.id)].map(k=>topics[k]):sets.filter(t=>t.skill===filter)
- return visible.map(t=>row(t)).join('')
+ const list=filter==='all'?sets:sets.filter(t=>t.skill===filter)
+ const early=['small','pairs','order','passive','reflexive','school','contrast','trends']
+ const visible=filter==='all'?[...early.map(k=>topics[k]),...sets.filter(t=>!early.includes(t.id))]:list
+ if(filter!=='all')return visible.map(t=>row(t)).join('')
+ return visible.slice(0,8).map(t=>row(t)).join('')+`<details class="moreTopics"><summary>More topics (${visible.length-8})</summary>${visible.slice(8).map(t=>row(t)).join('')}</details>`
 }
 function back(link='home',label='Practice'){return `<a href="#${link}" class="back">${icon('back',17)}${label}</a>`}
 function skill(){
  const s=skills[id],list=sets.filter(t=>t.skill===id),ids=all(id)
  main.innerHTML=`<div class="narrow">${back()}<div class="skilltop ${id}">${art(id)}<div><h1>${s.label}</h1><p>${s.hint}</p></div></div>
- ${id==='write'?`<p class="muted note">Opgave 1 uses bullet points only. Opgave 2 is an email of at least 90 words. Timers are adjustable practice targets.</p>`:''}
- <div class="between sectiontitle"><h2>${id==='read'?'Texts':id==='write'?'Writing tasks':'Topics'}</h2><span>${ids.filter(done).length} / ${ids.length} ${id==='write'?'reviewed':'correct'}</span></div>
+ ${id==='write'?'<p class="muted note">Practise an email of at least 125 words or an opinion piece of at least 100 words with a headline. The six warm-ups at the end use shorter formats. Timers are adjustable.</p>':''}
+ ${id==='read'?`<div class="panel runners"><h3>Full reading practice</h3><p class="note">Four parts · 29 questions each. Check each answer as you go, or choose an individual part below.</p><div class="runs">${readingRuns.map((r,i)=>goBtn(icon('play',15)+r.name,'paper/'+i,'outline')).join('')}</div></div>`:''}
+ <div class="between sectiontitle"><h2>${id==='read'?'Reading sets':id==='write'?'Writing tasks':'Topics'}</h2><span>${ids.filter(done).length} / ${ids.length} ${id==='write'?'reviewed':'correct'}</span></div>
  <div class="panel rows">${list.map(t=>row(t,true)).join('')}</div>
  ${id==='write'?'':goBtn(icon('play',16)+'Practise this skill','blend','primary spaced')}</div>`
 }
@@ -638,7 +2328,7 @@ function progress(){
  main.innerHTML=`<div class="pagetop"><h1>Progress</h1><p>Each question counts once towards mastery. A correct retry clears a mistake.</p></div>
  <div class="stats">${[['Questions mastered',graded.filter(done).length+' / '+graded.length],['Accuracy across attempts',attempts?Math.round(hits*100/attempts)+'%':'—'],['Writing tasks reviewed',Object.keys(state.written).length+' / '+Object.keys(tasks).length]].map(([l,v])=>`<div class="panel"><span>${l}</span><b>${v}</b></div>`).join('')}</div>
  <div class="lower"><section><h2>Skill breakdown</h2><div class="panel rows">${Object.keys(skills).map(s=>{let ids=all(s),num=ids.filter(done).length;return `<a href="#skill/${s}" class="row ${s}">${pill(s)}<div class="grow"><div class="between"><strong>${skills[s].label}</strong><span>${num} / ${ids.length}</span></div>${bar(num,ids.length)}</div>${icon('right',16)}</a>`}).join('')}</div>
- <p class="note">Daily activity counts each checked answer and completed writing review. Your drafts and progress are saved in this browser.</p>${goBtn("Study settings","settings","outline")}</section>${week()}</div>
+ <p class="note">Daily activity counts checked answers, writing reviews and speaking rounds. Your drafts and progress are saved in this browser.</p>${goBtn("Study settings","settings","outline")}</section>${week()}</div>
  ${Object.keys(state.written).length?'<section class="sectiontitle"><h2>Reviewed writing</h2><div class="panel rows">'+Object.keys(state.written).map(k=>`<a class="row" href="#saved/${k}">${pill('write')}<strong class="grow">${bank[k].title}</strong>${state.written[k].date}${icon('right',16)}</a>`).join('')+'</div></section>':''}`
 }
 function fullAnswer(q,a=q.answer){return q.skill==='build'?q.start+' '+a+'.':q.prompt.includes("___")?q.prompt.replace("___",a):a}
@@ -647,10 +2337,10 @@ function mistakes(){
  main.innerHTML=`<div class="narrow"><div class="pagetop"><h1>Mistakes</h1><p>${err.length?'Answer a question correctly to remove it from this list.':'Questions you miss will appear here with your answer and an explanation.'}</p></div>
  ${err.length?goBtn(icon('mistakes')+'Review all ('+err.length+')','review','primary')+`<div class="mistakes">${err.map(k=>{
   const q=bank[k]
-  return `<article class="panel">${tag(q.skill,topics[q.set].name)}<h3 lang="da">${q.prompt}</h3>
+  return `<article class="panel">${tag(q.skill,topics[q.set].name)}<h3 lang="da">${q.heading||q.prompt}</h3>
   ${q.skill==='build'?'<p lang="da">'+q.start+' …</p>':''}
   <details><summary>See answer and explanation</summary>
-  ${topics[q.set].passage?'<p lang="da" class="passage">'+topics[q.set].passage+'</p>':''}
+  ${(q.passage||topics[q.set].passage)?'<p lang="da" class="passage">'+(q.passage||topics[q.set].passage)+'</p>':''}
   <p>Your answer &nbsp; <span class="bad" lang="da">${esc(fullAnswer(q,state.results[k].answer))}</span></p><p>Correct answer &nbsp; <b lang="da" class="good">${fullAnswer(q)}</b></p><p>${q.tip}</p></details>
   ${goBtn('Try again','retry/'+k,'outline')}</article>`
  }).join('')}</div>`:`<div class="empty panel">${art('read')}<h2>No mistakes to review</h2>${goBtn(icon('play',16)+'Start mixed practice','mix')}</div>`}</div>`
@@ -679,30 +2369,58 @@ function start(ids,title,mode,origin){
 }
 function prepare(){
  const s=state.session,q=bank[s.ids[s.index]]
- Object.assign(s,{order:q.pieces?scrambled(q.pieces):shuffle(q.options),pick:[],checked:false})
+ Object.assign(s,{order:q.typed?[]:q.pieces?scrambled(q.pieces):q.part===2?q.options.slice():shuffle(q.options),pick:[],entry:'',checked:false})
  save()
 }
+function oneWord(q,s,lock){
+ return `<label class="note" for="answerWord">Write one word in Danish. Press Enter to check.</label>
+ <input id="answerWord" type="text" lang="da" maxlength="45" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(s.entry)}" ${lock}>
+ ${lock?'':'<div class="letters">'+['æ','ø','å'].map(ch=>goBtn(ch,'letter/'+ch,'outline small')).join('')+'</div>'}`
+}
+function completeAnswer(q,s){
+ return q.typed?/^[\p{L}\p{M}]+(?:[-’'][\p{L}\p{M}]+)*$/u.test(s.entry.trim()):s.pick.length===(q.pieces?s.order.length:1)
+}
+function readingPanel(q,t,s,passage){
+ const filled=new Map()
+ for(const key of s.ids.slice(0,s.index)){
+  const prev=bank[key]
+  if(prev.set===q.set&&!s.wrong.includes(key)){
+   const word=prev.typed&&state.results[key]?.correct?state.results[key].answer:prev.answer
+   filled.set(prev.gap??t.ids.indexOf(key)+1,esc(word))
+  }
+ }
+ const highlighted=passage.replace(/\[(\d+)\]/g,(gap,n)=>{
+  if(q.prompt.includes(gap))return '<mark>'+gap+'</mark>'
+  return filled.has(+n)?'<span class="solved">'+filled.get(+n)+'</span>':gap
+ })
+ const focus=highlighted.split('\n\n').find(p=>p.includes('<mark>'))
+ const compact=focus&&highlighted!==focus
+ return `<article class="panel reader" lang="da"><h2>${q.heading||t.name}</h2>
+  ${compact?`<div class="snippet"><p class="passage">${focus}</p><details><summary lang="en">Read the full text</summary><p class="passage">${highlighted}</p></details></div>`:''}
+  <p class="passage ${compact?'whole':''}">${highlighted}</p></article>`
+}
 function quiz(){
- const s=state.session,q=bank[s.ids[s.index]],t=topics[q.set],building=!!q.pieces,reading=!!t.passage
+ const s=state.session,q=bank[s.ids[s.index]],t=topics[q.set],building=!!q.pieces
+ const passage=q.passage||t.passage, reading=!!passage
  if(s.finished)return summary()
- const selected=()=>s.pick.map(i=>s.order[i]).join(' ')
- let correct=s.checked&&selected()===q.answer,lock=s.checked?'disabled':''
- const complete=s.pick.length===(building?s.order.length:1)
- const choices=`<div class="answers" lang="da">${s.order.map((a,i)=>{
+ const selected=()=>q.typed?s.entry.trim():s.pick.map(i=>s.order[i]).join(' ')
+ let correct=s.checked&&matches(q,selected()),lock=s.checked?'disabled':''
+ const complete=completeAnswer(q,s)
+ const choices=q.typed?oneWord(q,s,lock):`<div class="answers" lang="da">${s.order.map((a,i)=>{
   let cls=s.checked?(a===q.answer?'right':s.pick.includes(i)?'wrong':''):s.pick.includes(i)?'picked':''
-  return goBtn(`<b>${'ABC'[i]}</b><span>${a}</span>${cls==='right'?icon('check'):cls==='wrong'?icon('cross'):''}`,'pick/'+i,'choice '+cls,`${lock} aria-pressed="${s.pick.includes(i)}"`)
+  return goBtn(`<b>${'ABCDEFGH'[i]}</b><span>${a}</span>${cls==='right'?icon('check'):cls==='wrong'?icon('cross'):''}`,'pick/'+i,'choice '+cls,`${lock} aria-pressed="${s.pick.includes(i)}"`)
  }).join('')}</div>`
  const chips=`<div class="sentence ${s.checked?(correct?'right':'wrong'):''}" lang="da"><strong>${q.start}</strong> ${s.pick.map((i,j)=>goBtn(s.order[i],'undo/'+j,'chunk placed',lock)).join(' ')}${complete?'.':'<span class="slot"></span>'}</div>
  <div class="pool" lang="da" ${s.checked?'hidden':''}>${s.order.map((a,i)=>goBtn(a,'pick/'+i,'chunk '+(s.pick.includes(i)?'used':''),s.pick.includes(i)?'disabled':lock)).join(' ')}</div>`
  main.innerHTML=`<div class="${reading?'':'narrow'}">
  <div class="between qhead">${back(s.origin,'Leave session')}<span>${s.index+1} / ${s.ids.length}</span></div>
  ${bar(s.index+Number(s.checked),s.ids.length)}
- <div class="quizlayout ${reading?'split':''}">${reading?`<article class="panel reader" lang="da"><h2>${t.name}</h2><p class="passage">${t.passage.replace(/\[\d\]/g,a=>q.prompt.includes(a)?'<mark>'+a+'</mark>':a)}</p></article>`:''}
- <section class="panel question">${tag(q.skill,reading?'Reading':t.name)}<h1 lang="da">${q.prompt.replace('___','<span class="blank">___</span>')}</h1>
+ <div class="quizlayout ${reading?'split':''}">${reading?readingPanel(q,t,s,passage):''}
+ <section class="panel question">${tag(q.skill,q.part?'Læsning · Opgave '+q.part:reading?'Reading':t.name)}<h1 lang="da">${q.prompt.replace('___','<span class="blank">___</span>')}</h1>
  ${building?'<p class="note">'+skills.build.hint+'</p>':''}
  ${building?chips:choices}
- ${s.checked?`<div role="status" class="feedback ${correct?'right':'wrong'}"><strong>${icon(correct?'check':'cross')}${correct?'Correct!':'Not quite'}</strong>
- ${(!correct||q.prompt.includes('___')||building)?'<div class="solution" lang="da">'+fullAnswer(q)+'</div>':''}<p>${q.tip}</p></div>`:''}
+ ${s.checked?`<div role="status" class="feedback ${correct?'right':'wrong'}"><strong>${icon(correct?'check':'cross')}${correct?'Correct!':q.typed?'Check your word':'Not quite'}</strong>
+ ${q.typed?`<div class="solution" lang="da">${q.accepted.join(' / ')}</div>${correct?'':'<p>This word is outside the practice key. Another natural answer may fit.</p>'}`:(!correct||q.prompt.includes('___')||building)?'<div class="solution" lang="da">'+fullAnswer(q)+'</div>':''}<p>${q.tip}</p></div>`:''}
  <div class="actions">${building&&!s.checked?goBtn('Clear','clear','text',s.pick.length?'':'disabled'):'<span></span>'}
  ${s.checked?goBtn(s.index===s.ids.length-1?'See results':'Next question','next'):goBtn('Check answer','check','primary',complete?'':'disabled')}</div>
  </section></div></div>`
@@ -711,6 +2429,10 @@ function summary(){
  const s=state.session
  main.innerHTML=`<div class="narrow"><div class="panel empty sessionend">${art(s.wrong.length?'vocab':'read')}<p class="eyebrow">${s.title}</p>
  <h1>${s.correct} / ${s.ids.length} correct</h1>
+ ${s.mode.startsWith('paper-')?`<div class="breakdown">${[1,2,3,4].map(part=>{
+  const ids=s.ids.filter(k=>bank[k].part===part)
+  return `<div>Opgave ${part}<strong>${ids.filter(k=>!s.wrong.includes(k)).length} / ${ids.length}</strong></div>`
+ }).join('')}</div>`:''}
  <p>${s.wrong.length?'Your missed questions are ready to review.':'Flot klaret! You answered every question correctly.'}</p>
  <div class="centered">${s.wrong.length?goBtn('Retry mistakes ('+s.wrong.length+')','redo'):goBtn('Practise again','again')}<a class="outline" href="#${s.origin}">Done</a></div></div></div>`
 }
@@ -718,7 +2440,7 @@ function quizAction(action,arg){
  const s=state.session
  if(!s)return
  const q=bank[s.ids[s.index]],i=Number(arg)
- if(action==='again')return start(s.mode==='mix'?mixed(state.results):s.ids,s.title,s.mode,s.origin)
+ if(action==='again')return start(s.mode==='mix'?mixed(state.results):s.mode.startsWith('blend-')?sample(s.mode.slice(6),10,state.results):s.ids,s.title,s.mode,s.origin)
  if(action==='redo')return start(s.wrong,'Review mistakes','review',s.origin)
  if(s.finished)return
  if(action==='next'&&s.checked){
@@ -730,15 +2452,22 @@ function quizAction(action,arg){
  if(action==='pick'&&!s.pick.includes(i))s.pick=q.pieces?[...s.pick,i]:[i]
  if(action==='undo')s.pick.splice(i,1)
  if(action==='clear')s.pick=[]
- if(action==='check'&&s.pick.length===(q.pieces?s.order.length:1)){
-  let attempt=s.pick.map(j=>s.order[j]).join(' ')
+ if(action==='letter'&&q.typed){
+  const field=$('#answerWord')
+  field.setRangeText(arg,field.selectionStart,field.selectionEnd,'end')
+  field.focus();field.dispatchEvent(new Event('input',{bubbles:true}));return
+ }
+ if(action==='check'&&completeAnswer(q,s)){
+  let attempt=q.typed?s.entry.trim():s.pick.map(j=>s.order[j]).join(' ')
   s.checked=true
   updateResult(state,q.id,attempt)
-  if(attempt===q.answer)s.correct++
+  if(matches(q,attempt))s.correct++
   else s.wrong.push(q.id)
   showHead()
  }
+ const readingOpen=$('.snippet details')?.open
  save();quiz()
+ if(readingOpen&&$('.snippet details'))$('.snippet details').open=true
  if(s.checked){
   $('[data-action="next"]').focus({preventScroll:true})
   $('.actions').scrollIntoView({block:'nearest'})
@@ -755,8 +2484,8 @@ const pad=n=>String(n).padStart(2,'0')
 function remaining(d){return d.end?Math.max(0,Math.ceil((d.end-Date.now())/1000)):d.left}
 function timeText(d){let r=remaining(d);return pad(Math.floor(r/60))+':'+pad(r%60)}
 function newDraft(q){
- const min=q.type===1?10:25
- return {id:q.id,lines:q.person?['']:['','',''],minutes:min,left:min*60,end:null,checks:[],started:false,review:false,completed:false,expired:false,last:Date.now()}
+ const min=q.bullets?10:q.article?20:25
+ return {id:q.id,lines:q.bullets?['','','']:[''],minutes:min,left:min*60,end:null,checks:[],started:false,review:false,completed:false,expired:false,last:Date.now()}
 }
 function begin(d){
  d.started=true;d.end=Date.now()+d.left*1000;d.last=Date.now();save()
@@ -770,7 +2499,7 @@ function tick(){
   pause(d);d.review=true;d.expired=true;save();writing();window.scrollTo(0,0)
  }else if($('#clock'))$('#clock').textContent=timeText(d)
 }
-function draftText(q,d){return q.person?d.lines[0]:d.lines.map(l=>'• '+l.trim()).join('\n')}
+function draftText(q,d){return q.bullets?d.lines.map(l=>'• '+l.trim()).join('\n'):d.lines[0]}
 function timerControls(d){
  return `<div class="timing">${!d.started?`<label class="minutes"><input type="number" id="minutes" min="1" max="120" value="${d.minutes}" aria-label="Minutes"> min</label>`:''}<strong id="clock">${timeText(d)}</strong>${d.expired?'<span>Time’s up</span>':!d.review?goBtn(d.end?icon('pause',15)+'Pause':icon('play',15)+(d.started?'Resume':'Start timer'),'timer','outline small'):''}</div>`
 }
@@ -779,24 +2508,24 @@ function writing(){
  const d=saved?state.written[id]:(state.drafts[id]??=newDraft(q))
  if(!d)return navigate('progress',true)
  if(!saved&&d.end&&remaining(d)===0){pause(d);d.review=true;d.expired=true;save()}
- const email=q.type===2,review=d.review||d.completed
+ const email=!!q.person,review=d.review||d.completed
  let text=draftText(q,d)
  const questionList=q.questions.map(v=>'<li>'+v+'</li>').join('')
  const writingPrompt=`<section class="panel prompt"><h2 lang="da">${tasks[id][0]}</h2><p class="passage" lang="da">${esc(q.body)}</p>
- ${email?'<p lang="da"><b>Skriv en e-mail til '+q.person+'. Svar på alle tre spørgsmål. Skriv mindst 90 ord, og husk en passende indledning og afslutning.</b></p>':''}
+ ${email?'<p lang="da"><b>Skriv en e-mail til '+(q.person==='kursuskontor'?'kursuskontoret':q.person)+'. Svar på alle tre spørgsmål. Skriv mindst '+q.min+' ord, og husk en passende indledning og afslutning.</b></p>':q.article?'<p lang="da"><b>Skriv en sammenhængende tekst på mindst 100 ord. Giv teksten en overskrift, der viser din holdning.</b></p>':''}
  <ol lang="da">${questionList}</ol>
- <p class="note">${email?'Use a greeting on its own line, then answer each question. Finish with a closing and your name.':'Use one short bullet per question. Leave out greetings, closing lines and extra paragraphs.'} Keep the facts in the prompt unchanged.</p></section>`
- const editor=`<section class="panel editor"><div class="between"><h2>Your ${email?'email':'bullet points'}</h2>${goBtn(icon('reset',16)+'New attempt','restart','text')}</div>
+ <p class="note">${email?'Use a greeting on its own line, then answer each question. Finish with a closing and your name.':q.article?'Put a headline on its own first line. The counter measures the body only. Explain your view with examples in connected paragraphs.':'Use one short bullet per question. Leave out greetings, closing lines and extra paragraphs.'} Keep the facts in the prompt unchanged.</p></section>`
+ const editor=`<section class="panel editor"><div class="between"><h2>Your ${q.bullets?'bullet points':q.form==='Debate'?'debate post':q.form.toLowerCase()}</h2>${goBtn(icon('reset',16)+'New attempt','restart','text')}</div>
  <p class="note" id="timerNote">${d.expired?'Extra time. Your original timer has ended.':d.end?'The timer keeps running when you leave. Your draft is saved.':d.started?'Paused. Typing will resume the timer.':'Choose 1–120 practice minutes. The timer starts when you type or select Start timer.'}</p>
- ${email?`<textarea spellcheck="false" lang="da" id="draft0" data-line="0" aria-label="Din e-mail" placeholder="Skriv din e-mail her …">${esc(d.lines[0])}</textarea>`:
+ ${!q.bullets?`<textarea spellcheck="false" lang="da" id="draft0" data-line="0" aria-label="Din tekst" placeholder="${q.article?'Overskrift på første linje …':'Skriv din e-mail her …'}">${esc(d.lines[0])}</textarea>`:
  d.lines.map((l,i)=>`<label class="bullet" lang="da"><span>•</span><textarea rows="2" data-line="${i}" id="draft${i}" aria-label="${q.questions[i]}" placeholder="Punkt ${i+1}">${esc(l)}</textarea></label>`).join('')}
  <div id="indicators"></div><div class="actions"><span></span>${goBtn("Review writing","assess")}</div></section>`
  const preview=`<section class="panel preview"><h2>${d.completed?'Reviewed answer':'Your answer'}</h2><div class="passage" lang="da">${esc(text)||'—'}</div><div id="indicators"></div>
  ${d.completed?`<p class="note">Self-assessed on ${d.date}. ${d.expired?'Completed with extra time.':''}</p><div class="actions"><a href="#skill/write" class="outline">All tasks</a>${goBtn('New attempt','restart')}</div>`:''}</section>`
  const model=models[id]
- const example=`<details class="example"><summary>Compare with a sample answer</summary><p class="passage" lang="da">${model[0]}</p><p class="note">${email?countWords(model[0])+' words · ':''}${model[1]}</p></details>`
+ const example=`<details class="example"><summary>Compare with a sample answer</summary><p class="passage" lang="da">${model[0]}</p><p class="note">${!q.bullets?countWords(q.article?model[0].split('\n').slice(1).join(' '):model[0])+' words · ':''}${model[1]}</p></details>`
  main.innerHTML=`<div class="between writehead ${!review?'editable':''}">${back(saved?'progress':'skill/write',saved?'Progress':'Timed writing')}${d.completed?tag('write','Self-assessed'):timerControls(d)}</div>
- <div class="between writeTitle"><h1>Opgave ${q.type}</h1><span>${email?'Email · 90+ words':'Bullet points only'}</span></div>
+ <div class="between writeTitle"><h1>${q.legacy?'Warm-up':'Opgave '+q.type}</h1><span>${q.bullets?'Bullet points only':q.form+' · '+q.min+'+ words'}</span></div>
  ${d.expired&&!d.completed?'<p class="timeout" role="status">Time’s up. Your draft is saved. Review it now or keep editing in extra time.</p>':''}
  <div class="split writing">${review?`<div>${preview}${example}</div>`:writingPrompt}${review?rubric(q,d):editor}</div>
  ${review?'<details class="reviewprompt"><summary>Read the original task</summary>'+writingPrompt+'</details>':''}`
@@ -806,13 +2535,13 @@ function writing(){
 }
 function indicators(q,d){
  const checks=writingChecks(q,d.lines)
- const labels=q.person?[countWords(d.lines[0])+' / 90 words','Greeting','Closing']:[checks.filter(Boolean).length+' / 3 bullet points']
- $('#indicators').innerHTML=labels.map((v,i)=>`<span class="${(q.person?checks[i]:checks.every(Boolean))?'good':''}">${(q.person?checks[i]:checks.every(Boolean))?icon('check',16):''}${v}</span>`).join('')
+ const labels=q.article?[countWords(d.lines[0].trim().split('\n').slice(1).join(' '))+' / '+q.min+' words','Headline','No bullets']:q.person?[countWords(d.lines[0])+' / '+q.min+' words','Greeting','Closing']:[checks.filter(Boolean).length+' / 3 bullet points']
+ $('#indicators').innerHTML=labels.map((v,i)=>`<span class="${(q.bullets?checks.every(Boolean):checks[i])?'good':''}">${(q.bullets?checks.every(Boolean):checks[i])?icon('check',16):''}${v}</span>`).join('')
 }
 function criteria(q){
- return [...q.questions.map(v=>'<span lang="da">'+v+'</span>'),q.person?'I greeted '+q.person+' by name and ended with a suitable sign-off and my name.':'Each bullet is a short, relevant point. I left out email greetings and sign-offs.',
+ return [...q.questions.map(v=>'<span lang="da">'+v+'</span>'),q.person?'I used a greeting that fits the recipient, a suitable sign-off and my name.':q.article?'My headline clearly states my opinion and fits the text.':'Each bullet is a short, relevant point. I left out email greetings and sign-offs.',
  'I kept all the facts, places and times from the task unchanged.',
- q.person?'I linked my ideas clearly and gave reasons or examples where requested.':'My points are easy to understand without extra explanation.',
+ q.bullets?'My points are easy to understand without extra explanation.':'I linked my ideas with varied clauses and gave reasons or examples.',
  'I checked verb position, endings, spelling and punctuation.']
 }
 function rubric(q,d){
@@ -823,8 +2552,12 @@ function rubric(q,d){
 }
 function rubricUpdate(q,d){
  let checks=writingChecks(q,d.lines),issues=[]
- if(q.person){
-  if(!checks[0])issues.push('Write at least 90 words.')
+ if(q.article){
+  if(!checks[0])issues.push('Write at least '+q.min+' words below your headline.')
+  if(!checks[1])issues.push('Give your text a headline on its own line.')
+  if(!checks[2])issues.push('Use connected paragraphs instead of bullet points.')
+ }else if(q.person){
+  if(!checks[0])issues.push('Write at least '+q.min+' words.')
   if(!checks[1])issues.push('Begin with a greeting such as “Hej '+q.person+'” or “Kære '+q.person+'”.')
   if(!checks[2])issues.push('Put your closing near the end on a new line, e.g. “Venlig hilsen” followed by your name.')
  }else if(!checks.every(Boolean))issues.push('Fill in all three bullet points.')
@@ -858,12 +2591,19 @@ function writeAction(action,arg){
 }
 document.addEventListener('input',e=>{
  const tr=e.target
+ if(section==='session'&&tr.id==='answerWord'){
+  const s=state.session,q=bank[s.ids[s.index]]
+  if(s.checked)return
+  s.entry=tr.value;save()
+  $('[data-action="check"]').disabled=!completeAnswer(q,s)
+  return
+ }
  if(section!=='writing'||!main.contains(tr))return
  const q=bank[id],d=state.drafts[id]
  if(tr.id==='minutes'){
   if(tr.validity.valid&&tr.value){d.minutes=Number(tr.value);d.left=d.minutes*60;$('#clock').textContent=timeText(d);save()}
  }else if(tr.dataset.line!==undefined){
-  if(!q.person&&/[\r\n]|^\s*[•*-]\s+/.test(tr.value))tr.value=tr.value.replace(/[\r\n]+/g,' ').replace(/^\s*[•*-]\s+/,'')
+  if(q.bullets&&/[\r\n]|^\s*[•*-]\s+/.test(tr.value))tr.value=tr.value.replace(/[\r\n]+/g,' ').replace(/^\s*[•*-]\s+/,'')
   d.lines[Number(tr.dataset.line)]=tr.value;d.last=Date.now()
   d.checks=[]
   if(!d.end&&!d.expired){
@@ -876,6 +2616,11 @@ document.addEventListener('input',e=>{
  }
 })
 document.addEventListener('change',e=>{
+ if(section==='speaking'&&e.target.dataset.topic!==undefined){
+  const pair=state.pair??=[0,1]
+  pair[Number(e.target.dataset.topic)]=Number(e.target.value)
+  save();speakView();$('[data-topic="'+e.target.dataset.topic+'"]').focus()
+ }
  if(e.target.id==='filter'){
   filter=e.target.value;$('#topicRows').innerHTML=homeRows()
  }
@@ -892,7 +2637,12 @@ document.addEventListener('click',e=>{
  if(action==='resume')return navigate('session')
  if(action==='review')return start(missed(),'Mistakes','review','mistakes')
  if(action==='retry')return start([arg],topics[bank[arg].set].name,'single','mistakes')
- if(action==='blend')return start(shuffle(all(id)).slice(0,10),skills[id].label,'blend-'+id,'skill/'+id)
+ if(action==='paper'){
+  const run=readingRuns[Number(arg)]
+  return start(run.ids,run.name,'paper-'+arg,'skill/read')
+ }
+ if(action==='blend')return start(sample(id,10,state.results),skills[id].label,'blend-'+id,'skill/'+id)
+ if(section==='speaking')return speakAction(action)
  if(section==='session')return quizAction(action,arg)
  if(section==='writing'||section==='saved')return writeAction(action,arg)
 })
@@ -906,11 +2656,73 @@ dlg.addEventListener('submit',e=>{
 })
 document.addEventListener('keydown',e=>{
  if(dlg.open||e.altKey||e.ctrlKey||e.metaKey||section!=='session'||e.repeat)return
- if(['1','2','3'].includes(e.key)&&!bank[state.session.ids[state.session.index]].pieces){
+ if(e.target.id==='answerWord'){
+  if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('[data-action="check"]')?.click()}
+  return
+ }
+ if(/^[1-8]$/.test(e.key)&&!bank[state.session.ids[state.session.index]].pieces){
   const b=$('[data-action="pick/'+(Number(e.key)-1)+'"]')
   if(b)b.click()
  }
 })
+// A round survives navigation. Store only topics, timers and self-review counts.
+function speakView(){
+ const pair=state.pair||[0,1],round=state.round
+ let body
+ if(!round){
+  const menus=pair.map((chosen,i)=>`<label class="picker">Topic ${i+1}<span class="select"><select data-topic="${i}" lang="da">${oralTopics.map(([name],j)=>`<option value="${j}" ${chosen===j?'selected':''} ${pair[1-i]===j?'disabled':''}>${name}</option>`).join('')}</select>${icon('down',16)}</span></label>`).join('')
+  body=`<h2>Choose two topics</h2><p class="note">Draw one at random. Use the keywords to give a 90-second talk in Danish, then answer follow-up questions for 3–4 minutes. Speak aloud or practise with a partner.</p>
+   <div class="topicpair">${menus}</div>
+   <div class="actions">${goBtn('Shuffle pair','pair','outline')}${goBtn('Draw a topic','draw')}</div>`
+ }else{
+  const [name,cues]=oralTopics[round.index]
+  const follow=round.phase==='questions',ready=round.phase==='ready'
+  const time=`<div class="timing"><strong id="clock">${timeText(round)}</strong>${remaining(round)?goBtn(round.end?'Pause':'Resume','hold','outline small'):'<span role="status">Time’s up</span>'}</div>`
+  body=`<div class="between">${tag('build',ready?'Your topic':follow?'Question '+(round.step+1)+' / 5':'Your talk')}${ready?'':time}</div>
+   <h2 lang="da">${name}</h2>
+   ${follow?`<p class="spoken" aria-live="polite" lang="da">${round.questions[round.step]}</p><p class="note">Give a reason or an example. The four minutes cover all five questions.</p>`:
+   `<p class="spoken" lang="da">${cues}</p><p class="note">Introduce your topic, describe one concrete experience and explain your opinion. Use the keywords as a reminder.</p>`}
+   <div class="actions">${goBtn('Change topics','abandon','text')}
+   ${ready?goBtn(icon('play',15)+'Start 90-second talk','talk'):!follow?goBtn('Start follow-ups','follow'):round.step<4?goBtn('Next question','question'):goBtn('Review round','reflect')}</div>`
+  if(round.phase==='review')body=`<h2 lang="da">${name}</h2><p class="note">Before you finish, say one sentence you would improve. Try it again with a more precise verb or a clearer example.</p>
+   <ul lang="da"><li>Fik jeg forklaret min holdning?</li><li>Gav jeg et konkret eksempel?</li><li>Svarede jeg direkte på spørgsmålene?</li></ul>
+   <div class="actions">${goBtn('Try again','repeat','outline')}${goBtn('Finish round','spoken')}</div>`
+ }
+ main.innerHTML=`<div class="narrow">${back()}<div class="skilltop build">${art('build')}<div><h1>Speaking practice</h1><p>12 topics · 60 follow-up questions</p></div></div>
+  <section class="panel oral">${body}</section><p class="note">Rounds completed · ${state.spoken||0} &nbsp; · &nbsp; Self-assessed. No audio is recorded.</p></div>`
+}
+function speakAction(action){
+ const r=state.round
+ if(action==='pair')state.pair=shuffle(oralTopics.map((_,i)=>i)).slice(0,2)
+ if(action==='draw'||action==='repeat'){
+  const index=action==='repeat'?r.index:shuffle(state.pair||[0,1])[0]
+  state.round={index,questions:shuffle(oralTopics[index][2]),step:0,phase:'ready'}
+ }
+ if(action==='talk'||action==='follow'){
+  const left=action==='talk'?90:240
+  Object.assign(r,{phase:action==='talk'?'talk':'questions',left,end:Date.now()+left*1000})
+ }
+ if(action==='hold'){
+  if(r.end)pause(r)
+  else r.end=Date.now()+r.left*1000
+ }
+ if(action==='question'&&r.step<4)r.step++
+ if(action==='reflect'){pause(r);r.phase='review'}
+ if(action==='spoken'&&r?.phase==='review'){
+  state.spoken=(state.spoken||0)+1
+  state.days[localDay()]=(state.days[localDay()]||0)+1
+  state.round=null
+ }
+ if(action==='abandon')state.round=null
+ save();speakView()
+}
+function speakTick(){
+ const r=state.round
+ if(!r?.end)return
+ if(!remaining(r)){pause(r);speakView()}
+ else $('#clock').textContent=timeText(r)
+}
+
 function route(){
  clearInterval(timer);if(dlg.open)dlg.close()
  ;[section,id]=location.hash.slice(1).split('/')
@@ -923,6 +2735,7 @@ function route(){
  if(section==='session'&&!state.session||section==='skill'&&!Object.hasOwn(skills,id)||['saved','writing'].includes(section)&&!Object.hasOwn(tasks,id))section='home'
  showHead()
  if(section==='skill')skill()
+ else if(section==='speaking'){speakView();timer=setInterval(speakTick,500)}
  else if(section==='progress')progress()
  else if(section==='mistakes')mistakes()
  else if(section==='session')quiz()

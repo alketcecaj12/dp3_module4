@@ -241,3 +241,29 @@ input[type=checkbox]{width:19px;height:19px;accent-color:#217962;margin:3px 0 0;
 @media(max-width:590px){.writehead.editable:has([data-action=timer]):not(:has(input)) .timing{width:auto}.writehead .back{font-size:.87rem}.writehead.editable .timing .small{padding-inline:10px}}
 
 @media(max-width:355px){.head nav a svg{display:none}.badge{padding-inline:4px}.day b{width:26px;height:26px}.week .panel{padding:15px}.card{padding:11px 9px}.card .count{font-size:.77rem}.card h3{font-size:.88rem}}
+/* Extended reading and speaking practice */
+.moreTopics summary{padding:18px 22px;color:var(--ink);border-top:1px solid var(--line);font-size:.98rem}
+.moreTopics summary:hover,.oralink:hover{background:var(--tint)}
+.oralink{display:flex;align-items:center;gap:12px}
+.oralink small{display:block;color:var(--muted);margin-top:3px}
+.runners,.oral{margin:22px 0}
+.runs,.letters,.topicpair{display:flex;gap:10px;flex-wrap:wrap}
+.runners .note,.oral .note{margin:10px 0 18px}
+.reader mark{border-radius:5px;background:#ffe5a0;padding:1px 5px;color:var(--ink);font-weight:700}
+#answerWord{margin:10px 0;width:100%;padding:12px 14px;border:1px solid #adbdc9;border-radius:10px;background:white;font-size:1.15rem}
+.letters button{min-width:45px;font-size:1.05rem}
+.breakdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px auto}
+.breakdown div{background:var(--tint);padding:12px;border-radius:11px;font-size:.95rem}
+.breakdown strong{display:block;margin-top:3px}
+.oral .between{flex-wrap:wrap}
+.oral .between+h2{margin-top:20px}
+.picker{flex:1 1 270px;min-width:0;font-weight:600}
+.picker select{width:100%;margin-top:6px;min-height:44px;text-overflow:ellipsis}
+.spoken{background:#edf4fc;border-radius:12px;line-height:1.55;padding:20px;margin:20px 0;font-size:1.22rem}
+.oral ul{padding-left:22px;line-height:1.8}
+@media(max-width:760px){.breakdown{grid-template-columns:repeat(2,1fr)}.lower:has(#topicRows) .week{display:contents}.lower:has(#topicRows) .oralink{grid-row:1;margin:0}.lower:has(#topicRows) .week h2{margin-bottom:-20px}.lower:has(#topicRows) .week .panel:not(.oralink){margin-top:0}}
+
+.solved{font-weight:600;color:#137256}
+.snippet{display:none}
+@media(min-width:761px) and (min-height:730px){.reader:has(mark)+.question:not(:has(.choice:nth-child(5))){position:sticky;top:15px}}
+@media(max-width:760px){.snippet{display:block}.reader .whole{display:none}.snippet details{margin-top:14px}.question,.reader{min-width:0;overflow-wrap:anywhere}}

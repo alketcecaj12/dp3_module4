@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong>Danskuddannelse 3 · Modul 4</strong><br>
-  90 original activities in Danish, with explanations in English.
+  264 activities in Danish with English explanations, plus 12 speaking topics.
 </p>
 
 <h3 align="center">
@@ -39,21 +39,37 @@ For a quick warm-up, open [Danskly](https://alketcecaj12.github.io/dp3_module4/)
 
 | Skill | Activities | What you'll do |
 | --- | ---: | --- |
-| [Vocabulary](https://alketcecaj12.github.io/dp3_module4/#skill/vocab) | 36 | Pick the right small word in *De små dumme ord*, complete phrases like *have svært ved*, and talk about school and changing trends. |
-| [Sentence building](https://alketcecaj12.github.io/dp3_module4/#skill/build) | 32 | Put words in order, turn active sentences into passive ones, and practise reflexive verbs, *hvorimod* and *derimod*. |
-| [Reading](https://alketcecaj12.github.io/dp3_module4/#skill/read) | 16 | Read four short texts. Find the detail that changes the meaning of a school notice or work out which sentence is missing from a story. |
-| [Timed writing](https://alketcecaj12.github.io/dp3_module4/#skill/write) | 6 | Write short bullet points or a complete email, then compare your draft with a sample answer. |
+| [Vocabulary](https://alketcecaj12.github.io/dp3_module4/#skill/vocab) | 100 | Practise small words such as *jo* and *dog*, common expressions, pronouns and connectors in conversations about food, work, school and reuse. |
+| [Sentence building](https://alketcecaj12.github.io/dp3_module4/#skill/build) | 72 | Arrange chunks to form indirect questions and subordinate clauses. Practise tense, adjective endings, comparisons, passive and reflexive verbs. |
+| [Reading](https://alketcecaj12.github.io/dp3_module4/#skill/read) | 74 | Start with four short readings or try either of the two 29-question practice sets. |
+| [Timed writing](https://alketcecaj12.github.io/dp3_module4/#skill/write) | 18 | Write emails, complaints, debate posts, reviews and comments. Compare each draft with a sample answer. |
+
+**[Speaking practice](https://alketcecaj12.github.io/dp3_module4/#speaking)** is under **This week** on the desktop homepage. Choose two of 12 topics, draw one and give a 90-second talk from five keywords. Then spend up to four minutes answering five shuffled questions. There are 60 follow-ups in all. You assess your own speech. The app does not record audio.
 
 **Got one wrong?** Read the explanation, then come back to [Mistakes](https://alketcecaj12.github.io/dp3_module4/#mistakes). Each question stays there until you get it right. [Progress](https://alketcecaj12.github.io/dp3_module4/#progress) shows your accuracy, daily activity and reviewed writing.
 
+## Practise a reading set
+
+Choose **Læseprøve 1** or **Læseprøve 2** for a continuous run. Each part is also available on its own.
+
+1. Choose from four options for each of eight gaps.
+2. Place five missing sentences using a bank of seven.
+3. Type one word in each of ten gaps. Use the **æ ø å** buttons if needed. The key accepts common alternatives, but other valid answers may exist.
+4. Read six everyday messages and decide what each one really says.
+
+You get feedback as you go and a score for each part at the end. On small screens the current paragraph appears first. Select **Read the full text** to see the rest.
+
 ## Practise the writing tasks
 
-- **[Opgave 1 · En ny studiecafé](https://alketcecaj12.github.io/dp3_module4/#writing/w1a)** — Your class wants to open a study café. Give the student council three suggestions in bullet points, one per question.
-- **[Opgave 2 · Karakterer i skolen](https://alketcecaj12.github.io/dp3_module4/#writing/w2a)** — Sofie wants your opinion on school grades. Reply in at least **90 words**. Greet her, answer all three questions and sign off.
+- [Mit nye danskkursus](https://alketcecaj12.github.io/dp3_module4/#writing/mail-class) asks you to reply to Maja in **125+ words**. Answer all three questions, say hello and sign off.
+- [Hvordan skal skolemaden serveres?](https://alketcecaj12.github.io/dp3_module4/#writing/debate-meals) asks for a debate post of **100+ words**. Give your view in a headline on its own line. The counter excludes that line.
+- [En defekt kaffemaskine](https://alketcecaj12.github.io/dp3_module4/#writing/complaint-coffee) lets you practise reporting a problem and asking for a specific solution.
 
-The timer starts when you type or press **Start timer**. You can adjust the 10- and 25-minute defaults before you begin. The app checks the format and word count. Use **Review writing** to judge how clearly you answered each question and whether the tone fits.
+The original six shorter warm-ups are still available, including [En ny studiecafé](https://alketcecaj12.github.io/dp3_module4/#writing/w1a) for bullet points and [Karakterer i skolen](https://alketcecaj12.github.io/dp3_module4/#writing/w2a) for a 90-word email.
 
-*These are original practice exercises. The questions and time limits are unofficial.*
+Choose a duration before you start. The timer begins when you type or press **Start timer**. The app checks format and length. Use **Review writing** to evaluate clarity, tone and whether you answered every question.
+
+*All activities are original, unofficial study material. The practice timers, checks and scores are for self-study.*
 
 ## Make it yours
 
@@ -68,7 +84,11 @@ The app uses HTML, CSS and JavaScript. No npm dependencies are required.
 
 | File | Purpose |
 | --- | --- |
-| [dist/course.js](dist/course.js) | Questions, prompts, answer keys and writing samples |
+| [dist/course.js](dist/course.js) | Course structure, original exercises and stable activity IDs |
+| [dist/practice.js](dist/practice.js) | Additional vocabulary and sentence building |
+| [dist/papers.js](dist/papers.js) | Four-part reading sets, answer keys and explanations |
+| [dist/prompts.js](dist/prompts.js) | Writing tasks and sample answers |
+| [dist/oral.js](dist/oral.js) | Oral topics, keywords and follow-up questions |
 | [dist/logic.js](dist/logic.js) | Grading, mixed sessions, word counting and mistake tracking |
 | [dist/app.js](dist/app.js) | Interface, timers and browser storage |
 | [dist/main.css](dist/main.css) | Layout and styles |
@@ -81,13 +101,13 @@ To preview the editable version, run the following command from the project dire
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-For vocabulary and reading questions, put the correct answer first. The app shuffles the options for display. In sentence challenges, use `|` to separate the fixed opening from the movable chunks. Append new items to preserve the IDs used for saved progress.
+For vocabulary and short readings, put the correct answer first. The full reading sets use explicit zero-based answer indices or lists of accepted words. The sentence bank stays in a fixed order during each set. In sentence challenges, use `|` to separate the fixed opening from the movable chunks. Append new items to preserve the IDs used for saved progress.
 
-After editing, run the tests and rebuild with Node.js 22.12 or newer.
+After editing, rebuild and run the tests with Node.js 22.12 or newer.
 
 ```sh
-node --test study.test.mjs
 node build-offline.mjs
+node --test study.test.mjs
 ```
 
 GitHub Pages serves the generated `index.html` at the root of `main`. Commit that file alongside your source changes so the public and offline editions stay in sync.
