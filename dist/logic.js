@@ -7,6 +7,19 @@ export function shuffle(items){
  }
  return a
 }
+// A fresh round shuffles a copy. Each fixed pool gets a different opener
+// until every item has led once, even if the user left without answering.
+export function freshRound(ids,history=[],current){
+ const deck=shuffle(ids)
+ if(deck.length<2)return {deck,history:deck.slice()}
+ const used=new Set(history)
+ const unused=deck.filter(id=>!used.has(id))
+ const candidates=unused.length?unused:deck.filter(id=>id!==history.at(-1))
+ const first=candidates.find(id=>id!==current)??candidates[0]
+ const at=deck.indexOf(first)
+ ;[deck[at],deck[0]]=[deck[0],deck[at]]
+ return {deck,history:[...(unused.length?history:[]),first]}
+}
 export function scrambled(parts){
  let pieces=shuffle(parts)
  if(pieces.join(' ')===parts.join(' ')) pieces.push(pieces.shift())

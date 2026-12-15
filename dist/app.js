@@ -1,6 +1,6 @@
 import {oralTopics} from './oral.js'
 import {skills,bank,topics,sets,graded,tasks,models,readingRuns} from './course.js'
-import {shuffle,scrambled,mixed,countWords,writingChecks,localDay,updateResult,errors,matches,sample} from './logic.js'
+import {shuffle,freshRound,scrambled,mixed,countWords,writingChecks,localDay,updateResult,errors,matches,sample} from './logic.js'
 
 const $=q=>document.querySelector(q), main=$('#main'), dlg=$('#dialog')
 const key='danskly-jan27-v1'
@@ -71,15 +71,19 @@ function week(){
  <div class="days">${days}</div><div class="weekly">${active} active day${active===1?'':'s'} &nbsp;·&nbsp; ${n} exercise${n===1?'':'s'} finished</div></div>
  <a href="#speaking" class="panel oralink"><span class="tile build">${icon('play',18)}</span><div class="grow"><strong>Speaking practice</strong><small>${state.round?'Resume your round':state.spoken?state.spoken+' round'+(state.spoken===1?'':'s')+' completed':'Draw a topic · 90-second talk'}</small></div>${icon('right',17)}</a></section>`
 }
+function resumeBox(origin){
+ const s=state.session
+ if(!s||s.finished||(origin&&s.origin!==origin))return ''
+ return `<div class="resume"><span>In progress &nbsp;·&nbsp; ${s.title} &nbsp;·&nbsp; ${s.index+1} / ${s.ids.length}</span>${goBtn('Resume','resume','outline')}</div>`
+}
 function home(){
- const sess=state.session,ongoing=sess&&!sess.finished,more=ongoing&&sess.mode==='mix'
  let last=Object.values(state.drafts).filter(d=>d.started&&!d.completed).sort((a,b)=>b.last-a.last)[0]
  main.innerHTML=`
  <section class="hero"><div class="sky"></div><div class="hello">
  <div class="eyebrow">Danskuddannelse 3 <i></i> Modul 4</div>
  <h1 lang="da">Hej, ${esc(state.name)}!</h1>
- <div class="start">${goBtn(icon('play',16)+(more?'Resume practice':'Start mixed practice'),more?'resume':'mix','primary red')}<span>${more?(sess.index+1)+' of 10':'10 questions'}</span></div></div></section>
- ${ongoing&&!more?`<div class="resume"><span>In progress &nbsp;·&nbsp; ${sess.title}</span>${goBtn('Resume','resume','outline')}</div>`:''}
+ <div class="start">${goBtn(icon('play',16)+'Start mixed practice','mix','primary red')}<span>10 questions</span></div></div></section>
+ ${resumeBox()}
  ${last?`<a class="resume" href="#writing/${last.id}"><span>Writing draft &nbsp;·&nbsp; ${bank[last.id].title}</span><strong>Resume</strong></a>`:''}
  <section class="bySkill"><h2>Practice by skill</h2><div class="cards">${Object.keys(skills).map(card).join('')}</div></section>
  <div class="lower"><section><div class="between topicHead"><h2>Focus topics</h2>
@@ -97,11 +101,17 @@ function back(link='home',label='Practice'){return `<a href="#${link}" class="ba
 function skill(){
  const s=skills[id],list=sets.filter(t=>t.skill===id),ids=all(id)
  main.innerHTML=`<div class="narrow">${back()}<div class="skilltop ${id}">${art(id)}<div><h1>${s.label}</h1><p>${s.hint}</p></div></div>
+ ${resumeBox('skill/'+id)}
+ ${id==='vocab'?`<div class="runs vocabRuns">
+  ${goBtn(icon('play',15)+'Quick 10','blend')}
+  ${goBtn('Shuffle all '+ids.length,'all-vocab','outline')}
+ </div><p class="note">Both rounds draw from all ${list.length} topics. Choose a topic below for a new shuffled round on that topic alone.</p>`:''}
  ${id==='write'?'<p class="muted note">Practise an email of at least 125 words or an opinion piece of at least 100 words with a headline. The six warm-ups at the end use shorter formats. Timers are adjustable.</p>':''}
- ${id==='read'?`<div class="panel runners"><h3>Full reading practice</h3><p class="note">Four parts · 29 questions each. Check each answer as you go, or choose an individual part below.</p><div class="runs">${readingRuns.map((r,i)=>goBtn(icon('play',15)+r.name,'paper/'+i,'outline')).join('')}</div></div>`:''}
+ ${id==='read'?`<div class="panel runners"><h3>Full reading practice</h3><p class="note">Four parts · 29 questions each. Check each answer as you go, or choose an individual part below.</p><div class="runs">${readingRuns.map((r,i)=>goBtn(icon('play',15)+r.name,'paper/'+i,'outline')).join('')}</div>
+ <label class="paperOrder"><input type="checkbox" id="shufflePaper"> Shuffle questions within each part</label></div>`:''}
  <div class="between sectiontitle"><h2>${id==='read'?'Reading sets':id==='write'?'Writing tasks':'Topics'}</h2><span>${ids.filter(done).length} / ${ids.length} ${id==='write'?'reviewed':'correct'}</span></div>
  <div class="panel rows">${list.map(t=>row(t,true)).join('')}</div>
- ${id==='write'?'':goBtn(icon('play',16)+'Practise this skill','blend','primary spaced')}</div>`
+ ${['write','vocab'].includes(id)?'':goBtn(icon('play',16)+'Practise this skill','blend','primary spaced')}</div>`
 }
 function progress(){
  const values=Object.values(state.results), attempts=sum(values.map(i=>i.tries)),hits=sum(values.map(i=>i.hits))
@@ -139,11 +149,28 @@ function navigate(dest,replace=false){
  else if(location.hash!=='#'+dest) history.pushState(null,'','#'+dest)
  route()
 }
-function start(ids,title,mode,origin){
+function newDeck(ids,mode,current,previous){
+ const openers=state.openers??={}
+ // Older saved sessions only have ids, so remember their opener on the first new start.
+ const history=openers[mode]??(previous?[previous]:[])
+ const round=freshRound(ids,history,current)
+ openers[mode]=round.history
+ return round.deck
+}
+function start(ids,title,mode,origin,shufflePaper=false){
  if(!ids.length)return navigate('home')
- const prev=state.session
- if(prev&&!prev.finished&&prev.mode===mode&&mode!=='review'&&mode!=='single')return navigate('session')
- state.session={ids,title,mode,origin,index:0,correct:0,wrong:[],finished:false}
+ const prev=state.session?.mode===mode?state.session:null
+ if(mode.startsWith('paper-')){
+  if(shufflePaper){
+   ids=[1,2,3,4].flatMap(part=>{
+    const inPart=key=>bank[key].part===part
+    return newDeck(ids.filter(inPart),mode+'-'+part,prev?.ids[prev.index],prev?.ids.find(inPart))
+   })
+  }
+ }else if(ids.length>1){
+  ids=newDeck(ids,mode,prev?.ids[prev.index],prev?.ids[0])
+ }
+ state.session={ids,title,mode,origin,shufflePaper,index:0,correct:0,wrong:[],finished:false}
  prepare()
  navigate('session')
 }
@@ -220,7 +247,13 @@ function quizAction(action,arg){
  const s=state.session
  if(!s)return
  const q=bank[s.ids[s.index]],i=Number(arg)
- if(action==='again')return start(s.mode==='mix'?mixed(state.results):s.mode.startsWith('blend-')?sample(s.mode.slice(6),10,state.results):s.ids,s.title,s.mode,s.origin)
+ if(action==='again'){
+  let ids=topics[s.mode]?.ids??s.ids
+  if(s.mode==='mix')ids=mixed(state.results)
+  if(s.mode.startsWith('blend-'))ids=sample(s.mode.slice(6),10,state.results)
+  if(s.mode==='all-vocab')ids=all('vocab')
+  return start(ids,s.title,s.mode,s.origin,s.shufflePaper)
+ }
  if(action==='redo')return start(s.wrong,'Review mistakes','review',s.origin)
  if(s.finished)return
  if(action==='next'&&s.checked){
@@ -419,8 +452,9 @@ document.addEventListener('click',e=>{
  if(action==='retry')return start([arg],topics[bank[arg].set].name,'single','mistakes')
  if(action==='paper'){
   const run=readingRuns[Number(arg)]
-  return start(run.ids,run.name,'paper-'+arg,'skill/read')
+  return start(run.ids,run.name,'paper-'+arg,'skill/read',!!$('#shufflePaper')?.checked)
  }
+ if(action==='all-vocab')return start(all('vocab'),'All vocabulary','all-vocab','skill/vocab')
  if(action==='blend')return start(sample(id,10,state.results),skills[id].label,'blend-'+id,'skill/'+id)
  if(section==='speaking')return speakAction(action)
  if(section==='session')return quizAction(action,arg)
@@ -476,7 +510,9 @@ function speakAction(action){
  if(action==='pair')state.pair=shuffle(oralTopics.map((_,i)=>i)).slice(0,2)
  if(action==='draw'||action==='repeat'){
   const index=action==='repeat'?r.index:shuffle(state.pair||[0,1])[0]
-  state.round={index,questions:shuffle(oralTopics[index][2]),step:0,phase:'ready'}
+  const previous=r?.index===index?r:null
+  const questions=newDeck(oralTopics[index][2],'oral-'+index,previous?.questions[previous.step],previous?.questions[0])
+  state.round={index,questions,step:0,phase:'ready'}
  }
  if(action==='talk'||action==='follow'){
   const left=action==='talk'?90:240

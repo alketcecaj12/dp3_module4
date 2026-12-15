@@ -267,3 +267,6 @@ input[type=checkbox]{width:19px;height:19px;accent-color:#217962;margin:3px 0 0;
 .snippet{display:none}
 @media(min-width:761px) and (min-height:730px){.reader:has(mark)+.question:not(:has(.choice:nth-child(5))){position:sticky;top:15px}}
 @media(max-width:760px){.snippet{display:block}.reader .whole{display:none}.snippet details{margin-top:14px}.question,.reader{min-width:0;overflow-wrap:anywhere}}
+.vocabRuns{margin:22px 0 12px}
+.paperOrder{display:flex;align-items:center;gap:8px;margin-top:16px;cursor:pointer;color:var(--muted);font-size:.96rem}
+.paperOrder input{width:17px;height:17px;accent-color:var(--ink);flex-shrink:0}

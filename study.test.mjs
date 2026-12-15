@@ -2,10 +2,10 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {oralTopics} from './dist/oral.js'
 import {bank,topics,graded,sets,tasks,models,readingRuns} from './dist/course.js'
-import {mixed,scrambled,countWords,writingChecks,errors,updateResult,localDay,matches,sample} from './dist/logic.js'
+import {freshRound,mixed,scrambled,countWords,writingChecks,errors,updateResult,localDay,matches,sample} from './dist/logic.js'
 test('Every exercise is reachable and every answer key is valid',()=>{
- assert.equal(graded.length,246)
- assert.deepEqual(['vocab','build','read','write'].map(s=>Object.values(bank).filter(q=>q.skill===s).length),[100,72,74,18])
+ assert.equal(graded.length,346)
+ assert.deepEqual(['vocab','build','read','write'].map(s=>Object.values(bank).filter(q=>q.skill===s).length),[200,72,74,18])
  assert.deepEqual(sets.flatMap(t=>t.ids),Object.keys(bank))
  for(const id of graded){
   const q=bank[id]
@@ -122,11 +122,11 @@ test('Every oral topic has five distinct cues and five follow-ups',()=>{
 // Exercise the actual single-file Pages build, including the saved browser state.
 import vm from 'node:vm'
 import {readFileSync} from 'node:fs'
-function offline(){
+function offline(initial={}){
  const html=readFileSync(new URL('./index.html',import.meta.url),'utf8')
  const script=html.match(/<script>([\s\S]+?)<\/script>/)[1]
  assert.doesNotMatch(html,/<script[^>]+src=|href="(?!#|data:)|src="(?!data:|\$\{embeddedIcons)|url\("(?!data:)/)
- const nodes={},events={},data={}
+ const nodes={},events={},data={'danskly-jan27-v1':JSON.stringify(initial)}
  const el=k=>nodes[k]??={innerHTML:'',focus(){},scrollIntoView(){},addEventListener(){},contains(){return true}}
  const location={hash:'',protocol:'file:'}
  const move=(_,title,hash)=>{location.hash=hash}
@@ -141,11 +141,11 @@ function offline(){
  const go=hash=>{location.hash='#'+hash;events.hashchange()}
  const click=action=>events.click({target:{closest:s=>s==='button[data-action]'?{dataset:{action}}:null}})
  const input=(value,id='answerWord',dataset={})=>events.input({target:{id,value,dataset,checked:true}})
- return {boot,go,click,input,content:()=>el('#main').innerHTML,state:()=>JSON.parse(data['danskly-jan27-v1'])}
+ return {boot,go,click,input,el,content:()=>el('#main').innerHTML,state:()=>JSON.parse(data['danskly-jan27-v1'])}
 }
 test('Pages build can finish both reading runs and restore typed gaps mid-session',()=>{
  const {boot,go,click,input,content,state}=offline()
- assert.match(content(),/0 \/ 100 correct/)
+ assert.match(content(),/0 \/ 200 correct/)
  for(const [i,run] of readingRuns.entries()){
   go('skill/read')
   click('paper/'+i)
@@ -203,4 +203,142 @@ test('A speaking round uses two timers, five questions and one completion',()=>{
  assert.equal(state().spoken,1)
  assert.equal(state().days[localDay()],1)
  assert.equal(state().round,null)
+})
+test('The 200 distinct vocabulary questions include 40 small-word prompts',()=>{
+ const vocab=sets.filter(t=>t.skill==='vocab')
+ assert.equal(vocab.length,10)
+ assert.equal(topics.small.ids.length,40)
+ const prompts=vocab.flatMap(t=>t.ids.map(id=>bank[id].prompt.trim().toLowerCase()))
+ assert.equal(prompts.length,200)
+ assert.equal(new Set(prompts).size,200)
+})
+test('Every fixed topic has a full cycle of different openers, even across a cycle boundary',()=>{
+ for(const topic of sets.filter(t=>t.skill!=='write')){
+  const ids=Object.freeze(topic.ids.slice())
+  const starts=[]
+  let seen=[]
+  for(let n=0;n<ids.length*2;n++){
+   const {deck,history}=freshRound(ids,seen)
+   assert.notEqual(deck[0],starts.at(-1),topic.id)
+   assert.deepEqual(new Set(deck),new Set(ids))
+   assert.equal(deck.length,ids.length)
+   starts.push(deck[0])
+   seen=history
+  }
+  assert.equal(new Set(starts.slice(0,ids.length)).size,ids.length)
+  assert.equal(new Set(starts.slice(ids.length)).size,ids.length)
+ }
+ assert.deepEqual(freshRound(['single']).deck,['single'])
+})
+test('The app separates fresh topic starts from Resume and reload',()=>{
+ const {go,boot,click,state,content}=offline()
+ const openers=new Set()
+ for(let n=0;n<40;n++){
+  go('topic/small')
+  const s=state().session
+  assert.equal(s.index,0)
+  assert.equal(s.ids.length,40)
+  openers.add(s.ids[0])
+  if(n===0){
+   click('pick/'+s.order.indexOf(bank[s.ids[0]].answer))
+   click('check')
+   click('next')
+   click('pick/1')
+   const saved=state().session
+   go('skill/vocab')
+   assert.match(content(),/data-action="resume"/)
+   boot()
+   click('resume')
+   assert.deepEqual(state().session,saved)
+   boot()
+   assert.deepEqual(state().session,saved)
+  }
+  go('skill/vocab')
+ }
+ assert.equal(openers.size,40)
+ assert.equal(Object.keys(state().results).length,1)
+})
+test('Pre-update sessions can resume and the next round uses the enlarged topic',()=>{
+ const old={ids:topics.small.ids.slice(0,14),index:0,correct:0,wrong:[],pick:[],order:bank['small-0'].options,
+  checked:false,title:'De små dumme ord',mode:'small',origin:'skill/vocab',finished:false}
+ const {go,click,state}=offline({session:old})
+ click('resume')
+ assert.deepEqual(state().session,old)
+ go('topic/small')
+ assert.equal(state().session.ids.length,40)
+ assert.notEqual(state().session.ids[0],'small-0')
+})
+test('Quick, mixed, skill and review starters vary even when leaving immediately',()=>{
+ const results=Object.fromEntries(topics.small.ids.map(id=>[id,{correct:false,last:123}]))
+ const {go,click,state}=offline({results})
+ for(const [route,action,count] of [['home','mix',10],['skill/vocab','blend',10],['skill/build','blend',10],['skill/read','blend',10],['mistakes','review',40]]){
+  let previous=null
+  for(let n=0;n<12;n++){
+   go(route)
+   click(action)
+   const {ids}=state().session
+   assert.equal(new Set(ids).size,count)
+   assert.notEqual(ids[0],previous)
+   if(route==='skill/vocab')assert.equal(new Set(ids.map(k=>bank[k].set)).size,10)
+   previous=ids[0]
+  }
+ }
+})
+test('The whole bank plays once each, then Practise again starts with a different prompt',()=>{
+ const {go,click,content,state}=offline()
+ go('skill/vocab')
+ assert.match(content(),/Shuffle all 200/)
+ click('all-vocab')
+ const {ids}=state().session
+ assert.equal(ids.length,200)
+ assert.equal(new Set(ids).size,200)
+ for(const id of ids){
+  const s=state().session
+  assert.equal(s.ids[s.index],id)
+  assert.equal(bank[id].skill,'vocab')
+  click('pick/'+s.order.indexOf(bank[id].answer))
+  click('check')
+  click('next')
+ }
+ assert.match(content(),/200 \/ 200 correct/)
+ click('again')
+ assert.notEqual(state().session.ids[0],ids[0])
+ assert.equal(state().session.ids.length,200)
+})
+test('Shuffled full runs preserve all four reading sections and numbered answers',()=>{
+ const {el,go,click,state,content}=offline()
+ for(const [i,run] of readingRuns.entries()){
+  let last
+  for(let n=0;n<2;n++){
+   go('skill/read')
+   el('#shufflePaper').checked=true
+   click('paper/'+i)
+   const {ids}=state().session
+   assert.deepEqual(new Set(ids),new Set(run.ids))
+   assert.deepEqual(ids.map(id=>bank[id].part),run.ids.map(id=>bank[id].part))
+   assert.notEqual(ids[0],last)
+   last=ids[0]
+   const q=bank[ids[0]]
+   assert.ok(content().includes('<mark>['+q.gap+']</mark>'))
+   click('pick/'+state().session.order.indexOf(q.answer))
+   click('check')
+   click('next')
+   assert.ok(content().includes('class="solved">'+q.answer+'</span>'))
+  }
+ }
+})
+test('Repeating a speaking topic cycles through all five first follow-ups',()=>{
+ const {go,click,state}=offline()
+ go('speaking')
+ click('draw')
+ const starters=new Set()
+ for(let n=0;n<5;n++){
+  starters.add(state().round.questions[0])
+  click('talk')
+  click('follow')
+  for(let i=0;i<4;i++)click('question')
+  click('reflect')
+  click('repeat')
+ }
+ assert.equal(starters.size,5)
 })

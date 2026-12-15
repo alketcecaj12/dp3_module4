@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong>Danskuddannelse 3 · Modul 4</strong><br>
-  264 activities in Danish with English explanations, plus 12 speaking topics.
+  364 activities in Danish with English explanations, plus 12 speaking topics.
 </p>
 
 <h3 align="center">
@@ -39,10 +39,14 @@ For a quick warm-up, open [Danskly](https://alketcecaj12.github.io/dp3_module4/)
 
 | Skill | Activities | What you'll do |
 | --- | ---: | --- |
-| [Vocabulary](https://alketcecaj12.github.io/dp3_module4/#skill/vocab) | 100 | Practise small words such as *jo* and *dog*, common expressions, pronouns and connectors in conversations about food, work, school and reuse. |
+| [Vocabulary](https://alketcecaj12.github.io/dp3_module4/#skill/vocab) | 200 | Practise small words such as *jo* and *dog*, common expressions, pronouns and connectors in conversations about food, work, school and reuse. |
 | [Sentence building](https://alketcecaj12.github.io/dp3_module4/#skill/build) | 72 | Arrange chunks to form indirect questions and subordinate clauses. Practise tense, adjective endings, comparisons, passive and reflexive verbs. |
 | [Reading](https://alketcecaj12.github.io/dp3_module4/#skill/read) | 74 | Start with four short readings or try either of the two 29-question practice sets. |
 | [Timed writing](https://alketcecaj12.github.io/dp3_module4/#skill/write) | 18 | Write emails, complaints, debate posts, reviews and comments. Compare each draft with a sample answer. |
+
+Choose [De små dumme ord](https://alketcecaj12.github.io/dp3_module4/#topic/small) for **40** questions on Danish small words. From [Vocabulary](https://alketcecaj12.github.io/dp3_module4/#skill/vocab), **Quick 10** draws one question from each topic. **Shuffle all 200** gives you the whole bank, once each, in random order.
+
+Opening a topic starts a new shuffled round. Every question gets a turn as the opener before any opener repeats. Choose **Resume** to keep your current question and order. Starting a new round replaces the active quiz but keeps your results and writing drafts.
 
 **[Speaking practice](https://alketcecaj12.github.io/dp3_module4/#speaking)** is under **This week** on the desktop homepage. Choose two of 12 topics, draw one and give a 90-second talk from five keywords. Then spend up to four minutes answering five shuffled questions. There are 60 follow-ups in all. You assess your own speech. The app does not record audio.
 
@@ -50,7 +54,7 @@ For a quick warm-up, open [Danskly](https://alketcecaj12.github.io/dp3_module4/)
 
 ## Practise a reading set
 
-Choose **Læseprøve 1** or **Læseprøve 2** for a continuous run. Each part is also available on its own.
+Choose **Læseprøve 1** or **Læseprøve 2** for a continuous run. The default order follows the numbered gaps. Select **Shuffle questions within each part** before starting for varied practice. Each part is also available as a standalone shuffled quiz.
 
 1. Choose from four options for each of eight gaps.
 2. Place five missing sentences using a bank of seven.

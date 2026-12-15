@@ -28,6 +28,188 @@ export const extensions = {
       "At angive et tidspunkt",
       "At præsentere to muligheder",
       "Here altså makes the denial stronger. In other contexts it can introduce a conclusion."
+    ],
+    [
+      "“Må jeg gå lidt tidligere i dag?” Hvilket svar giver venligt lov?",
+      "Ja, det må du gerne.",
+      "Ja, det skal du nok.",
+      "Ja, det burde du have gjort.",
+      "In a reply to må jeg, “det må du gerne” gives permission. The question is about being allowed to leave."
+    ],
+    [
+      "“Du skal bare trykke på den grønne knap.” Hvad betyder bare her?",
+      "Det er det eneste, du behøver at gøre.",
+      "Du må ikke trykke på knappen.",
+      "Knappen virker kun nogle gange.",
+      "Bare makes the instruction sound simple. One press is enough."
+    ],
+    [
+      "“Filmen varer blot en time.” Hvilket ord kan erstatte blot?",
+      "kun",
+      "mindst",
+      "præcis",
+      "Blot and kun both highlight how short the film is. Mindst would set a lower limit."
+    ],
+    [
+      "“Vi vil gerne være med. Vi kan dog først komme kl. 20.” Hvad gør dog?",
+      "Det viser en begrænsning.",
+      "Det forklarer årsagen til festen.",
+      "Det understreger, at festen er aflyst.",
+      "Dog introduces a reservation. They want to join but cannot arrive before eight."
+    ],
+    [
+      "“Tag en trøje med. Det bliver nemlig koldt i aften.” Hvad viser nemlig?",
+      "Hvorfor du får rådet",
+      "Hvornår du købte trøjen",
+      "Hvem der gav dig rådet",
+      "Nemlig introduces an explanation for the preceding statement. It follows the verb in this main clause."
+    ],
+    [
+      "“Er du ikke sulten?” Du er meget sulten. Hvad svarer du?",
+      "Jo, jeg er faktisk ved at dø af sult.",
+      "Nej, jeg er stadig mæt.",
+      "Nej tak, jeg har lige spist.",
+      "Jo contradicts a negative question. It confirms that you are hungry."
+    ],
+    [
+      "“Du kommer vel på fredag?” Hvad forventer taleren?",
+      "At du sandsynligvis kommer",
+      "At du allerede har været der",
+      "At du helt sikkert bliver hjemme",
+      "Vel invites confirmation of an assumption. You can hear it as “You are coming on Friday, right?”"
+    ],
+    [
+      "“Bussen skal nok komme.” Hvad prøver din ven at gøre?",
+      "At berolige dig",
+      "At spørge om vej",
+      "At bede dig finde en anden bus",
+      "Skal nok often reassures someone. Here the speaker expects the bus to arrive."
+    ],
+    [
+      "“Der er kaffe nok til alle.” Hvad betyder nok i denne sætning?",
+      "Der er tilstrækkeligt med kaffe.",
+      "Det er usikkert, om der er kaffe.",
+      "Der er ingen kaffe tilbage.",
+      "After a noun, nok can express a sufficient quantity. Compare with “Han kommer nok”, where it expresses probability."
+    ],
+    [
+      "“Jeg har lige talt med læreren.” Hvornår talte jeg med læreren?",
+      "For et øjeblik siden",
+      "Om et øjeblik",
+      "På samme tid hver uge",
+      "Har lige followed by a past participle describes something that happened just now."
+    ],
+    [
+      "“Vi blev først færdige klokken ni.” Hvad fremhæver først?",
+      "Det var så sent som klokken ni, da vi blev færdige.",
+      "Vi var de første, der blev færdige.",
+      "Vi begyndte klokken ni.",
+      "Before a time, først can mean “not until”. The speaker is pointing out how late it was."
+    ],
+    [
+      "“Har du allerede læst hele bogen?” Hvad overrasker taleren?",
+      "At det gik så hurtigt",
+      "At bogen var på dansk",
+      "At læseren endnu ikke er begyndt",
+      "Allerede means already. The speaker expected the reading to take longer."
+    ],
+    [
+      "“Vi venter stadig på svar.” Hvilket udsagn passer?",
+      "Vi er endnu ikke færdige med at vente.",
+      "Vi fik svar for længe siden.",
+      "Vi har aldrig bedt om et svar.",
+      "Stadig tells you an earlier situation continues. The reply has yet to arrive."
+    ],
+    [
+      "“Er du færdig?” – “Ikke ___, men jeg mangler kun én linje.”",
+      "endnu",
+      "ellers",
+      "gerne",
+      "Ikke endnu means “not yet”. The speaker expects to finish soon."
+    ],
+    [
+      "“Hun har endda tilbudt at hente os på stationen.” Hvad viser endda?",
+      "Tilbuddet er en ekstra positiv overraskelse.",
+      "Hun har trukket sit tilbud tilbage.",
+      "Hun har kun tilbudt at købe billetter.",
+      "Endda adds a detail that goes further than expected, like “even” in English."
+    ],
+    [
+      "“Hun tager vist toget i dag.” Hvor sikker er taleren?",
+      "Taleren tror det, men er ikke helt sikker.",
+      "Taleren lover at hente hende.",
+      "Taleren ved, at hun kører i bil.",
+      "Vist signals a belief based on an impression or incomplete information."
+    ],
+    [
+      "“Jeg troede, at turen var aflyst, men vi kom alligevel af sted.” Hvad skete der?",
+      "Vi tog af sted trods min forventning.",
+      "Vi blev hjemme som planlagt.",
+      "Vi nåede aldrig at beslutte os.",
+      "Alligevel means “anyway” or “in spite of that”. The outcome goes against the expectation."
+    ],
+    [
+      "“Jeg vil helst cykle.” Hvad fortæller helst?",
+      "Cyklen er mit førstevalg.",
+      "Jeg har kun lov til at cykle.",
+      "Jeg har aldrig prøvet at cykle.",
+      "Helst expresses the strongest preference. Gerne expresses willingness and hellere compares alternatives."
+    ],
+    [
+      "“Jeg vil ___ gå end vente tyve minutter på bussen.”",
+      "hellere",
+      "gerne",
+      "helst",
+      "Hellere … end compares two choices. The speaker prefers walking to waiting."
+    ],
+    [
+      "“Det er altså på tirsdag, vi mødes, og ikke på torsdag.” Hvad gør taleren?",
+      "Retter en misforståelse",
+      "Beder om at flytte mødet",
+      "Foreslår to mulige mødedage",
+      "Altså adds emphasis to the correction. The phrase og ikke på torsdag rules out the other day."
+    ],
+    [
+      "“Da vi ikke havde flere penge, måtte vi aflyse turen.” Hvilket ord kan erstatte da, hvis du vil fremhæve årsagen?",
+      "Fordi",
+      "Selvom",
+      "Inden",
+      "Da can introduce a reason as well as a point in time. Fordi makes the reason explicit."
+    ],
+    [
+      "“Hun bor her ikke mere.” Hvilken sætning betyder det samme?",
+      "Hun bor her ikke længere.",
+      "Hun bor her endnu.",
+      "Hun har aldrig boet her.",
+      "Ikke mere and ikke længere both mean that an earlier situation has ended."
+    ],
+    [
+      "“Jeg kan ikke komme på mandag.” – “Det kan jeg ___ ikke.”",
+      "heller",
+      "også",
+      "både",
+      "Use heller ikke to agree with a negative statement. In a positive reply you could say “Det kan jeg også.”"
+    ],
+    [
+      "“Kan du ikke lige lukke døren?” Hvad vil taleren som regel have dig til?",
+      "At lukke døren",
+      "At lade døren stå åben",
+      "At undersøge, om døren kan låses",
+      "Kan du ikke lige …? is a common way to make a small request. The word ikke is part of the polite question."
+    ],
+    [
+      "“Det var dog utroligt, hvor hurtigt du lærte det!” Hvad udtrykker dog her?",
+      "Overraskelse",
+      "Et bestemt tidspunkt",
+      "Et krav om at øve mere",
+      "In this exclamation dog strengthens the reaction. Compare it with dog meaning “however” between contrasting points."
+    ],
+    [
+      "“Vi plejer ellers at få en besked, når en time bliver aflyst.” Hvad antyder taleren?",
+      "Denne gang fik vi nok ingen besked.",
+      "Vi vil aldrig have beskeder fra skolen.",
+      "Skolen sender altid to beskeder.",
+      "Plejer ellers describes the usual pattern and suggests that this occasion was different."
     ]
   ],
   "pairs": [
@@ -58,6 +240,90 @@ export const extensions = {
       "om",
       "ved",
       "Have ret til expresses a right. Follow it with a noun or an infinitive."
+    ],
+    [
+      "Kan du hjælpe mig med at finde ___ af, hvornår toget går?",
+      "ud",
+      "op",
+      "ind",
+      "Finde ud af means to find out. The following clause gives the information you need."
+    ],
+    [
+      "Vi glæder os ___ at se jer igen til sommer.",
+      "til",
+      "på",
+      "af",
+      "Glæde sig til is used when you look forward to something in the future."
+    ],
+    [
+      "Jeg er blevet vant ___ at stå tidligt op.",
+      "til",
+      "med",
+      "i",
+      "Være vant til means to be used to something. Blive vant til describes the change."
+    ],
+    [
+      "Det er svært at holde ___ i en ny vane, når man har travlt.",
+      "fast",
+      "tilbage",
+      "fri",
+      "Holde fast i means to stick to something. The speaker wants to continue the habit."
+    ],
+    [
+      "Hun tog ikke ___ til forslaget, før hun havde læst rapporten.",
+      "stilling",
+      "plads",
+      "afsked",
+      "Tage stilling til means to form or express a position on an issue."
+    ],
+    [
+      "Min nabo gjorde mig opmærksom ___ et gratis danskkursus.",
+      "på",
+      "i",
+      "om",
+      "Gøre nogen opmærksom på means to draw someone’s attention to something."
+    ],
+    [
+      "Vi har besluttet ___ for at sælge bilen. Hvilket ord mangler?",
+      "os",
+      "sig",
+      "dem",
+      "Beslutte sig for changes with the subject. With vi the reflexive pronoun is os."
+    ],
+    [
+      "Jeg kan ikke vænne mig ___ støjen fra gaden.",
+      "til",
+      "ved",
+      "for",
+      "Vænne sig til describes gradually getting used to something."
+    ],
+    [
+      "Vi er nødt ___ at flytte mødet til fredag.",
+      "til",
+      "på",
+      "om",
+      "Være nødt til expresses necessity. It is often followed by at and an infinitive."
+    ],
+    [
+      "Restauranten har fået kritik ___ at bruge for meget plastik.",
+      "for",
+      "ved",
+      "på",
+      "Få kritik for introduces the reason why someone is being criticised."
+    ],
+    [
+      "Hun lægger stor vægt ___ at kunne hente sine børn tidligt.",
+      "på",
+      "af",
+      "til",
+      "Lægge vægt på means to attach importance to something."
+    ],
+    [
+      "Efter en lang diskussion blev vi enige ___ at dele udgifterne.",
+      "om",
+      "i",
+      "med",
+      "Blive enige om introduces the decision a group agrees on. Enig med introduces the person you agree with."
     ]
   ],
   "school": [
@@ -88,6 +354,62 @@ export const extensions = {
       "Elevernes skema",
       "Elevernes karakterbog",
       "Trivsel is well-being. A timetable can affect well-being, but it does not describe it."
+    ],
+    [
+      "“Fristen for at søge er den 15. marts.” Hvad er en frist?",
+      "Det sidste tidspunkt, hvor man kan søge",
+      "Den første dag på uddannelsen",
+      "Den dag, man får svar",
+      "Frist is a deadline. The sentence tells you the final application date."
+    ],
+    [
+      "“Jeg er blevet optaget på mit drømmestudie.” Hvad er der sket?",
+      "Jeg har fået en studieplads.",
+      "Jeg har afsluttet uddannelsen.",
+      "Jeg har trukket min ansøgning tilbage.",
+      "Blive optaget på en uddannelse means to be admitted to a programme."
+    ],
+    [
+      "“Der er mødepligt i dette fag.” Hvad betyder det?",
+      "Eleverne skal deltage i undervisningen.",
+      "Eleverne vælger selv, om de vil komme.",
+      "Kun læreren skal møde op.",
+      "Pligt means obligation. Mødepligt means attendance is required."
+    ],
+    [
+      "I stedet for at give et tal skrev læreren, hvad eleven gjorde godt, og hvad hun kunne forbedre. Hvad fik eleven?",
+      "Skriftlig feedback",
+      "En mundtlig prøve",
+      "Et nyt skema",
+      "Skriftlig means written. The teacher offered guidance on the work."
+    ],
+    [
+      "“Hun droppede ud efter første semester.” Hvad gjorde hun?",
+      "Hun stoppede, før hun var færdig.",
+      "Hun bestod sin sidste eksamen.",
+      "Hun begyndte på to fag samtidig.",
+      "Droppe ud means to leave a course or programme before completing it."
+    ],
+    [
+      "“Du skal aflevere din opgave senest fredag.” Hvad må du gerne gøre?",
+      "Aflevere den om torsdagen",
+      "Vente til den følgende mandag",
+      "Aflevere den tidligst lørdag",
+      "Senest gives the latest permitted time. Handing it in earlier is fine."
+    ],
+    [
+      "“Vi har engelsk hver anden uge.” Hvor ofte har klassen engelsk?",
+      "I den ene uge, men ikke i den næste",
+      "To gange hver uge",
+      "Hver uge undtagen den første",
+      "Hver anden uge means every other week. The class alternates weeks with and without English."
+    ],
+    [
+      "Eleverne skal ud på en arbejdsplads i to uger for at lære om et fag. Hvad skal de i?",
+      "Praktik",
+      "Frikvarter",
+      "Orlov",
+      "I praktik means doing a work placement as part of training or education."
     ]
   ],
   "trends": [
@@ -118,6 +440,48 @@ export const extensions = {
       "Fra 100 kr. til 60 kr.",
       "Fra 100 kr. til 300 kr.",
       "En smule means a little. A rise of two kroner is the only small increase."
+    ],
+    [
+      "I maj cyklede 30 ud af 150 elever i skole. Hvor stor var andelen?",
+      "En femtedel",
+      "En tredjedel",
+      "Halvdelen",
+      "Divide 30 by 150. The result is 0.2, or one fifth, en femtedel."
+    ],
+    [
+      "I januar var der 80 medlemmer. I marts var der 100. Hvor mange flere medlemmer var der i marts?",
+      "20 flere",
+      "25 flere",
+      "80 flere",
+      "Hvor mange flere asks for the difference in people. Subtract 80 from 100."
+    ],
+    [
+      "Prisen steg fra 200 kr. til 210 kr. Hvor stor var stigningen i procent?",
+      "5 procent",
+      "10 procent",
+      "20 procent",
+      "The increase was 10 kroner. Divide by the starting price of 200 to get 5 percent."
+    ],
+    [
+      "“I april toppede salget.” Hvad skete der i april?",
+      "Salget nåede sit højeste niveau.",
+      "Salget nåede sit laveste niveau.",
+      "Salget holdt helt op.",
+      "Toppe means to reach a peak. Look for the highest value in the period."
+    ],
+    [
+      "“Der kom knap 100 gæster.” Hvilket tal passer bedst?",
+      "98",
+      "100",
+      "103",
+      "Knap before a number means just under it. Godt 100 would mean slightly more than 100."
+    ],
+    [
+      "Antallet af biler faldt fra 300 til 240. Hvilket udsagn er korrekt?",
+      "Der var 60 færre biler.",
+      "Der var 60 flere biler.",
+      "Antallet faldt med 60 procent.",
+      "300 minus 240 is 60. Use færre for countable objects. The percentage decrease was 20 percent."
     ]
   ],
   "order": [
@@ -272,6 +636,62 @@ export const practiceTopics = [
         "Antal elever og antallet af lærere",
         "Spisetid og længden af pausen",
         "Jo … desto … connects two changing quantities. One rises as the other falls here."
+      ],
+      [
+        "“Vi har skåret ned på kødet i kantinen.” Hvad har kantinen ændret?",
+        "Den bruger mindre kød end før.",
+        "Den serverer kun kød.",
+        "Den har fjernet alt kød fra menuen.",
+        "Skære ned på means to reduce the amount. It does not say that the food has been removed completely."
+      ],
+      [
+        "“Børnene må gerne tage en portion til.” Hvad har de lov til?",
+        "At få mere af maden",
+        "At tage maden med hjem uden at spørge",
+        "At springe måltidet over",
+        "En portion til means another helping. Til after a quantity can mean one more."
+      ],
+      [
+        "“Vi laver mad af det, der er tilbage fra i går.” Hvad bruger vi?",
+        "Rester",
+        "Bestik",
+        "Indkøbsposer",
+        "Rester are leftovers. En rest is a small amount that remains."
+      ],
+      [
+        "Hvilken ret er lavet udelukkende af plantebaserede råvarer?",
+        "Linsesuppe med kokosmælk og gulerødder",
+        "Kartoffelmos med smør og komælk",
+        "En omelet med løg og tomater",
+        "Udelukkende means exclusively. Coconut milk is plant-based, while butter, cow’s milk and eggs come from animals."
+      ],
+      [
+        "“Jeg vil gerne smage på retten, før jeg tager en hel portion.” Hvad beder gæsten om?",
+        "En smagsprøve",
+        "En opskrift på hele retten",
+        "En ny tallerken",
+        "En smagsprøve is a small amount offered so someone can try a food or drink."
+      ],
+      [
+        "“Retten er lavet fra bunden.” Hvordan er den lavet?",
+        "Man har selv tilberedt den af råvarer.",
+        "Man har kun varmet en færdigret op.",
+        "Man har serveret den uden tilbehør.",
+        "Lave mad fra bunden means to cook from scratch."
+      ],
+      [
+        "Kantinen skifter mellem fisk, grøntsager, korn og bælgfrugter i løbet af ugen. Hvilket ord beskriver bedst kosten?",
+        "Varieret",
+        "Ensidig",
+        "Uændret",
+        "Varieret describes a range of different foods. Ensidig means lacking variety."
+      ],
+      [
+        "“Vi skal tage højde for, at to af gæsterne ikke spiser kød.” Hvad skal vi gøre?",
+        "Huske det, når vi planlægger menuen",
+        "Bede de to gæster om at blive hjemme",
+        "Servere maden tidligere end planlagt",
+        "Tage højde for means to allow for a circumstance when making plans."
       ]
     ]
   ],
@@ -336,6 +756,62 @@ export const practiceTopics = [
         "byttepenge",
         "en opsigelse",
         "Impulskøb means unplanned purchases. Byttepenge is change after paying."
+      ],
+      [
+        "“Vi giver bordet nyt liv ved at slibe og male det.” Hvad gør vi med bordet?",
+        "Vi sætter det i stand, så det kan bruges igen.",
+        "Vi smider det ud og køber et nyt.",
+        "Vi lader det stå urørt.",
+        "Give noget nyt liv means to make something useful or attractive again."
+      ],
+      [
+        "Min cykel mangler en lille del, der skal erstatte den gamle. Hvad skal jeg købe?",
+        "En reservedel",
+        "En brugsanvisning",
+        "En kvittering",
+        "En reservedel is a replacement component. Erstatte means to replace."
+      ],
+      [
+        "“Det kan tage op til tre uger at reparere telefonen.” Hvad får kunden at vide?",
+        "Reparationen kan godt tage mindre end tre uger.",
+        "Reparationen tager mindst tre uger.",
+        "Kunden skal vente præcis tre uger.",
+        "Op til gives an upper limit. Mindst would give a lower limit."
+      ],
+      [
+        "“Butikken tager brugte computere i bytte.” Hvad kan kunden gøre?",
+        "Aflevere en gammel computer som en del af betalingen",
+        "Låne en computer gratis hele året",
+        "Få en ny computer uden at aflevere noget",
+        "Tage noget i bytte means to accept an item as a trade-in."
+      ],
+      [
+        "“De nye støvler holder længere end de gamle.” Hvilken egenskab sammenlignes?",
+        "Holdbarhed",
+        "Størrelse",
+        "Farve",
+        "Holde refers to how long the boots last. Holdbarhed is durability."
+      ],
+      [
+        "En flaske bliver vasket og fyldt med saft igen. Hvad er det et eksempel på?",
+        "Genbrug af flasken",
+        "Fremstilling af nyt glas",
+        "En flaske til engangsbrug",
+        "Genbrug means using the item again. Melting the glass to produce new material would be genanvendelse."
+      ],
+      [
+        "“Jeg har gemt bonen, hvis jeg får brug for at bytte trøjen.” Hvad har kunden gemt?",
+        "Kvitteringen for købet",
+        "En annonce for butikken",
+        "En rabatkode til næste køb",
+        "En bon is a receipt. It documents the purchase."
+      ],
+      [
+        "“Telefonen blev repareret uden beregning.” Hvad betyder det for kunden?",
+        "Kunden betalte ikke for reparationen.",
+        "Kunden betalte et fast beløb på forhånd.",
+        "Kunden får først oplyst prisen i morgen.",
+        "Uden beregning is a common way of saying free of charge."
       ]
     ]
   ],
@@ -400,6 +876,62 @@ export const practiceTopics = [
         "Du skal have fri begge dage.",
         "Du skal selv finde en afløser lørdag.",
         "Hvis introduces the condition for taking Friday off."
+      ],
+      [
+        "“Vi indkalder dig til en samtale i næste uge.” Hvad betyder beskeden for ansøgeren?",
+        "Ansøgeren er inviteret til en jobsamtale.",
+        "Ansøgeren er allerede blevet ansat.",
+        "Ansøgeren har fået afslag.",
+        "Indkalde til en samtale means to invite someone to an interview. A hiring decision comes later."
+      ],
+      [
+        "“Kan du blive en time længere, end der står i vagtplanen?” Hvad bliver medarbejderen bedt om?",
+        "At arbejde en ekstra time",
+        "At begynde en time senere",
+        "At bytte hele sin vagt",
+        "A vagtplan lists scheduled shifts. En time længere adds an hour at the end."
+      ],
+      [
+        "“Jeg har fået fri med løn på fredag.” Hvad gælder på fredag?",
+        "Jeg skal ikke arbejde, men jeg får stadig løn.",
+        "Jeg skal arbejde uden at få løn.",
+        "Jeg får kun løn, hvis jeg møder ind.",
+        "Fri med løn means paid time off. Uden løn would mean unpaid."
+      ],
+      [
+        "“Hun fik afslag på sin ansøgning.” Hvad skete der?",
+        "Hun fik nej til det, hun søgte om.",
+        "Hun fik tilbudt stillingen.",
+        "Hun fik en ny frist til at søge.",
+        "Et afslag is a rejection. Få afslag på is the usual expression."
+      ],
+      [
+        "“De to kolleger får lige meget i løn for det samme arbejde.” Hvilket ord passer?",
+        "Ligeløn",
+        "Deltid",
+        "Efteruddannelse",
+        "Ligeløn means equal pay. The sentence compares what the colleagues earn for the same work."
+      ],
+      [
+        "“Der kom flere kvinder i bestyrelsen, efter at virksomheden ændrede sin måde at ansætte på.” Hvad ved vi med sikkerhed?",
+        "Antallet af kvinder i bestyrelsen steg.",
+        "Alle mænd forlod bestyrelsen.",
+        "Kvinderne fik mere i løn.",
+        "Flere tells us the number increased. The sentence gives no information about pay or how many men left."
+      ],
+      [
+        "“Alle nye medarbejdere får en erfaren kollega, som viser dem, hvordan arbejdet foregår.” Hvad får de hjælp til?",
+        "Oplæring",
+        "Opsigelse",
+        "Lønforhandling",
+        "Oplæring is training for the tasks of a job. An experienced colleague shows the new employee what to do."
+      ],
+      [
+        "“Hun har sagt sin stilling op.” Hvem tog initiativ til, at hun skulle stoppe?",
+        "Det gjorde hun selv.",
+        "Det gjorde en kunde.",
+        "Det gjorde hendes chef.",
+        "Sige sin stilling op means to resign. Blive sagt op means the employer ended the employment."
       ]
     ]
   ],
@@ -464,6 +996,62 @@ export const practiceTopics = [
         "nogle",
         "nogens",
         "Noget is an unspecified thing. Nogle normally accompanies a countable plural."
+      ],
+      [
+        "Anna kører ___ egen bil på arbejde. Hvilket ord viser, at bilen tilhører Anna?",
+        "sin",
+        "sit",
+        "sine",
+        "Bil is an en-word in the singular. Sin refers back to Anna, the subject."
+      ],
+      [
+        "Lars har to døtre. I går besøgte han begge ___ døtre.",
+        "sine",
+        "sit",
+        "sin",
+        "The plural noun døtre takes sine. The daughters belong to the subject of the clause."
+      ],
+      [
+        "“Kan du sende dokumentet til min søster og ___?” Vælg den rigtige form af jeg.",
+        "mig",
+        "jeg",
+        "min",
+        "After the preposition til we need the object form mig. Adding min søster does not change the case."
+      ],
+      [
+        "“Her er bogen, ___ ligger på mit skrivebord hver morgen.” Vælg et ord, der kan være grundled i ledsætningen.",
+        "der",
+        "hvor",
+        "hvad",
+        "Der acts as the subject of ligger and refers to bogen. Som could also be used here."
+      ],
+      [
+        "“Vi bor i et område, ___ der er mange grønne pladser.” Hvilket ord viser tilbage til et sted?",
+        "hvor",
+        "hvem",
+        "hvilket",
+        "Hvor refers to a place. Der is already the grammatical subject of the clause that follows."
+      ],
+      [
+        "“Har du talt med din nye lærer?” – “Ja, jeg talte med ___ i går.” Læreren hedder Anne.",
+        "hende",
+        "hun",
+        "hendes",
+        "The preposition med takes the object form hende. Hun is the subject form."
+      ],
+      [
+        "“Min bror og jeg deler lejlighed. ___ køkken er ret lille.” Hvilket ord passer?",
+        "Vores",
+        "Deres",
+        "Jeres",
+        "My brother and I form the group vi. The possessive for vi is vores, regardless of the noun’s gender."
+      ],
+      [
+        "“Hun købte et nyt bord og stillede ___ ved vinduet.” Hvad skal stå i stedet for bordet?",
+        "det",
+        "den",
+        "dem",
+        "Et bord is neuter singular, so the pronoun is det. Den refers to a singular en-word."
       ]
     ]
   ],
@@ -528,6 +1116,62 @@ export const practiceTopics = [
         "eller",
         "men",
         "Både … og pairs two things that are both included."
+      ],
+      [
+        "Først læste jeg teksten. ___ svarede jeg på spørgsmålene.",
+        "Bagefter",
+        "Fordi",
+        "Mens",
+        "Bagefter means afterwards. It occupies the first position, so svarede comes before jeg."
+      ],
+      [
+        "“Vi kan enten holde festen i haven ___ leje et lokale.” Hvilket ord hører sammen med enten?",
+        "eller",
+        "og",
+        "men",
+        "Enten … eller gives two alternatives. Både … og includes both."
+      ],
+      [
+        "Hun vil gerne blive bedre til dansk. ___ har hun meldt sig til en samtalecafé.",
+        "Derfor",
+        "Selvom",
+        "Fordi",
+        "Derfor introduces the result in a new main clause. Notice the order har hun."
+      ],
+      [
+        "Han gik hjemmefra i god tid. ___ kom han for sent, fordi toget var aflyst.",
+        "Alligevel",
+        "Desuden",
+        "Nemlig",
+        "Alligevel signals an unexpected outcome. Leaving early usually helps you arrive on time."
+      ],
+      [
+        "“Jeg sender dig en besked, så ___ jeg kender datoen.” Vælg det ord, der viser, at du får besked med det samme.",
+        "snart",
+        "ofte",
+        "længe",
+        "Så snart means as soon as. Så længe describes a period of time."
+      ],
+      [
+        "Vi tog regntøj på, ___ vi gik ud i regnen. Vi ville være tørre fra starten.",
+        "inden",
+        "efter at",
+        "siden",
+        "Inden means before. The second sentence tells you the rain gear went on before they stepped outside."
+      ],
+      [
+        "“På den ene side er kurset dyrt. På den ___ side lærer jeg meget.”",
+        "anden",
+        "sidste",
+        "første",
+        "På den ene side … på den anden side presents two sides of the same issue."
+      ],
+      [
+        "“Hun går til dansk to gange om ugen. Desuden ser hun danske film.” Hvilken funktion har desuden?",
+        "Det tilføjer en oplysning.",
+        "Det viser en modsætning.",
+        "Det forklarer en betingelse.",
+        "Desuden means in addition. Watching films is a second activity that supports her learning."
       ]
     ]
   ],
@@ -592,6 +1236,62 @@ export const practiceTopics = [
         "Hun bruger mindre kopper.",
         "Hun er helt holdt op med at drikke kaffe.",
         "Sjældnere is about frequency. It does not specify portion size or a complete stop."
+      ],
+      [
+        "“Kun halvdelen af de adspurgte svarede ja.” Hvem er de adspurgte?",
+        "Dem, der blev stillet spørgsmålet",
+        "Dem, der skrev artiklen",
+        "Dem, der betalte for undersøgelsen",
+        "De adspurgte are the people who were asked. The word comes from spørge."
+      ],
+      [
+        "“Deltagerne dyrker motion i gennemsnit tre gange om ugen.” Hvad kan vi konkludere?",
+        "Nogle kan træne mere eller mindre end tre gange.",
+        "Alle træner præcis tre gange.",
+        "Ingen træner mere end tre gange.",
+        "I gennemsnit means on average. Individual values can be above or below the average."
+      ],
+      [
+        "“Artiklen bygger på en undersøgelse blandt unge.” Hvad betyder bygger på?",
+        "Har som grundlag",
+        "Er uenig med",
+        "Er skrevet før",
+        "Bygge på means to be based on. The study is a source for the article."
+      ],
+      [
+        "“I undersøgelsen blev 500 personer bedt om at svare på de samme spørgsmål på nettet.” Hvad har de sandsynligvis udfyldt?",
+        "Et spørgeskema",
+        "Et eksamensbevis",
+        "En indkøbsliste",
+        "Udfylde et spørgeskema means to fill in a questionnaire. Everyone answers the same set of questions."
+      ],
+      [
+        "“Jeg har svært ved at falde i søvn, når jeg har meget at tænke på.” Hvad er problemet?",
+        "Det tager tid at begynde at sove.",
+        "Jeg vågner altid for tidligt.",
+        "Jeg kan ikke huske mine drømme.",
+        "Falde i søvn refers to the moment you go to sleep. Vågne refers to waking up."
+      ],
+      [
+        "“I min familie er det en tradition at spise sammen om søndagen.” Hvad betyder en tradition her?",
+        "Noget familien plejer at gøre",
+        "Noget familien kun har gjort én gang",
+        "Noget familien er tvunget til ved lov",
+        "A tradition is a repeated custom. Pleje at is a useful way to describe a habit."
+      ],
+      [
+        "“De frivillige gør en indsats for at få nye medlemmer til at føle sig velkomne.” Hvad gør de?",
+        "De arbejder aktivt for det.",
+        "De venter på, at andre gør det.",
+        "De vil begrænse antallet af nye medlemmer.",
+        "Gøre en indsats for means to make an effort towards a goal."
+      ],
+      [
+        "“Naboerne mødes hver uge. Det styrker fællesskabet.” Hvad bliver stærkere?",
+        "Følelsen af at høre sammen",
+        "Kravet om at betale kontingent",
+        "Forskellen mellem deres arbejdstider",
+        "Fællesskab means a sense of community. The neighbours feel more connected to one another."
       ]
     ]
   ],
