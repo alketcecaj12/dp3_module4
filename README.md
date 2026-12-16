@@ -46,6 +46,8 @@ For a quick warm-up, open [Danskly](https://alketcecaj12.github.io/dp3_module4/)
 
 Choose [De små dumme ord](https://alketcecaj12.github.io/dp3_module4/#topic/small) for **40** questions on Danish small words. From [Vocabulary](https://alketcecaj12.github.io/dp3_module4/#skill/vocab), **Quick 10** draws one question from each topic. **Shuffle all 200** gives you the whole bank, once each, in random order.
 
+**English translations** appear after you press **Check answer** on the 152 questions in the eight featured topics. These cover *De små dumme ord*, collocations, word order, passive constructions, reflexive verbs, education, *hvorimod* and *derimod*, and changes in figures. You can also find the translations in **Mistakes**.
+
 Opening a topic starts a new shuffled round. Every question gets a turn as the opener before any opener repeats. Choose **Resume** to keep your current question and order. Starting a new round replaces the active quiz but keeps your results and writing drafts.
 
 **[Speaking practice](https://alketcecaj12.github.io/dp3_module4/#speaking)** is under **This week** on the desktop homepage. Choose two of 12 topics, draw one and give a 90-second talk from five keywords. Then spend up to four minutes answering five shuffled questions. There are 60 follow-ups in all. You assess your own speech. The app does not record audio.

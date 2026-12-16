@@ -165,6 +165,8 @@ mark{background:#ffdf86;border-radius:4px}
 .wrong{background:#fff0ef;border-color:#e4a5a3;color:#b12f37}
 .right{background:#e9f8f0;border-color:#80c8ae;color:#13674f}
 .feedback strong{font-size:1.1rem}
+.translation{margin-top:13px;border-top:1px solid #172d4726;padding-top:11px;color:var(--ink);font-size:1.05rem;line-height:1.55}
+.translation span{display:block;color:var(--muted);font-size:.87rem;font-weight:700;margin-bottom:3px}
 .right b{background:#c2ebd6}
 .wrong b{background:#ffd9d8}
 .centered,.sessionend .eyebrow{justify-content:center;gap:12px}

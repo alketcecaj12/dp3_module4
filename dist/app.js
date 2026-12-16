@@ -122,6 +122,11 @@ function progress(){
  ${Object.keys(state.written).length?'<section class="sectiontitle"><h2>Reviewed writing</h2><div class="panel rows">'+Object.keys(state.written).map(k=>`<a class="row" href="#saved/${k}">${pill('write')}<strong class="grow">${bank[k].title}</strong>${state.written[k].date}${icon('right',16)}</a>`).join('')+'</div></section>':''}`
 }
 function fullAnswer(q,a=q.answer){return q.skill==='build'?q.start+' '+a+'.':q.prompt.includes("___")?q.prompt.replace("___",a):a}
+function explanation(q){
+ const tip=`<p>${q.tip}</p>`
+ if(!q.translation)return tip
+ return tip+`<div class="translation" lang="en"><span>English translation</span>${esc(q.translation)}</div>`
+}
 function mistakes(){
  const err=missed()
  main.innerHTML=`<div class="narrow"><div class="pagetop"><h1>Mistakes</h1><p>${err.length?'Answer a question correctly to remove it from this list.':'Questions you miss will appear here with your answer and an explanation.'}</p></div>
@@ -131,7 +136,7 @@ function mistakes(){
   ${q.skill==='build'?'<p lang="da">'+q.start+' …</p>':''}
   <details><summary>See answer and explanation</summary>
   ${(q.passage||topics[q.set].passage)?'<p lang="da" class="passage">'+(q.passage||topics[q.set].passage)+'</p>':''}
-  <p>Your answer &nbsp; <span class="bad" lang="da">${esc(fullAnswer(q,state.results[k].answer))}</span></p><p>Correct answer &nbsp; <b lang="da" class="good">${fullAnswer(q)}</b></p><p>${q.tip}</p></details>
+  <p>Your answer &nbsp; <span class="bad" lang="da">${esc(fullAnswer(q,state.results[k].answer))}</span></p><p>Correct answer &nbsp; <b lang="da" class="good">${fullAnswer(q)}</b></p>${explanation(q)}</details>
   ${goBtn('Try again','retry/'+k,'outline')}</article>`
  }).join('')}</div>`:`<div class="empty panel">${art('read')}<h2>No mistakes to review</h2>${goBtn(icon('play',16)+'Start mixed practice','mix')}</div>`}</div>`
 }
@@ -227,7 +232,7 @@ function quiz(){
  ${building?'<p class="note">'+skills.build.hint+'</p>':''}
  ${building?chips:choices}
  ${s.checked?`<div role="status" class="feedback ${correct?'right':'wrong'}"><strong>${icon(correct?'check':'cross')}${correct?'Correct!':q.typed?'Check your word':'Not quite'}</strong>
- ${q.typed?`<div class="solution" lang="da">${q.accepted.join(' / ')}</div>${correct?'':'<p>This word is outside the practice key. Another natural answer may fit.</p>'}`:(!correct||q.prompt.includes('___')||building)?'<div class="solution" lang="da">'+fullAnswer(q)+'</div>':''}<p>${q.tip}</p></div>`:''}
+ ${q.typed?`<div class="solution" lang="da">${q.accepted.join(' / ')}</div>${correct?'':'<p>This word is outside the practice key. Another natural answer may fit.</p>'}`:(!correct||q.prompt.includes('___')||building)?'<div class="solution" lang="da">'+fullAnswer(q)+'</div>':''}${explanation(q)}</div>`:''}
  <div class="actions">${building&&!s.checked?goBtn('Clear','clear','text',s.pick.length?'':'disabled'):'<span></span>'}
  ${s.checked?goBtn(s.index===s.ids.length-1?'See results':'Next question','next'):goBtn('Check answer','check','primary',complete?'':'disabled')}</div>
  </section></div></div>`

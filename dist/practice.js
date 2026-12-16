@@ -6,210 +6,240 @@ export const extensions = {
       "måske",
       "aldrig",
       "derfor",
-      "Måske softens the invitation. It leaves the other person free to decide."
+      "Måske softens the invitation. It leaves the other person free to decide.",
+      "Maybe we could grab a coffee if you have time."
     ],
     [
       "“Vi har jo allerede betalt.” Hvad viser jo her?",
       "Taleren minder om noget, begge ved.",
       "Taleren lover at betale i morgen.",
       "Taleren er i tvivl om beløbet.",
-      "Jo treats the payment as shared knowledge. Already is expressed by allerede."
+      "Jo treats the payment as shared knowledge. Already is expressed by allerede.",
+      "We’ve already paid, remember?"
     ],
     [
       "“Du må hellere ringe nu.” Hvad gør taleren?",
       "Giver et råd",
       "Fortæller om sin hobby",
       "Forbyder et opkald",
-      "Må hellere means had better. The speaker is recommending an action."
+      "Må hellere means had better. The speaker is recommending an action.",
+      "You’d better call now."
     ],
     [
       "“Det var altså ikke mig!” Hvad bruges altså til her?",
       "At understrege en protest",
       "At angive et tidspunkt",
       "At præsentere to muligheder",
-      "Here altså makes the denial stronger. In other contexts it can introduce a conclusion."
+      "Here altså makes the denial stronger. In other contexts it can introduce a conclusion.",
+      "It really wasn’t me!"
     ],
     [
       "“Må jeg gå lidt tidligere i dag?” Hvilket svar giver venligt lov?",
       "Ja, det må du gerne.",
       "Ja, det skal du nok.",
       "Ja, det burde du have gjort.",
-      "In a reply to må jeg, “det må du gerne” gives permission. The question is about being allowed to leave."
+      "In a reply to må jeg, “det må du gerne” gives permission. The question is about being allowed to leave.",
+      "“Can I leave a little early today?” — “Yes, of course you can.”"
     ],
     [
       "“Du skal bare trykke på den grønne knap.” Hvad betyder bare her?",
       "Det er det eneste, du behøver at gøre.",
       "Du må ikke trykke på knappen.",
       "Knappen virker kun nogle gange.",
-      "Bare makes the instruction sound simple. One press is enough."
+      "Bare makes the instruction sound simple. One press is enough.",
+      "All you have to do is press the green button."
     ],
     [
       "“Filmen varer blot en time.” Hvilket ord kan erstatte blot?",
       "kun",
       "mindst",
       "præcis",
-      "Blot and kun both highlight how short the film is. Mindst would set a lower limit."
+      "Blot and kun both highlight how short the film is. Mindst would set a lower limit.",
+      "The film is only an hour long."
     ],
     [
       "“Vi vil gerne være med. Vi kan dog først komme kl. 20.” Hvad gør dog?",
       "Det viser en begrænsning.",
       "Det forklarer årsagen til festen.",
       "Det understreger, at festen er aflyst.",
-      "Dog introduces a reservation. They want to join but cannot arrive before eight."
+      "Dog introduces a reservation. They want to join but cannot arrive before eight.",
+      "We’d love to join you. We can’t get there until 8 p.m., though."
     ],
     [
       "“Tag en trøje med. Det bliver nemlig koldt i aften.” Hvad viser nemlig?",
       "Hvorfor du får rådet",
       "Hvornår du købte trøjen",
       "Hvem der gav dig rådet",
-      "Nemlig introduces an explanation for the preceding statement. It follows the verb in this main clause."
+      "Nemlig introduces an explanation for the preceding statement. It follows the verb in this main clause.",
+      "Bring a jumper because it’s going to be cold tonight."
     ],
     [
       "“Er du ikke sulten?” Du er meget sulten. Hvad svarer du?",
       "Jo, jeg er faktisk ved at dø af sult.",
       "Nej, jeg er stadig mæt.",
       "Nej tak, jeg har lige spist.",
-      "Jo contradicts a negative question. It confirms that you are hungry."
+      "Jo contradicts a negative question. It confirms that you are hungry.",
+      "“Aren’t you hungry?” — “Yes, I am! I’m actually starving.”"
     ],
     [
       "“Du kommer vel på fredag?” Hvad forventer taleren?",
       "At du sandsynligvis kommer",
       "At du allerede har været der",
       "At du helt sikkert bliver hjemme",
-      "Vel invites confirmation of an assumption. You can hear it as “You are coming on Friday, right?”"
+      "Vel invites confirmation of an assumption. You can hear it as “You are coming on Friday, right?”",
+      "You’re coming on Friday, aren’t you?"
     ],
     [
       "“Bussen skal nok komme.” Hvad prøver din ven at gøre?",
       "At berolige dig",
       "At spørge om vej",
       "At bede dig finde en anden bus",
-      "Skal nok often reassures someone. Here the speaker expects the bus to arrive."
+      "Skal nok often reassures someone. Here the speaker expects the bus to arrive.",
+      "Don’t worry, the bus will come."
     ],
     [
       "“Der er kaffe nok til alle.” Hvad betyder nok i denne sætning?",
       "Der er tilstrækkeligt med kaffe.",
       "Det er usikkert, om der er kaffe.",
       "Der er ingen kaffe tilbage.",
-      "After a noun, nok can express a sufficient quantity. Compare with “Han kommer nok”, where it expresses probability."
+      "After a noun, nok can express a sufficient quantity. Compare with “Han kommer nok”, where it expresses probability.",
+      "There’s enough coffee for everyone."
     ],
     [
       "“Jeg har lige talt med læreren.” Hvornår talte jeg med læreren?",
       "For et øjeblik siden",
       "Om et øjeblik",
       "På samme tid hver uge",
-      "Har lige followed by a past participle describes something that happened just now."
+      "Har lige followed by a past participle describes something that happened just now.",
+      "I’ve just spoken to the teacher."
     ],
     [
       "“Vi blev først færdige klokken ni.” Hvad fremhæver først?",
       "Det var så sent som klokken ni, da vi blev færdige.",
       "Vi var de første, der blev færdige.",
       "Vi begyndte klokken ni.",
-      "Before a time, først can mean “not until”. The speaker is pointing out how late it was."
+      "Before a time, først can mean “not until”. The speaker is pointing out how late it was.",
+      "We didn’t finish until nine o’clock."
     ],
     [
       "“Har du allerede læst hele bogen?” Hvad overrasker taleren?",
       "At det gik så hurtigt",
       "At bogen var på dansk",
       "At læseren endnu ikke er begyndt",
-      "Allerede means already. The speaker expected the reading to take longer."
+      "Allerede means already. The speaker expected the reading to take longer.",
+      "Have you already read the whole book?"
     ],
     [
       "“Vi venter stadig på svar.” Hvilket udsagn passer?",
       "Vi er endnu ikke færdige med at vente.",
       "Vi fik svar for længe siden.",
       "Vi har aldrig bedt om et svar.",
-      "Stadig tells you an earlier situation continues. The reply has yet to arrive."
+      "Stadig tells you an earlier situation continues. The reply has yet to arrive.",
+      "We’re still waiting for a reply."
     ],
     [
       "“Er du færdig?” – “Ikke ___, men jeg mangler kun én linje.”",
       "endnu",
       "ellers",
       "gerne",
-      "Ikke endnu means “not yet”. The speaker expects to finish soon."
+      "Ikke endnu means “not yet”. The speaker expects to finish soon.",
+      "“Have you finished?” — “Not yet, but I’ve only got one line left.”"
     ],
     [
       "“Hun har endda tilbudt at hente os på stationen.” Hvad viser endda?",
       "Tilbuddet er en ekstra positiv overraskelse.",
       "Hun har trukket sit tilbud tilbage.",
       "Hun har kun tilbudt at købe billetter.",
-      "Endda adds a detail that goes further than expected, like “even” in English."
+      "Endda adds a detail that goes further than expected, like “even” in English.",
+      "She’s even offered to pick us up at the station."
     ],
     [
       "“Hun tager vist toget i dag.” Hvor sikker er taleren?",
       "Taleren tror det, men er ikke helt sikker.",
       "Taleren lover at hente hende.",
       "Taleren ved, at hun kører i bil.",
-      "Vist signals a belief based on an impression or incomplete information."
+      "Vist signals a belief based on an impression or incomplete information.",
+      "I think she’s taking the train today."
     ],
     [
       "“Jeg troede, at turen var aflyst, men vi kom alligevel af sted.” Hvad skete der?",
       "Vi tog af sted trods min forventning.",
       "Vi blev hjemme som planlagt.",
       "Vi nåede aldrig at beslutte os.",
-      "Alligevel means “anyway” or “in spite of that”. The outcome goes against the expectation."
+      "Alligevel means “anyway” or “in spite of that”. The outcome goes against the expectation.",
+      "I thought the trip had been cancelled, but we ended up going after all."
     ],
     [
       "“Jeg vil helst cykle.” Hvad fortæller helst?",
       "Cyklen er mit førstevalg.",
       "Jeg har kun lov til at cykle.",
       "Jeg har aldrig prøvet at cykle.",
-      "Helst expresses the strongest preference. Gerne expresses willingness and hellere compares alternatives."
+      "Helst expresses the strongest preference. Gerne expresses willingness and hellere compares alternatives.",
+      "I’d prefer to cycle."
     ],
     [
       "“Jeg vil ___ gå end vente tyve minutter på bussen.”",
       "hellere",
       "gerne",
       "helst",
-      "Hellere … end compares two choices. The speaker prefers walking to waiting."
+      "Hellere … end compares two choices. The speaker prefers walking to waiting.",
+      "I’d rather walk than wait twenty minutes for the bus."
     ],
     [
       "“Det er altså på tirsdag, vi mødes, og ikke på torsdag.” Hvad gør taleren?",
       "Retter en misforståelse",
       "Beder om at flytte mødet",
       "Foreslår to mulige mødedage",
-      "Altså adds emphasis to the correction. The phrase og ikke på torsdag rules out the other day."
+      "Altså adds emphasis to the correction. The phrase og ikke på torsdag rules out the other day.",
+      "Just to be clear, we’re meeting on Tuesday, not Thursday."
     ],
     [
       "“Da vi ikke havde flere penge, måtte vi aflyse turen.” Hvilket ord kan erstatte da, hvis du vil fremhæve årsagen?",
       "Fordi",
       "Selvom",
       "Inden",
-      "Da can introduce a reason as well as a point in time. Fordi makes the reason explicit."
+      "Da can introduce a reason as well as a point in time. Fordi makes the reason explicit.",
+      "Since we’d run out of money, we had to cancel the trip."
     ],
     [
       "“Hun bor her ikke mere.” Hvilken sætning betyder det samme?",
       "Hun bor her ikke længere.",
       "Hun bor her endnu.",
       "Hun har aldrig boet her.",
-      "Ikke mere and ikke længere both mean that an earlier situation has ended."
+      "Ikke mere and ikke længere both mean that an earlier situation has ended.",
+      "She doesn’t live here anymore."
     ],
     [
       "“Jeg kan ikke komme på mandag.” – “Det kan jeg ___ ikke.”",
       "heller",
       "også",
       "både",
-      "Use heller ikke to agree with a negative statement. In a positive reply you could say “Det kan jeg også.”"
+      "Use heller ikke to agree with a negative statement. In a positive reply you could say “Det kan jeg også.”",
+      "“I can’t come on Monday.” — “Neither can I.”"
     ],
     [
       "“Kan du ikke lige lukke døren?” Hvad vil taleren som regel have dig til?",
       "At lukke døren",
       "At lade døren stå åben",
       "At undersøge, om døren kan låses",
-      "Kan du ikke lige …? is a common way to make a small request. The word ikke is part of the polite question."
+      "Kan du ikke lige …? is a common way to make a small request. The word ikke is part of the polite question.",
+      "Could you just close the door, please?"
     ],
     [
       "“Det var dog utroligt, hvor hurtigt du lærte det!” Hvad udtrykker dog her?",
       "Overraskelse",
       "Et bestemt tidspunkt",
       "Et krav om at øve mere",
-      "In this exclamation dog strengthens the reaction. Compare it with dog meaning “however” between contrasting points."
+      "In this exclamation dog strengthens the reaction. Compare it with dog meaning “however” between contrasting points.",
+      "It’s incredible how quickly you learnt that!"
     ],
     [
       "“Vi plejer ellers at få en besked, når en time bliver aflyst.” Hvad antyder taleren?",
       "Denne gang fik vi nok ingen besked.",
       "Vi vil aldrig have beskeder fra skolen.",
       "Skolen sender altid to beskeder.",
-      "Plejer ellers describes the usual pattern and suggests that this occasion was different."
+      "Plejer ellers describes the usual pattern and suggests that this occasion was different.",
+      "We usually get a message when a class is cancelled, though."
     ]
   ],
   "pairs": [
@@ -218,112 +248,128 @@ export const extensions = {
       "op",
       "ud",
       "ned",
-      "Leve op til means to meet a requirement or expectation."
+      "Leve op til means to meet a requirement or expectation.",
+      "The scheme must meet the new requirements."
     ],
     [
       "Om vi kan holde festen ude, afhænger ___ vejret.",
       "af",
       "med",
       "til",
-      "Afhænge af means to depend on. The whole opening clause is the subject."
+      "Afhænge af means to depend on. The whole opening clause is the subject.",
+      "Whether we can have the party outdoors depends on the weather."
     ],
     [
       "Forældrene sørger ___, at alle får en plads.",
       "for",
       "på",
       "efter",
-      "Sørge for, at means to make sure that something happens."
+      "Sørge for, at means to make sure that something happens.",
+      "The parents make sure everyone gets a place."
     ],
     [
       "Alle har ret ___ at sige deres mening.",
       "til",
       "om",
       "ved",
-      "Have ret til expresses a right. Follow it with a noun or an infinitive."
+      "Have ret til expresses a right. Follow it with a noun or an infinitive.",
+      "Everyone has the right to express their opinion."
     ],
     [
       "Kan du hjælpe mig med at finde ___ af, hvornår toget går?",
       "ud",
       "op",
       "ind",
-      "Finde ud af means to find out. The following clause gives the information you need."
+      "Finde ud af means to find out. The following clause gives the information you need.",
+      "Can you help me find out when the train leaves?"
     ],
     [
       "Vi glæder os ___ at se jer igen til sommer.",
       "til",
       "på",
       "af",
-      "Glæde sig til is used when you look forward to something in the future."
+      "Glæde sig til is used when you look forward to something in the future.",
+      "We’re looking forward to seeing you again this summer."
     ],
     [
       "Jeg er blevet vant ___ at stå tidligt op.",
       "til",
       "med",
       "i",
-      "Være vant til means to be used to something. Blive vant til describes the change."
+      "Være vant til means to be used to something. Blive vant til describes the change.",
+      "I’ve got used to getting up early."
     ],
     [
       "Det er svært at holde ___ i en ny vane, når man har travlt.",
       "fast",
       "tilbage",
       "fri",
-      "Holde fast i means to stick to something. The speaker wants to continue the habit."
+      "Holde fast i means to stick to something. The speaker wants to continue the habit.",
+      "It’s hard to stick to a new habit when you’re busy."
     ],
     [
       "Hun tog ikke ___ til forslaget, før hun havde læst rapporten.",
       "stilling",
       "plads",
       "afsked",
-      "Tage stilling til means to form or express a position on an issue."
+      "Tage stilling til means to form or express a position on an issue.",
+      "She didn’t take a position on the proposal until she’d read the report."
     ],
     [
       "Min nabo gjorde mig opmærksom ___ et gratis danskkursus.",
       "på",
       "i",
       "om",
-      "Gøre nogen opmærksom på means to draw someone’s attention to something."
+      "Gøre nogen opmærksom på means to draw someone’s attention to something.",
+      "My neighbour told me about a free Danish course."
     ],
     [
       "Vi har besluttet ___ for at sælge bilen. Hvilket ord mangler?",
       "os",
       "sig",
       "dem",
-      "Beslutte sig for changes with the subject. With vi the reflexive pronoun is os."
+      "Beslutte sig for changes with the subject. With vi the reflexive pronoun is os.",
+      "We’ve decided to sell the car."
     ],
     [
       "Jeg kan ikke vænne mig ___ støjen fra gaden.",
       "til",
       "ved",
       "for",
-      "Vænne sig til describes gradually getting used to something."
+      "Vænne sig til describes gradually getting used to something.",
+      "I can’t get used to the noise from the street."
     ],
     [
       "Vi er nødt ___ at flytte mødet til fredag.",
       "til",
       "på",
       "om",
-      "Være nødt til expresses necessity. It is often followed by at and an infinitive."
+      "Være nødt til expresses necessity. It is often followed by at and an infinitive.",
+      "We have to move the meeting to Friday."
     ],
     [
       "Restauranten har fået kritik ___ at bruge for meget plastik.",
       "for",
       "ved",
       "på",
-      "Få kritik for introduces the reason why someone is being criticised."
+      "Få kritik for introduces the reason why someone is being criticised.",
+      "The restaurant has been criticised for using too much plastic."
     ],
     [
       "Hun lægger stor vægt ___ at kunne hente sine børn tidligt.",
       "på",
       "af",
       "til",
-      "Lægge vægt på means to attach importance to something."
+      "Lægge vægt på means to attach importance to something.",
+      "Being able to pick her children up early is very important to her."
     ],
     [
       "Efter en lang diskussion blev vi enige ___ at dele udgifterne.",
       "om",
       "i",
       "med",
-      "Blive enige om introduces the decision a group agrees on. Enig med introduces the person you agree with."
+      "Blive enige om introduces the decision a group agrees on. Enig med introduces the person you agree with.",
+      "After a long discussion, we agreed to share the costs."
     ]
   ],
   "school": [
@@ -332,84 +378,96 @@ export const extensions = {
       "Differentieret undervisning",
       "Udenadslære",
       "Fravær",
-      "The tasks are adapted to each learner. Udenadslære means rote learning."
+      "The tasks are adapted to each learner. Udenadslære means rote learning.",
+      "The teacher gives pupils different tasks to suit their individual levels. What is this called? Differentiated instruction."
     ],
     [
       "“Han kommer bagud i matematik.” Hvad sker der?",
       "Han kan ikke følge med de andre.",
       "Han er færdig før de andre.",
       "Han underviser resten af klassen.",
-      "At komme bagud means to fall behind. It describes progress, not physical position."
+      "At komme bagud means to fall behind. It describes progress, not physical position.",
+      "“He’s falling behind in maths.” What’s happening? He can’t keep up with the others."
     ],
     [
       "En elev er væk fra undervisningen tre dage i træk. Skolen registrerer elevens ___.",
       "fravær",
       "fritid",
       "fremtid",
-      "Fravær means absence. Fremmøde is attendance."
+      "Fravær means absence. Fremmøde is attendance.",
+      "A pupil misses three days of classes in a row. The school records the pupil’s absence."
     ],
     [
       "Hvilket udtryk handler om, hvordan eleverne har det i hverdagen?",
       "Elevernes trivsel",
       "Elevernes skema",
       "Elevernes karakterbog",
-      "Trivsel is well-being. A timetable can affect well-being, but it does not describe it."
+      "Trivsel is well-being. A timetable can affect well-being, but it does not describe it.",
+      "Which expression describes how pupils feel in their daily lives? The pupils’ well-being."
     ],
     [
       "“Fristen for at søge er den 15. marts.” Hvad er en frist?",
       "Det sidste tidspunkt, hvor man kan søge",
       "Den første dag på uddannelsen",
       "Den dag, man får svar",
-      "Frist is a deadline. The sentence tells you the final application date."
+      "Frist is a deadline. The sentence tells you the final application date.",
+      "“The application deadline is 15 March.” What is a deadline? The latest time you can apply."
     ],
     [
       "“Jeg er blevet optaget på mit drømmestudie.” Hvad er der sket?",
       "Jeg har fået en studieplads.",
       "Jeg har afsluttet uddannelsen.",
       "Jeg har trukket min ansøgning tilbage.",
-      "Blive optaget på en uddannelse means to be admitted to a programme."
+      "Blive optaget på en uddannelse means to be admitted to a programme.",
+      "“I’ve been accepted onto my dream course.” What’s happened? I’ve been offered a place."
     ],
     [
       "“Der er mødepligt i dette fag.” Hvad betyder det?",
       "Eleverne skal deltage i undervisningen.",
       "Eleverne vælger selv, om de vil komme.",
       "Kun læreren skal møde op.",
-      "Pligt means obligation. Mødepligt means attendance is required."
+      "Pligt means obligation. Mødepligt means attendance is required.",
+      "“Attendance is compulsory for this subject.” What does that mean? Pupils must attend class."
     ],
     [
       "I stedet for at give et tal skrev læreren, hvad eleven gjorde godt, og hvad hun kunne forbedre. Hvad fik eleven?",
       "Skriftlig feedback",
       "En mundtlig prøve",
       "Et nyt skema",
-      "Skriftlig means written. The teacher offered guidance on the work."
+      "Skriftlig means written. The teacher offered guidance on the work.",
+      "Instead of giving a numerical grade, the teacher wrote down what the pupil did well and what she could improve. What did the pupil receive? Written feedback."
     ],
     [
       "“Hun droppede ud efter første semester.” Hvad gjorde hun?",
       "Hun stoppede, før hun var færdig.",
       "Hun bestod sin sidste eksamen.",
       "Hun begyndte på to fag samtidig.",
-      "Droppe ud means to leave a course or programme before completing it."
+      "Droppe ud means to leave a course or programme before completing it.",
+      "“She dropped out after the first semester.” What did she do? She left before finishing her studies."
     ],
     [
       "“Du skal aflevere din opgave senest fredag.” Hvad må du gerne gøre?",
       "Aflevere den om torsdagen",
       "Vente til den følgende mandag",
       "Aflevere den tidligst lørdag",
-      "Senest gives the latest permitted time. Handing it in earlier is fine."
+      "Senest gives the latest permitted time. Handing it in earlier is fine.",
+      "“You must hand in your assignment by Friday.” What are you allowed to do? Hand it in on Thursday."
     ],
     [
       "“Vi har engelsk hver anden uge.” Hvor ofte har klassen engelsk?",
       "I den ene uge, men ikke i den næste",
       "To gange hver uge",
       "Hver uge undtagen den første",
-      "Hver anden uge means every other week. The class alternates weeks with and without English."
+      "Hver anden uge means every other week. The class alternates weeks with and without English.",
+      "“We have English every other week.” How often does the class have English? One week, then a week off."
     ],
     [
       "Eleverne skal ud på en arbejdsplads i to uger for at lære om et fag. Hvad skal de i?",
       "Praktik",
       "Frikvarter",
       "Orlov",
-      "I praktik means doing a work placement as part of training or education."
+      "I praktik means doing a work placement as part of training or education.",
+      "The pupils will spend two weeks in a workplace to learn about a trade. What are they going to do? A work placement."
     ]
   ],
   "trends": [
@@ -418,158 +476,184 @@ export const extensions = {
       "25 procent",
       "20 procent",
       "75 procent",
-      "The drop is 20 out of the original 80. Divide the difference by the starting value."
+      "The drop is 20 out of the original 80. Divide the difference by the starting value.",
+      "Previously, 80 pupils bought lunch. Now 60 do. The number has fallen by 25%."
     ],
     [
       "I januar kom der 50 gæster. I februar kom der 25. Antallet blev ___.",
       "halveret",
       "fordoblet",
       "uændret",
-      "Halveret means reduced to half the previous amount."
+      "Halveret means reduced to half the previous amount.",
+      "There were 50 visitors in January and 25 in February. The number of visitors halved."
     ],
     [
       "I 2024 læste 40 % hver dag. I 2025 var det 35 %. Andelen faldt ___ fem procentpoint.",
       "med",
       "til",
       "op",
-      "Med gives the size of the change. Til would introduce the new level of 35 percent."
+      "Med gives the size of the change. Til would introduce the new level of 35 percent.",
+      "In 2024, 40% read every day. In 2025, the figure was 35%. The share fell by five percentage points."
     ],
     [
       "“Prisen er steget en smule.” Hvilken ændring passer bedst?",
       "Fra 100 kr. til 102 kr.",
       "Fra 100 kr. til 60 kr.",
       "Fra 100 kr. til 300 kr.",
-      "En smule means a little. A rise of two kroner is the only small increase."
+      "En smule means a little. A rise of two kroner is the only small increase.",
+      "“The price has gone up slightly.” Which change fits best? From 100 to 102 kroner."
     ],
     [
       "I maj cyklede 30 ud af 150 elever i skole. Hvor stor var andelen?",
       "En femtedel",
       "En tredjedel",
       "Halvdelen",
-      "Divide 30 by 150. The result is 0.2, or one fifth, en femtedel."
+      "Divide 30 by 150. The result is 0.2, or one fifth, en femtedel.",
+      "In May, 30 out of 150 pupils cycled to school. What proportion was that? One fifth."
     ],
     [
       "I januar var der 80 medlemmer. I marts var der 100. Hvor mange flere medlemmer var der i marts?",
       "20 flere",
       "25 flere",
       "80 flere",
-      "Hvor mange flere asks for the difference in people. Subtract 80 from 100."
+      "Hvor mange flere asks for the difference in people. Subtract 80 from 100.",
+      "There were 80 members in January and 100 in March. How many more members were there in March? Twenty more."
     ],
     [
       "Prisen steg fra 200 kr. til 210 kr. Hvor stor var stigningen i procent?",
       "5 procent",
       "10 procent",
       "20 procent",
-      "The increase was 10 kroner. Divide by the starting price of 200 to get 5 percent."
+      "The increase was 10 kroner. Divide by the starting price of 200 to get 5 percent.",
+      "The price rose from 200 to 210 kroner. What was the percentage increase? Five per cent."
     ],
     [
       "“I april toppede salget.” Hvad skete der i april?",
       "Salget nåede sit højeste niveau.",
       "Salget nåede sit laveste niveau.",
       "Salget holdt helt op.",
-      "Toppe means to reach a peak. Look for the highest value in the period."
+      "Toppe means to reach a peak. Look for the highest value in the period.",
+      "“Sales peaked in April.” What happened in April? Sales reached their highest level."
     ],
     [
       "“Der kom knap 100 gæster.” Hvilket tal passer bedst?",
       "98",
       "100",
       "103",
-      "Knap before a number means just under it. Godt 100 would mean slightly more than 100."
+      "Knap before a number means just under it. Godt 100 would mean slightly more than 100.",
+      "“Just under 100 guests came.” Which number fits best? 98."
     ],
     [
       "Antallet af biler faldt fra 300 til 240. Hvilket udsagn er korrekt?",
       "Der var 60 færre biler.",
       "Der var 60 flere biler.",
       "Antallet faldt med 60 procent.",
-      "300 minus 240 is 60. Use færre for countable objects. The percentage decrease was 20 percent."
+      "300 minus 240 is 60. Use færre for countable objects. The percentage decrease was 20 percent.",
+      "The number of cars fell from 300 to 240. Which statement is correct? There were 60 fewer cars."
     ]
   ],
   "order": [
     [
       "Begynd med tidsudtrykket.",
       "Efter frokost|arbejder|eleverne|i grupper",
-      "The time phrase comes first, so arbejder precedes eleverne."
+      "The time phrase comes first, so arbejder precedes eleverne.",
+      "After lunch, the pupils work in groups."
     ],
     [
       "Sæt aldrig i ledsætningen.",
       "Hun fortæller, at|hun|aldrig|har prøvet det",
-      "The adverb precedes the finite verb har in this at-clause."
+      "The adverb precedes the finite verb har in this at-clause.",
+      "She says she’s never tried it."
     ],
     [
       "Vis en følge med så.",
       "Min cykel var punkteret, så|jeg|tog|bussen",
-      "Here så joins two main clauses as a conjunction meaning so. The subject comes before tog."
+      "Here så joins two main clauses as a conjunction meaning so. The subject comes before tog.",
+      "My bike had a flat tyre, so I took the bus."
     ],
     [
       "Lav en hovedsætning efter en betingelse.",
       "Hvis du ikke har tid,|kan|vi|vente",
-      "The whole if-clause is the first element. The main clause starts with kan."
+      "The whole if-clause is the first element. The main clause starts with kan.",
+      "If you don’t have time, we can wait."
     ]
   ],
   "passive": [
     [
       "Man serverer maden i store skåle. Brug s-passiv.",
       "Maden|serveres|i|store skåle",
-      "The object becomes the subject. Servere takes the passive ending -s."
+      "The object becomes the subject. Servere takes the passive ending -s.",
+      "The food is served in large bowls."
     ],
     [
       "De reparerede telefonen i går. Brug blive-passiv.",
       "Telefonen|blev|repareret|i går",
-      "Blev puts the repair in the past. Repareret is the past participle."
+      "Blev puts the repair in the past. Repareret is the past participle.",
+      "The phone was repaired yesterday."
     ],
     [
       "Skolen har indført en ny regel. Brug førnutid.",
       "En ny regel|er|blevet|indført",
-      "The perfect passive is er blevet plus a participle."
+      "The perfect passive is er blevet plus a participle.",
+      "A new rule has been introduced."
     ],
     [
       "Man skal sortere affaldet efter type. Brug s-passiv.",
       "Affaldet|skal|sorteres|efter type",
-      "A modal can be followed by a passive infinitive such as sorteres."
+      "A modal can be followed by a passive infinitive such as sorteres.",
+      "The waste must be sorted by type."
     ]
   ],
   "reflexive": [
     [
       "Brug at melde sig til i datid.",
       "I går|meldte|jeg|mig|til kurset",
-      "The reflexive form of jeg is mig. The opening time phrase triggers inversion."
+      "The reflexive form of jeg is mig. The opening time phrase triggers inversion.",
+      "Yesterday I signed up for the course."
     ],
     [
       "Afslut med at glæde sig til.",
       "Børnene|glæder|sig|til ferien",
-      "For a third-person plural subject, the reflexive pronoun is sig."
+      "For a third-person plural subject, the reflexive pronoun is sig.",
+      "The children are looking forward to the holidays."
     ],
     [
       "Sæt ikke i ledsætningen.",
       "Læreren spørger, hvorfor|vi|ikke|forbereder|os",
-      "The pronoun for vi is os. In the indirect question, ikke comes before forbereder."
+      "The pronoun for vi is os. In the indirect question, ikke comes before forbereder.",
+      "The teacher asks why we aren’t preparing."
     ],
     [
       "Brug at skynde sig med et modalverbum.",
       "I|skal|skynde|jer",
-      "The plural you is I. The corresponding reflexive pronoun is jer."
+      "The plural you is I. The corresponding reflexive pronoun is jer.",
+      "You all need to hurry."
     ]
   ],
   "contrast": [
     [
       "Brug derimod først i den anden hovedsætning.",
       "Jeg spiser sjældent kød. Derimod|spiser|jeg|ofte fisk",
-      "Derimod takes the first position, so spiser comes before jeg."
+      "Derimod takes the first position, so spiser comes before jeg.",
+      "I rarely eat meat. On the other hand, I often eat fish."
     ],
     [
       "Sammenlign med hvorimod.",
       "Min søster arbejder hjemme, hvorimod|jeg|altid|møder på kontoret",
-      "Hvorimod introduces a subordinate clause. Altid goes before møder."
+      "Hvorimod introduces a subordinate clause. Altid goes before møder.",
+      "My sister works from home, whereas I always go into the office."
     ],
     [
       "Sæt derimod efter verbet.",
       "Bussen er billig. Toget|er|derimod|hurtigt",
-      "With Toget first, place the finite verb before derimod."
+      "With Toget first, place the finite verb before derimod.",
+      "The bus is cheap. The train, on the other hand, is fast."
     ],
     [
       "Sæt ikke i den sidste ledsætning.",
       "De voksne drikker kaffe, hvorimod|børnene|ikke|kan lide det",
-      "The subordinate clause has subject, negation, then finite verb."
+      "The subordinate clause has subject, negation, then finite verb.",
+      "The adults drink coffee, whereas the children don’t like it."
     ]
   ]
 }

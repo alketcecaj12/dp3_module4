@@ -342,3 +342,66 @@ test('Repeating a speaking topic cycles through all five first follow-ups',()=>{
  }
  assert.equal(starters.size,5)
 })
+const translatedTopics=['small','pairs','order','passive','reflexive','school','contrast','trends']
+test('All 152 translations are attached to the eight focus topics',()=>{
+ const ids=translatedTopics.flatMap(t=>topics[t].ids)
+ assert.equal(ids.length,152)
+ assert.equal(new Set(ids.map(id=>bank[id].translation)).size,152)
+ assert.deepEqual(new Set(Object.keys(bank).filter(id=>bank[id].translation)),new Set(ids))
+ assert.equal(bank['small-0'].translation,'I’d be happy to help you with your homework.')
+ assert.equal(bank['passive-2'].translation,'The meeting was cancelled yesterday.')
+ assert.equal(bank['trends-1'].translation,'There were 80 pupils in March. In April, the number fell to 70.')
+})
+test('Translations stay hidden until Check answer, then show for either result, including after reload',()=>{
+ for(const topic of translatedTopics){
+  for(const correct of [true,false]){
+   const {go,boot,click,state,content}=offline()
+   go('topic/'+topic)
+   for(const id of state().session.ids){
+    const q=bank[id],s=state().session
+    const translation=q.translation
+    assert.ok(translation.trim()&&!translation.includes('___'))
+    assert.equal(s.ids[s.index],id)
+    assert.doesNotMatch(content(),/English translation/)
+    assert.ok(!content().includes(translation))
+    if(q.pieces){
+     const available=s.order.slice()
+     for(const piece of correct?q.pieces:s.order){
+      const index=available.indexOf(piece)
+      click('pick/'+index)
+      available[index]=null
+     }
+    }else click('pick/'+s.order.findIndex(option=>(option===q.answer)===correct))
+    assert.ok(!content().includes(translation))
+    click('check')
+    assert.ok(content().includes(correct?'Correct!':'Not quite'),id)
+    assert.ok(content().includes('English translation</span>'+translation),id)
+    assert.ok(content().indexOf(translation)>content().indexOf(q.tip))
+    assert.ok(content().indexOf(translation)<content().indexOf('data-action="next"'))
+    if(s.index===0){
+     boot()
+     assert.ok(content().includes(translation))
+    }
+    click('next')
+   }
+   if(!correct){
+    go('mistakes')
+    for(const id of topics[topic].ids)assert.ok(content().includes(bank[id].translation))
+    click('retry/'+topic+'-0')
+    assert.doesNotMatch(content(),/English translation/)
+   }
+  }
+ }
+})
+test('Translations follow their question in a shuffled session and never leak to the next item',()=>{
+ const {go,click,state,content}=offline()
+ go('skill/vocab')
+ click('all-vocab')
+ for(const id of state().session.ids){
+  assert.doesNotMatch(content(),/English translation/)
+  click('pick/0')
+  click('check')
+  assert.equal(content().includes('English translation'),Boolean(bank[id].translation))
+  click('next')
+ }
+})

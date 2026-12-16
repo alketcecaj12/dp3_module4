@@ -12,100 +12,101 @@ export const sets = [], bank = {}
 function add(skill,id,name,intro,rows,passage=''){
  const ids=[...rows,...(extensions[id]||[])].map((row,i)=>{
   const key=id+'-'+i
-  let [prompt,a,b,c,tip]=row
   if(skill==='build'){
-   const [start,...pieces]=a.split('|')
-   bank[key]={id:key,set:id,skill,prompt,start,pieces,answer:pieces.join(' '),tip:b}
+   const [prompt,sentence,tip,translation]=row
+   const [start,...pieces]=sentence.split('|')
+   bank[key]={id:key,set:id,skill,prompt,start,pieces,answer:pieces.join(' '),tip,translation}
   }else{
-   bank[key]={id:key,set:id,skill,prompt,options:[a,b,c],answer:a,tip}
+   const [prompt,a,b,c,tip,translation]=row
+   bank[key]={id:key,set:id,skill,prompt,options:[a,b,c],answer:a,tip,translation}
   }
   return key
  })
  sets.push({id,skill,name,intro,ids,passage})
 }
-add('vocab','small','De små dumme ord','Small words can change the tone of a whole sentence. Use the context clues to find the intended meaning.',[
- ['Du vil tilbyde din hjælp. Hvilket ord viser, at du har lyst? “Jeg vil ___ hjælpe dig med lektierne.”','gerne','ellers','dog','“Vil gerne” expresses willingness. You are saying that you would be happy to help.'],
- ['Vi skal skynde os, ___ kommer vi for sent til timen.','ellers','gerne','bare','“Ellers” means “otherwise”. The consequence follows with the verb before the subject.'],
- ['Bussen kører kun én gang i timen. Vi skal ___ gå nu, hvis vi vil nå den.','altså','gerne','ellers','“Altså” marks a conclusion here, similar to “therefore”.'],
- ['“Må jeg låne din blyant?” Giv venligt lov. “Ja, tag du den ___!”','bare','ellers','dog','“Bare” makes permission sound friendly, as in “go right ahead”.'],
- ['Det var en lang tekst. Den var ___ lettere at læse, end jeg havde troet.','dog','ellers','gerne','“Dog” introduces a contrast with the expectation that a long text will be difficult.'],
- ['Jeg boede i Aarhus, ___ jeg var barn.','da','gerne','ellers','“Da” introduces a specific past period. Use “når” for repeated occasions or future events.'],
- ['Holdet har nu 30 elever mod ___ 12 sidste år. Hvilket ord betyder “kun”?','blot','altså','dog','“Blot” means “only” here. The sentence contrasts this year’s 30 students with just 12 last year.'],
- ['“Det var da en god idé!” Hvad gør “da” her?','Det understreger en positiv reaktion.','Det fortæller, hvornår noget skete.','Det viser, at man skal skynde sig.','In this reply, “da” adds emphasis or pleasant surprise. It does not introduce a time clause.'],
- ['“Jeg skal bare lige hente min taske.” Hvad viser “bare lige”?','Det er en lille, hurtig opgave.','Tasken er meget tung.','Jeg har glemt min taske derhjemme.','“Bare lige” makes the action sound small and quick. It says nothing about the weight or location of the bag.'],
- ['“Jeg kan ikke i aften. Jeg ville ellers gerne være med.” Hvad mener personen?','Jeg har lyst, men kan ikke.','Jeg kommer lidt senere.','Jeg har ingen interesse i det.','“Ellers gerne” expresses a wish that cannot be fulfilled in the current circumstances.']
+add('vocab','small','De små dumme ord','Choose the meaning that fits the context. Check your answer to see the English translation.',[
+ ['Du vil tilbyde din hjælp. Hvilket ord viser, at du har lyst? “Jeg vil ___ hjælpe dig med lektierne.”','gerne','ellers','dog','“Vil gerne” expresses willingness. You are saying that you would be happy to help.','I’d be happy to help you with your homework.'],
+ ['Vi skal skynde os, ___ kommer vi for sent til timen.','ellers','gerne','bare','“Ellers” means “otherwise”. The consequence follows with the verb before the subject.','We need to hurry or we’ll be late for class.'],
+ ['Bussen kører kun én gang i timen. Vi skal ___ gå nu, hvis vi vil nå den.','altså','gerne','ellers','“Altså” marks a conclusion here, similar to “therefore”.','The bus only runs once an hour, so we need to leave now if we want to catch it.'],
+ ['“Må jeg låne din blyant?” Giv venligt lov. “Ja, tag du den ___!”','bare','ellers','dog','“Bare” makes permission sound friendly, as in “go right ahead”.','“Can I borrow your pencil?” — “Yes, go right ahead!”'],
+ ['Det var en lang tekst. Den var ___ lettere at læse, end jeg havde troet.','dog','ellers','gerne','“Dog” introduces a contrast with the expectation that a long text will be difficult.','It was a long text. It was easier to read than I’d expected, though.'],
+ ['Jeg boede i Aarhus, ___ jeg var barn.','da','gerne','ellers','“Da” introduces a specific past period. Use “når” for repeated occasions or future events.','I lived in Aarhus when I was a child.'],
+ ['Holdet har nu 30 elever mod ___ 12 sidste år. Hvilket ord betyder “kun”?','blot','altså','dog','“Blot” means “only” here. The sentence contrasts this year’s 30 students with just 12 last year.','There are now 30 students in the class, compared with just 12 last year.'],
+ ['“Det var da en god idé!” Hvad gør “da” her?','Det understreger en positiv reaktion.','Det fortæller, hvornår noget skete.','Det viser, at man skal skynde sig.','In this reply, “da” adds emphasis or pleasant surprise. It does not introduce a time clause.','Now that’s a good idea!'],
+ ['“Jeg skal bare lige hente min taske.” Hvad viser “bare lige”?','Det er en lille, hurtig opgave.','Tasken er meget tung.','Jeg har glemt min taske derhjemme.','“Bare lige” makes the action sound small and quick. It says nothing about the weight or location of the bag.','I just need to grab my bag.'],
+ ['“Jeg kan ikke i aften. Jeg ville ellers gerne være med.” Hvad mener personen?','Jeg har lyst, men kan ikke.','Jeg kommer lidt senere.','Jeg har ingen interesse i det.','“Ellers gerne” expresses a wish that cannot be fulfilled in the current circumstances.','I can’t make it tonight. Otherwise, I’d love to join you.']
 ])
 add('vocab','pairs','Collocations','Learn the entire phrase, including its preposition or pronoun.',[
- ['Det lykkedes ___ at bestå prøven. (jeg)','mig','min','sig','Use “det lykkes nogen at …” with an object pronoun. “Det lykkedes mig” means “I managed to”.'],
- ['Selv om opgaven var svær, blev vi ___ med at prøve.','ved','for','til','“Blive ved med at” means “keep doing”. Here “blev” is the past tense.'],
- ['Eleverne engagerer sig ___ skolens elevråd.','i','af','på','“Engagere sig i” means to get involved in something.'],
- ['Da toget blev aflyst, blev vi tvunget ___ at tage bussen.','til','ved','med','Use “være” or “blive tvunget til at” before the action someone has to take.'],
- ['Jeg kan altid stole ___ min studiegruppe.','på','om','ved','“Stole på” means to trust or rely on someone.'],
- ['Hun har brug ___ ro, når hun læser.','for','ved','til','“Have brug for” means to need. It can be followed by a noun or “at” and an infinitive.'],
- ['De har svært ___ at forstå udtalen.','ved','til','om','The expression “have svært ved at” means to have difficulty doing something.'],
- ['Hvilket verbum passer? Det ___ tålmodighed at lære et nyt sprog.','kræver','stoler','lykkes','“Kræve” takes a direct object. Learning a new language requires patience.'],
- ['Aftenholdet passer godt ___ min hverdag.','til','om','fra','“Passe til” means to suit or fit. Here the evening class suits the speaker’s routine.'],
- ['Den nye skole minder mig ___ min gamle skole.','om','til','for','“Minde nogen om noget” means to remind someone of something.']
+ ['Det lykkedes ___ at bestå prøven. (jeg)','mig','min','sig','Use “det lykkes nogen at …” with an object pronoun. “Det lykkedes mig” means “I managed to”.','I managed to pass the test.'],
+ ['Selv om opgaven var svær, blev vi ___ med at prøve.','ved','for','til','“Blive ved med at” means “keep doing”. Here “blev” is the past tense.','Even though the task was difficult, we kept trying.'],
+ ['Eleverne engagerer sig ___ skolens elevråd.','i','af','på','“Engagere sig i” means to get involved in something.','The pupils get involved in their school’s student council.'],
+ ['Da toget blev aflyst, blev vi tvunget ___ at tage bussen.','til','ved','med','Use “være” or “blive tvunget til at” before the action someone has to take.','When the train was cancelled, we were forced to take the bus.'],
+ ['Jeg kan altid stole ___ min studiegruppe.','på','om','ved','“Stole på” means to trust or rely on someone.','I can always rely on my study group.'],
+ ['Hun har brug ___ ro, når hun læser.','for','ved','til','“Have brug for” means to need. It can be followed by a noun or “at” and an infinitive.','She needs peace and quiet when she reads.'],
+ ['De har svært ___ at forstå udtalen.','ved','til','om','The expression “have svært ved at” means to have difficulty doing something.','They find it hard to understand the pronunciation.'],
+ ['Hvilket verbum passer? Det ___ tålmodighed at lære et nyt sprog.','kræver','stoler','lykkes','“Kræve” takes a direct object. Learning a new language requires patience.','It takes patience to learn a new language.'],
+ ['Aftenholdet passer godt ___ min hverdag.','til','om','fra','“Passe til” means to suit or fit. Here the evening class suits the speaker’s routine.','The evening class fits well into my daily routine.'],
+ ['Den nye skole minder mig ___ min gamle skole.','om','til','for','“Minde nogen om noget” means to remind someone of something.','The new school reminds me of my old school.']
 ])
 add('vocab','school','Skole og uddannelse','Practise the words used to discuss school, qualifications and choices after graduation.',[
- ['Efter gymnasiet vil Asta rejse i et år, før hun læser videre. Hvad tager hun?','Et sabbatår','Et skema','Et adgangskrav','A “sabbatår” is a gap year between periods of education.'],
- ['Han vil være tømrer og lære både på en skole og i en virksomhed. Hvad vælger han?','En erhvervsuddannelse','En karakter','En læsegruppe','“Erhvervsuddannelse” is a vocational education combining school and practical training.'],
- ['Uddannelsen kræver matematik på et bestemt niveau. Det er et ___.','adgangskrav','frikvarter','studiejob','An “adgangskrav” is a condition for admission.'],
- ['Hvem kan hjælpe dig med at vælge en uddannelse?','En studievejleder','En karakter','Et eksamensbevis','A “studievejleder” advises students on study choices.'],
- ['Mia vil gerne ___ ind på universitetet til sommer.','søge','tage','gået','“Søge ind på” means to apply for admission. “Komme ind på” means to get in.'],
- ['Hvilket ord betyder det modsatte af “at dumpe til en prøve”?','At bestå en prøve','At aflyse en prøve','At rette en prøve','“Bestå” means to pass. “Dumpe” means to fail.'],
- ['Efter gymnasiet begyndte hun på universitetet. Hun tog en ___.','videregående uddannelse','folkeskole','skoletaske','A “videregående uddannelse” is higher education.'],
- ['Læreren giver eleverne et tal for deres præstation. Hvad får de?','En karakter','Et fag','Et skoleskema','A “karakter” is a grade. “Et fag” is a subject.'],
- ['Hvad står SU for i en tekst om studerendes økonomi?','Statens Uddannelsesstøtte','Skolens Undervisning','Skriftlig Udtale','SU is the Danish term for the state education grant.'],
- ['Eleverne hjælper hinanden, og alle føler sig som en del af klassen. Der er et godt ___.','sammenhold','fravær','skema','“Sammenhold” describes group unity or solidarity.']
+ ['Efter gymnasiet vil Asta rejse i et år, før hun læser videre. Hvad tager hun?','Et sabbatår','Et skema','Et adgangskrav','A “sabbatår” is a gap year between periods of education.','After upper secondary school, Asta wants to travel for a year before continuing her studies. What is she taking? A gap year.'],
+ ['Han vil være tømrer og lære både på en skole og i en virksomhed. Hvad vælger han?','En erhvervsuddannelse','En karakter','En læsegruppe','“Erhvervsuddannelse” is a vocational education combining school and practical training.','He wants to become a carpenter and learn both at school and in a workplace. What does he choose? A vocational training programme.'],
+ ['Uddannelsen kræver matematik på et bestemt niveau. Det er et ___.','adgangskrav','frikvarter','studiejob','An “adgangskrav” is a condition for admission.','The programme requires maths at a certain level. That’s an entry requirement.'],
+ ['Hvem kan hjælpe dig med at vælge en uddannelse?','En studievejleder','En karakter','Et eksamensbevis','A “studievejleder” advises students on study choices.','Who can help you choose a course of study? A student adviser.'],
+ ['Mia vil gerne ___ ind på universitetet til sommer.','søge','tage','gået','“Søge ind på” means to apply for admission. “Komme ind på” means to get in.','Mia would like to apply to university this summer.'],
+ ['Hvilket ord betyder det modsatte af “at dumpe til en prøve”?','At bestå en prøve','At aflyse en prøve','At rette en prøve','“Bestå” means to pass. “Dumpe” means to fail.','What’s the opposite of failing a test? Passing a test.'],
+ ['Efter gymnasiet begyndte hun på universitetet. Hun tog en ___.','videregående uddannelse','folkeskole','skoletaske','A “videregående uddannelse” is higher education.','After upper secondary school, she went to university. She pursued higher education.'],
+ ['Læreren giver eleverne et tal for deres præstation. Hvad får de?','En karakter','Et fag','Et skoleskema','A “karakter” is a grade. “Et fag” is a subject.','The teacher gives the pupils a number to assess their performance. What do they receive? A grade.'],
+ ['Hvad står SU for i en tekst om studerendes økonomi?','Statens Uddannelsesstøtte','Skolens Undervisning','Skriftlig Udtale','SU is the Danish term for the state education grant.','What does SU stand for in the context of student finances? Statens Uddannelsesstøtte, meaning state financial support for students.'],
+ ['Eleverne hjælper hinanden, og alle føler sig som en del af klassen. Der er et godt ___.','sammenhold','fravær','skema','“Sammenhold” describes group unity or solidarity.','The pupils help one another, and everyone feels part of the class. There’s a strong sense of togetherness.']
 ])
 add('vocab','trends','Stigning og fald','Distinguish changes, final values and comparisons in descriptions of data.',[
- ['Antallet af kursister steg fra 20 til 25. Det steg ___ fem.','med','til','fra','Use “med” for the size of the change. Here 25 minus 20 equals five.'],
- ['I marts var der 80 elever. I april faldt tallet ___ 70.','til','for','af','Use “til” before the new value. The decrease itself was ten.'],
- ['I år er der 30 elever, og sidste år var der 40. Der er sket ___.','et fald','en stigning','en fordobling','A decrease is “et fald”. “En stigning” means an increase.'],
- ['Andelen steg fra 20 % til 30 %. Hvor stor var stigningen i procentpoint?','10 procentpoint','30 procentpoint','50 procentpoint','Subtract the two percentages for percentage points. The relative increase is 50 percent.'],
- ['Salget er det samme i begge måneder. Salget er ___.','uændret','steget','faldet','“Uændret” describes a value that has stayed the same.'],
- ['Antallet af ansøgninger voksede fra 60 til 120. Det blev ___.','fordoblet','halveret','uændret','Twice the original number is “fordoblet”. Half is “halveret”.']
+ ['Antallet af kursister steg fra 20 til 25. Det steg ___ fem.','med','til','fra','Use “med” for the size of the change. Here 25 minus 20 equals five.','The number of students on the course rose from 20 to 25. It rose by five.'],
+ ['I marts var der 80 elever. I april faldt tallet ___ 70.','til','for','af','Use “til” before the new value. The decrease itself was ten.','There were 80 pupils in March. In April, the number fell to 70.'],
+ ['I år er der 30 elever, og sidste år var der 40. Der er sket ___.','et fald','en stigning','en fordobling','A decrease is “et fald”. “En stigning” means an increase.','There are 30 pupils this year, and there were 40 last year. There’s been a decrease.'],
+ ['Andelen steg fra 20 % til 30 %. Hvor stor var stigningen i procentpoint?','10 procentpoint','30 procentpoint','50 procentpoint','Subtract the two percentages for percentage points. The relative increase is 50 percent.','The proportion rose from 20% to 30%. How much did it rise in percentage points? Ten percentage points.'],
+ ['Salget er det samme i begge måneder. Salget er ___.','uændret','steget','faldet','“Uændret” describes a value that has stayed the same.','Sales are the same in both months. Sales are unchanged.'],
+ ['Antallet af ansøgninger voksede fra 60 til 120. Det blev ___.','fordoblet','halveret','uændret','Twice the original number is “fordoblet”. Half is “halveret”.','The number of applications grew from 60 to 120. It doubled.']
 ])
 add('build','order','Ordstilling og så','Look for the finite verb. In a main clause it usually follows the first unit, even if that unit contains several words.',[
- ['Sæt tiden først.','I morgen|skal|jeg|til prøve','“I morgen” fills the first slot. The finite verb “skal” comes next, before “jeg”.'],
- ['Fortsæt med “så” i betydningen “derefter”.','Først spiser vi, og så|går|vi|i skole','“Så” means “then” here and takes the first position in its main clause. Invert the verb and subject.'],
- ['Forklar formålet med at øve sig.','Jeg øver mig, så|jeg|kan|tale dansk med naboerne','With “så” meaning “so that”, the purpose clause begins with the subject, followed by the verb.'],
- ['Sæt “ikke” i ledsætningen.','Jeg bliver hjemme, fordi|jeg|ikke|er|rask','In a subordinate clause after “fordi”, put “ikke” before the finite verb “er”.'],
- ['Sæt ordene efter “så” i den rigtige rækkefølge.','Hvis jeg består, så|vil|jeg|fejre det','After a conditional clause followed by “så”, the main clause begins with verb then subject.'],
- ['Lav et indirekte spørgsmål.','Jeg ved ikke, om|hun|har|valgt|et fag','In an indirect question after “om”, keep the subject before the verb.'],
- ['Begynd med ledsætningen.','Når timen slutter,|tager|vi|bussen hjem','The opening time clause fills the first position, so the main verb “tager” comes before “vi”.'],
- ['Vis, hvor mange der søgte.','Der var så mange ansøgere, at|skolen|måtte|oprette|et ekstra hold','“Så mange … at” connects a quantity to a result. The clause after “at” starts with the subject.']
+ ['Sæt tiden først.','I morgen|skal|jeg|til prøve','“I morgen” fills the first slot. The finite verb “skal” comes next, before “jeg”.','I have a test tomorrow.'],
+ ['Fortsæt med “så” i betydningen “derefter”.','Først spiser vi, og så|går|vi|i skole','“Så” means “then” here and takes the first position in its main clause. Invert the verb and subject.','First we eat, and then we go to school.'],
+ ['Forklar formålet med at øve sig.','Jeg øver mig, så|jeg|kan|tale dansk med naboerne','With “så” meaning “so that”, the purpose clause begins with the subject, followed by the verb.','I practise so that I can speak Danish with my neighbours.'],
+ ['Sæt “ikke” i ledsætningen.','Jeg bliver hjemme, fordi|jeg|ikke|er|rask','In a subordinate clause after “fordi”, put “ikke” before the finite verb “er”.','I’m staying at home because I’m not feeling well.'],
+ ['Sæt ordene efter “så” i den rigtige rækkefølge.','Hvis jeg består, så|vil|jeg|fejre det','After a conditional clause followed by “så”, the main clause begins with verb then subject.','If I pass, I’ll celebrate.'],
+ ['Lav et indirekte spørgsmål.','Jeg ved ikke, om|hun|har|valgt|et fag','In an indirect question after “om”, keep the subject before the verb.','I don’t know whether she’s chosen a subject.'],
+ ['Begynd med ledsætningen.','Når timen slutter,|tager|vi|bussen hjem','The opening time clause fills the first position, so the main verb “tager” comes before “vi”.','When the lesson ends, we take the bus home.'],
+ ['Vis, hvor mange der søgte.','Der var så mange ansøgere, at|skolen|måtte|oprette|et ekstra hold','“Så mange … at” connects a quantity to a result. The clause after “at” starts with the subject.','There were so many applicants that the school had to set up an extra class.']
 ])
 add('build','passive','Passiv','Turn the object into the subject. Notice the difference between the s-passive and a form of “blive” plus the past participle.',[
- ['Man retter opgaverne hver fredag. Brug s-passiv.','Opgaverne|rettes|hver|fredag','Add “s” to “rette” for the present s-passive. “Man” drops out.'],
- ['Man skal aflevere bogen i morgen. Brug s-passiv.','Bogen|skal|afleveres|i morgen','After a modal verb such as “skal”, use the passive infinitive “afleveres”.'],
- ['Skolen aflyste mødet i går. Brug blive-passiv.','Mødet|blev|aflyst|i går','Keep the past tense in “blev”, then use the participle “aflyst”.'],
- ['Læreren hjælper eleverne. Brug blive-passiv.','Eleverne|bliver|hjulpet|af læreren','The agent follows “af”. The irregular participle of “hjælpe” is “hjulpet”.'],
- ['De har lukket kantinen. Bevar tiden i passiv.','Kantinen|er|blevet|lukket','The present perfect of “blive” is “er blevet”. The main participle comes last.'],
- ['Man serverer frokost klokken tolv. Begynd med “Der”.','Der|serveres|frokost|klokken tolv','With introductory “der”, the s-passive comes before the indefinite noun “frokost”.'],
- ['Man må ikke bruge telefoner. Brug s-passiv.','Telefoner|må|ikke|bruges','In the main clause, “ikke” follows “må” and precedes the passive infinitive.'],
- ['Kommunen byggede skolen i 1998. Nævn året til sidst.','Skolen|blev|bygget|af kommunen|i 1998','“Blev bygget” is the past passive. Use “af” to name the builder.']
+ ['Man retter opgaverne hver fredag. Brug s-passiv.','Opgaverne|rettes|hver|fredag','Add “s” to “rette” for the present s-passive. “Man” drops out.','The assignments are marked every Friday.'],
+ ['Man skal aflevere bogen i morgen. Brug s-passiv.','Bogen|skal|afleveres|i morgen','After a modal verb such as “skal”, use the passive infinitive “afleveres”.','The book must be returned tomorrow.'],
+ ['Skolen aflyste mødet i går. Brug blive-passiv.','Mødet|blev|aflyst|i går','Keep the past tense in “blev”, then use the participle “aflyst”.','The meeting was cancelled yesterday.'],
+ ['Læreren hjælper eleverne. Brug blive-passiv.','Eleverne|bliver|hjulpet|af læreren','The agent follows “af”. The irregular participle of “hjælpe” is “hjulpet”.','The pupils are helped by the teacher.'],
+ ['De har lukket kantinen. Bevar tiden i passiv.','Kantinen|er|blevet|lukket','The present perfect of “blive” is “er blevet”. The main participle comes last.','The canteen has been closed.'],
+ ['Man serverer frokost klokken tolv. Begynd med “Der”.','Der|serveres|frokost|klokken tolv','With introductory “der”, the s-passive comes before the indefinite noun “frokost”.','Lunch is served at twelve o’clock.'],
+ ['Man må ikke bruge telefoner. Brug s-passiv.','Telefoner|må|ikke|bruges','In the main clause, “ikke” follows “må” and precedes the passive infinitive.','Phones must not be used.'],
+ ['Kommunen byggede skolen i 1998. Nævn året til sidst.','Skolen|blev|bygget|af kommunen|i 1998','“Blev bygget” is the past passive. Use “af” to name the builder.','The school was built by the local council in 1998.']
 ])
 add('build','reflexive','Refleksive verber','Match the reflexive pronoun to the subject. Watch for the preposition that belongs to the verb.',[
- ['Fortæl, hvad du øver.','Jeg|øver|mig|i|at skrive dansk','The pronoun for “jeg” is “mig”. Use “øve sig i at” for practising an activity.'],
- ['Fortæl om prøven.','Du|glæder|dig|til|prøven','“Glæde sig til” means to look forward to. “Du” takes “dig”.'],
- ['Fortæl om hendes interesse.','Hun|interesserer|sig|for|sprog','Third person subjects take “sig”. The full expression is “interessere sig for”.'],
- ['Fortæl om den nye klasse.','Vi|skal|vænne|os|til den nye klasse','With “vi”, use “os”. “Vænne sig til” means to get used to something.'],
- ['Giv en besked til hele holdet.','I|skal|skynde|jer|til bussen','The plural “I” takes “jer”. “Skynde sig” means to hurry.'],
- ['Fortæl om elevernes koncentration.','Eleverne|kan|ikke|koncentrere|sig','“Eleverne” is third person plural. Both third person singular and plural use “sig”.'],
- ['Fortæl, hvad han undrer sig over.','Han|undrer|sig|over|prisen','“Undre sig over” means to wonder about something or be surprised by it.'],
- ['Fortæl, hvem der passer børnene.','Min søster|tager|sig|af|børnene','“Tage sig af” means to take care of. The reflexive pronoun refers to your sister.']
+ ['Fortæl, hvad du øver.','Jeg|øver|mig|i|at skrive dansk','The pronoun for “jeg” is “mig”. Use “øve sig i at” for practising an activity.','I practise writing in Danish.'],
+ ['Fortæl om prøven.','Du|glæder|dig|til|prøven','“Glæde sig til” means to look forward to. “Du” takes “dig”.','You’re looking forward to the test.'],
+ ['Fortæl om hendes interesse.','Hun|interesserer|sig|for|sprog','Third person subjects take “sig”. The full expression is “interessere sig for”.','She’s interested in languages.'],
+ ['Fortæl om den nye klasse.','Vi|skal|vænne|os|til den nye klasse','With “vi”, use “os”. “Vænne sig til” means to get used to something.','We need to get used to the new class.'],
+ ['Giv en besked til hele holdet.','I|skal|skynde|jer|til bussen','The plural “I” takes “jer”. “Skynde sig” means to hurry.','You all need to hurry to catch the bus.'],
+ ['Fortæl om elevernes koncentration.','Eleverne|kan|ikke|koncentrere|sig','“Eleverne” is third person plural. Both third person singular and plural use “sig”.','The pupils can’t concentrate.'],
+ ['Fortæl, hvad han undrer sig over.','Han|undrer|sig|over|prisen','“Undre sig over” means to wonder about something or be surprised by it.','He’s puzzled by the price.'],
+ ['Fortæl, hvem der passer børnene.','Min søster|tager|sig|af|børnene','“Tage sig af” means to take care of. The reflexive pronoun refers to your sister.','My sister takes care of the children.']
 ])
 add('build','contrast','Hvorimod og derimod','Use “hvorimod” to introduce a contrast clause. “Derimod” is an adverb and can start a new main clause.',[
- ['Sammenlign to holdninger til karakterer.','Nora vil have karakterer, hvorimod|Ali|helst vil|have|skriftlig feedback','“Hvorimod” means “whereas”. Follow it with the subject, then the rest of the subordinate clause.'],
- ['Fortsæt med “derimod” først i sætningen.','Jeg kan lide gruppearbejde. Derimod|bryder|jeg|mig|ikke om prøver','When “derimod” opens a main clause, the finite verb comes before the subject.'],
- ['Sæt “ikke” i ledsætningen.','Nogle følger traditionerne, hvorimod|andre|ikke|gør|det','After “hvorimod”, the subordinate word order puts “ikke” before “gør”.'],
- ['Sæt “derimod” lige efter verbet.','Den første annonce viser kun mænd. Den anden|viser|derimod|både kvinder og mænd','With the subject first, put “derimod” after the finite verb “viser”.'],
- ['Sammenlign to uddannelsesvalg.','Lea tog et sabbatår, hvorimod|hendes bror|begyndte|på universitetet med det samme','“Hvorimod” joins the two contrasting choices in a single sentence.'],
- ['Tal om kønsroller. Begynd med “Derimod”.','Filmen viser traditionelle kønsroller. Derimod|udfordrer|bogen|de gamle forestillinger','Starting the second sentence with “Derimod” triggers inversion. “Udfordrer” comes before “bogen”.'],
- ['Sammenlign to madvaner.','Min mor spiser fisk, hvorimod|min far|aldrig|spiser|kød','“Aldrig” comes before the verb in this contrast clause.'],
- ['Sæt “derimod” efter hjælpeverbet.','Anna har valgt fysik. Emil|har|derimod|valgt|musik','With a compound tense, place “derimod” after the finite auxiliary “har” and before “valgt”.']
+ ['Sammenlign to holdninger til karakterer.','Nora vil have karakterer, hvorimod|Ali|helst vil|have|skriftlig feedback','“Hvorimod” means “whereas”. Follow it with the subject, then the rest of the subordinate clause.','Nora wants grades, whereas Ali would prefer written feedback.'],
+ ['Fortsæt med “derimod” først i sætningen.','Jeg kan lide gruppearbejde. Derimod|bryder|jeg|mig|ikke om prøver','When “derimod” opens a main clause, the finite verb comes before the subject.','I like group work. On the other hand, I don’t like tests.'],
+ ['Sæt “ikke” i ledsætningen.','Nogle følger traditionerne, hvorimod|andre|ikke|gør|det','After “hvorimod”, the subordinate word order puts “ikke” before “gør”.','Some people follow the traditions, whereas others don’t.'],
+ ['Sæt “derimod” lige efter verbet.','Den første annonce viser kun mænd. Den anden|viser|derimod|både kvinder og mænd','With the subject first, put “derimod” after the finite verb “viser”.','The first advert shows only men. The second, by contrast, shows both women and men.'],
+ ['Sammenlign to uddannelsesvalg.','Lea tog et sabbatår, hvorimod|hendes bror|begyndte|på universitetet med det samme','“Hvorimod” joins the two contrasting choices in a single sentence.','Lea took a gap year, whereas her brother started university straight away.'],
+ ['Tal om kønsroller. Begynd med “Derimod”.','Filmen viser traditionelle kønsroller. Derimod|udfordrer|bogen|de gamle forestillinger','Starting the second sentence with “Derimod” triggers inversion. “Udfordrer” comes before “bogen”.','The film shows traditional gender roles. By contrast, the book challenges those old ideas.'],
+ ['Sammenlign to madvaner.','Min mor spiser fisk, hvorimod|min far|aldrig|spiser|kød','“Aldrig” comes before the verb in this contrast clause.','My mother eats fish, whereas my father never eats meat.'],
+ ['Sæt “derimod” efter hjælpeverbet.','Anna har valgt fysik. Emil|har|derimod|valgt|musik','With a compound tense, place “derimod” after the finite auxiliary “har” and before “valgt”.','Anna has chosen physics. Emil, on the other hand, has chosen music.']
 ])
 
 add('read','year','Et sabbatår med en plan','Read for details and changes in the writer’s plans.',[
