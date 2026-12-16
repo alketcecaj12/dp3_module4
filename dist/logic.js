@@ -7,17 +7,48 @@ export function shuffle(items){
  }
  return a
 }
+// Within each priority group, choose from shuffled items, preferring a new
+// construction and a scene that hasn't appeared in the last 18 sentences.
+const priority=(id,results)=>!results[id]?0:results[id].correct?2:1
+function spaceSentences(deck,results){
+ const recent=deck.filter(id=>results[id]).sort((a,b)=>results[a].last-results[b].last)
+  .slice(-17).map(id=>bank[id].scene)
+ const queue=deck.slice(1).sort((a,b)=>priority(a,results)-priority(b,results))
+ recent.push(bank[deck[0]].scene)
+ for(let pos=1;queue.length;pos++){
+  const prev=bank[deck[pos-1]],rank=priority(queue[0],results)
+  let best=0,score=Infinity
+  for(let i=0;i<queue.length&&priority(queue[i],results)===rank;i++){
+   const q=bank[queue[i]],seen=recent.lastIndexOf(q.scene)
+   const cost=(seen<0?0:100+seen)+(prev.pattern===q.pattern?8:0)+(prev.start===q.start?2:0)
+   if(cost<score){score=cost;best=i}
+   if(!cost)break
+  }
+  deck[pos]=queue.splice(best,1)[0]
+  recent.push(bank[deck[pos]].scene)
+  if(recent.length>18)recent.shift()
+ }
+}
 // A fresh round shuffles a copy. Each fixed pool gets a different opener
 // until every item has led once, even if the user left without answering.
-export function freshRound(ids,history=[],current){
+export function freshRound(ids,history=[],current,results={}){
  const deck=shuffle(ids)
  if(deck.length<2)return {deck,history:deck.slice()}
  const used=new Set(history)
  const unused=deck.filter(id=>!used.has(id))
  const candidates=unused.length?unused:deck.filter(id=>id!==history.at(-1))
+ const sentences=deck.every(id=>bank[id]?.skill==='build')
+ if(sentences){
+  const recent=new Set(deck.filter(id=>results[id]).sort((a,b)=>results[b].last-results[a].last)
+   .slice(0,17).map(id=>bank[id].scene))
+  for(const id of [...history.slice(-6),current])if(bank[id])recent.add(bank[id].scene)
+  candidates.sort((a,b)=>priority(a,results)-priority(b,results)
+   ||Number(recent.has(bank[a].scene))-Number(recent.has(bank[b].scene)))
+ }
  const first=candidates.find(id=>id!==current)??candidates[0]
  const at=deck.indexOf(first)
  ;[deck[at],deck[0]]=[deck[0],deck[at]]
+ if(sentences)spaceSentences(deck,results)
  return {deck,history:[...(unused.length?history:[]),first]}
 }
 export function scrambled(parts){
@@ -27,8 +58,7 @@ export function scrambled(parts){
 }
 // Prefer unseen items, then mistakes, then the least recently solved.
 export function rotation(ids,results){
- const rank=id=>!results[id]?0:results[id].correct?2:1
- return shuffle(ids).sort((a,b)=>rank(a)-rank(b)||(results[a]?.last||0)-(results[b]?.last||0))
+ return shuffle(ids).sort((a,b)=>priority(a,results)-priority(b,results)||(results[a]?.last||0)-(results[b]?.last||0))
 }
 export function sample(skill,count,results){
  const queues=sets.filter(t=>t.skill===skill).map(t=>rotation(t.ids,results))
@@ -37,7 +67,13 @@ export function sample(skill,count,results){
   const choices=rotation(queues.filter(q=>q.length).map(q=>q[0]),results)
   const batch=choices.slice(0,count-picks.length)
   picks.push(...batch)
-  for(const queue of queues)if(batch.includes(queue[0]))queue.shift()
+  for(const queue of queues)if(batch.includes(queue[0])){
+   const id=queue.shift()
+   if(skill==='build'&&queue.length&&bank[queue[0]].scene===bank[id].scene){
+    const j=queue.findIndex(k=>bank[k].scene!==bank[id].scene&&priority(k,results)===priority(queue[0],results))
+    if(j>0)queue.unshift(queue.splice(j,1)[0])
+   }
+  }
  }
  return picks
 }

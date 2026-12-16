@@ -4,8 +4,8 @@ import {oralTopics} from './dist/oral.js'
 import {bank,topics,graded,sets,tasks,models,readingRuns} from './dist/course.js'
 import {freshRound,mixed,scrambled,countWords,writingChecks,errors,updateResult,localDay,matches,sample} from './dist/logic.js'
 test('Every exercise is reachable and every answer key is valid',()=>{
- assert.equal(graded.length,346)
- assert.deepEqual(['vocab','build','read','write'].map(s=>Object.values(bank).filter(q=>q.skill===s).length),[200,72,74,18])
+ assert.equal(graded.length,1674)
+ assert.deepEqual(['vocab','build','read','write'].map(s=>Object.values(bank).filter(q=>q.skill===s).length),[200,1400,74,18])
  assert.deepEqual(sets.flatMap(t=>t.ids),Object.keys(bank))
  for(const id of graded){
   const q=bank[id]
@@ -212,6 +212,55 @@ test('The 200 distinct vocabulary questions include 40 small-word prompts',()=>{
  assert.equal(prompts.length,200)
  assert.equal(new Set(prompts).size,200)
 })
+test('Seven sentence topics have 200 distinct prompts and answers each',()=>{
+ const groups=sets.filter(t=>t.skill==='build')
+ assert.deepEqual(groups.map(t=>t.id),['order','passive','reflexive','contrast','questions','time','comparison'])
+ const items=groups.flatMap(t=>{
+  assert.equal(t.ids.length,200)
+  return t.ids.map(id=>bank[id])
+ })
+ for(const key of ['prompt','answer','translation']){
+  assert.equal(new Set(items.map(q=>q[key].toLowerCase())).size,1400)
+ }
+ assert.equal(new Set(items.map(q=>q.start+' '+q.answer+q.end)).size,1400)
+ assert.equal(items.filter(q=>q.end==='?').length,48)
+ for(const q of items){
+  assert.ok(q.scene&&q.pattern&&q.translation.endsWith(q.end),q.id)
+  assert.doesNotMatch([q.start,q.answer,q.prompt,q.translation,q.tip].join(' '),/undefined|[~|]|\s{2,}/,q.id)
+ }
+})
+test('New sentence rounds space related scenarios and prioritise unseen items, mistakes, then solved items',()=>{
+ for(const t of sets.filter(t=>t.skill==='build')){
+  const results=Object.fromEntries(t.ids.slice(0,20).map((id,i)=>[id,{correct:i<12,last:i+1}]))
+  const {deck}=freshRound(t.ids,[],undefined,results)
+  assert.ok(deck.slice(0,180).every(id=>!results[id]))
+  assert.ok(deck.slice(180,188).every(id=>results[id].correct===false))
+  assert.ok(deck.slice(188).every(id=>results[id].correct))
+  assert.equal(new Set(deck.slice(0,18).map(id=>bank[id].scene)).size,18)
+  for(let i=1;i<18;i++)assert.notEqual(bank[deck[i]].pattern,bank[deck[i-1]].pattern)
+ }
+})
+test('Saved scores survive expansion and Resume preserves a partially built sentence',()=>{
+ const results=Object.fromEntries(topics.order.ids.slice(0,12).map(id=>[id,{correct:true,hits:1,tries:1,last:1}]))
+ const {go,boot,click,state,content}=offline({results})
+ go('skill/build')
+ assert.match(content(),/12 \/ 1400 correct/)
+ assert.match(content(),/12 \/ 200/)
+ assert.match(content(),/Quick 10/)
+ go('topic/order')
+ const ids=state().session.ids
+ assert.equal(ids.length,200)
+ assert.ok(ids.slice(0,188).every(k=>!results[k]))
+ click('pick/0')
+ const saved=state().session
+ go('skill/build')
+ boot()
+ click('resume')
+ assert.deepEqual(state().session,saved)
+ go('topic/order')
+ assert.notEqual(state().session.ids[0],ids[0])
+ assert.deepEqual(state().results,results)
+})
 test('Every fixed topic has a full cycle of different openers, even across a cycle boundary',()=>{
  for(const topic of sets.filter(t=>t.skill!=='write')){
   const ids=Object.freeze(topic.ids.slice())
@@ -342,11 +391,11 @@ test('Repeating a speaking topic cycles through all five first follow-ups',()=>{
  }
  assert.equal(starters.size,5)
 })
-const translatedTopics=['small','pairs','order','passive','reflexive','school','contrast','trends']
-test('All 152 translations are attached to the eight focus topics',()=>{
+const translatedTopics=['small','pairs','order','passive','reflexive','school','contrast','trends','questions','time','comparison']
+test('Translations cover all 1,400 sentences and 104 vocabulary questions',()=>{
  const ids=translatedTopics.flatMap(t=>topics[t].ids)
- assert.equal(ids.length,152)
- assert.equal(new Set(ids.map(id=>bank[id].translation)).size,152)
+ assert.equal(ids.length,1504)
+ assert.equal(new Set(ids.map(id=>bank[id].translation)).size,1504)
  assert.deepEqual(new Set(Object.keys(bank).filter(id=>bank[id].translation)),new Set(ids))
  assert.equal(bank['small-0'].translation,'I’d be happy to help you with your homework.')
  assert.equal(bank['passive-2'].translation,'The meeting was cancelled yesterday.')

@@ -106,12 +106,14 @@ function skill(){
   ${goBtn(icon('play',15)+'Quick 10','blend')}
   ${goBtn('Shuffle all '+ids.length,'all-vocab','outline')}
  </div><p class="note">Both rounds draw from all ${list.length} topics. Choose a topic below for a new shuffled round on that topic alone.</p>`:''}
+ ${id==='build'?`<div class="runs vocabRuns">${goBtn(icon('play',15)+'Quick 10','blend')}</div>
+ <p class="note">Mix 10 sentences from all seven topics, or choose a topic below for 200 shuffled questions. New rounds favour sentences you haven’t tried yet.</p>`:''}
  ${id==='write'?'<p class="muted note">Practise an email of at least 125 words or an opinion piece of at least 100 words with a headline. The six warm-ups at the end use shorter formats. Timers are adjustable.</p>':''}
  ${id==='read'?`<div class="panel runners"><h3>Full reading practice</h3><p class="note">Four parts · 29 questions each. Check each answer as you go, or choose an individual part below.</p><div class="runs">${readingRuns.map((r,i)=>goBtn(icon('play',15)+r.name,'paper/'+i,'outline')).join('')}</div>
  <label class="paperOrder"><input type="checkbox" id="shufflePaper"> Shuffle questions within each part</label></div>`:''}
  <div class="between sectiontitle"><h2>${id==='read'?'Reading sets':id==='write'?'Writing tasks':'Topics'}</h2><span>${ids.filter(done).length} / ${ids.length} ${id==='write'?'reviewed':'correct'}</span></div>
  <div class="panel rows">${list.map(t=>row(t,true)).join('')}</div>
- ${['write','vocab'].includes(id)?'':goBtn(icon('play',16)+'Practise this skill','blend','primary spaced')}</div>`
+ ${['write','vocab','build'].includes(id)?'':goBtn(icon('play',16)+'Practise this skill','blend','primary spaced')}</div>`
 }
 function progress(){
  const values=Object.values(state.results), attempts=sum(values.map(i=>i.tries)),hits=sum(values.map(i=>i.hits))
@@ -121,7 +123,7 @@ function progress(){
  <p class="note">Daily activity counts checked answers, writing reviews and speaking rounds. Your drafts and progress are saved in this browser.</p>${goBtn("Study settings","settings","outline")}</section>${week()}</div>
  ${Object.keys(state.written).length?'<section class="sectiontitle"><h2>Reviewed writing</h2><div class="panel rows">'+Object.keys(state.written).map(k=>`<a class="row" href="#saved/${k}">${pill('write')}<strong class="grow">${bank[k].title}</strong>${state.written[k].date}${icon('right',16)}</a>`).join('')+'</div></section>':''}`
 }
-function fullAnswer(q,a=q.answer){return q.skill==='build'?q.start+' '+a+'.':q.prompt.includes("___")?q.prompt.replace("___",a):a}
+function fullAnswer(q,a=q.answer){return q.skill==='build'?q.start+' '+a+q.end:q.prompt.includes("___")?q.prompt.replace("___",a):a}
 function explanation(q){
  const tip=`<p>${q.tip}</p>`
  if(!q.translation)return tip
@@ -158,7 +160,7 @@ function newDeck(ids,mode,current,previous){
  const openers=state.openers??={}
  // Older saved sessions only have ids, so remember their opener on the first new start.
  const history=openers[mode]??(previous?[previous]:[])
- const round=freshRound(ids,history,current)
+ const round=freshRound(ids,history,current,state.results)
  openers[mode]=round.history
  return round.deck
 }
@@ -222,7 +224,7 @@ function quiz(){
   let cls=s.checked?(a===q.answer?'right':s.pick.includes(i)?'wrong':''):s.pick.includes(i)?'picked':''
   return goBtn(`<b>${'ABCDEFGH'[i]}</b><span>${a}</span>${cls==='right'?icon('check'):cls==='wrong'?icon('cross'):''}`,'pick/'+i,'choice '+cls,`${lock} aria-pressed="${s.pick.includes(i)}"`)
  }).join('')}</div>`
- const chips=`<div class="sentence ${s.checked?(correct?'right':'wrong'):''}" lang="da"><strong>${q.start}</strong> ${s.pick.map((i,j)=>goBtn(s.order[i],'undo/'+j,'chunk placed',lock)).join(' ')}${complete?'.':'<span class="slot"></span>'}</div>
+ const chips=`<div class="sentence ${s.checked?(correct?'right':'wrong'):''}" lang="da"><strong>${q.start}</strong> ${s.pick.map((i,j)=>goBtn(s.order[i],'undo/'+j,'chunk placed',lock)).join(' ')}${complete?q.end:'<span class="slot"></span>'}</div>
  <div class="pool" lang="da" ${s.checked?'hidden':''}>${s.order.map((a,i)=>goBtn(a,'pick/'+i,'chunk '+(s.pick.includes(i)?'used':''),s.pick.includes(i)?'disabled':lock)).join(' ')}</div>`
  main.innerHTML=`<div class="${reading?'':'narrow'}">
  <div class="between qhead">${back(s.origin,'Leave session')}<span>${s.index+1} / ${s.ids.length}</span></div>

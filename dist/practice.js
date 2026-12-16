@@ -1388,42 +1388,50 @@ export const practiceTopics = [
       [
         "Fortæl, hvad Maria spørger om.",
         "Maria spørger, om|vi|stadig|har tid",
-        "The question becomes an om-clause. Place stadig before har."
+        "The question becomes an om-clause. Place stadig before har.",
+        "Maria asks whether we still have time."
       ],
       [
         "Gør spørgsmålet indirekte. “Hvor bor han?”",
         "Jeg vil gerne vide,|hvor|han|bor",
-        "An indirect question has subject before verb, even when it begins with hvor."
+        "An indirect question has subject before verb, even when it begins with hvor.",
+        "I’d like to know where he lives."
       ],
       [
-        "Sæt aldrig i ledsætningen.",
+        "Placér aldrig i sætningen om rugbrød.",
         "Det undrer mig, at|du|aldrig|har smagt rugbrød",
-        "Aldrig comes before the auxiliary har in an at-clause."
+        "Aldrig comes before the auxiliary har in an at-clause.",
+        "I’m surprised you’ve never tried rye bread."
       ],
       [
         "Sæt ikke i hvis-sætningen.",
         "Vi flytter mødet, hvis|læreren|ikke|kan komme",
-        "In this condition, the subject is followed by ikke and then the modal kan."
+        "In this condition, the subject is followed by ikke and then the modal kan.",
+        "We’ll move the meeting if the teacher can’t come."
       ],
       [
         "Forklar, hvem der mangler.",
         "Vi savner en kollega,|der|kan|tale italiensk",
-        "Der acts as the subject of the relative clause. Follow it with the verb."
+        "Der acts as the subject of the relative clause. Follow it with the verb.",
+        "We need a colleague who can speak Italian."
       ],
       [
         "Brug datid i indirekte tale.",
         "Han sagde, at|han|allerede|havde spist",
-        "The eating happened before the past act of speaking. Use havde spist."
+        "The eating happened before the past act of speaking. Use havde spist.",
+        "He said he’d already eaten."
       ],
       [
         "Meld afbud, og giv en grund.",
         "Jeg må melde afbud, fordi|jeg|desværre|er blevet syg",
-        "Desværre goes between the subject and the auxiliary in this reason clause."
+        "Desværre goes between the subject and the auxiliary in this reason clause.",
+        "Unfortunately, I’ve fallen ill, so I have to cancel."
       ],
       [
         "Dan en helsætning med selvom først.",
         "Selvom der er travlt,|holder|vi|altid|pause",
-        "The entire opening clause fills the first slot. Put holder before vi."
+        "The entire opening clause fills the first slot. Put holder before vi.",
+        "Even when it’s busy, we always take a break."
       ]
     ]
   ],
@@ -1436,42 +1444,50 @@ export const practiceTopics = [
       [
         "Brug datid med et afsluttet tidspunkt.",
         "I sidste uge|købte|jeg|en brugt computer",
-        "I sidste uge locates a completed event. Købte is the simple past of købe."
+        "I sidste uge locates a completed event. Købte is the simple past of købe.",
+        "Last week I bought a second-hand computer."
       ],
       [
         "Fortæl, hvor længe du har boet her.",
         "Jeg|har|boet|her|siden april",
-        "Har boet with siden describes a situation continuing from a starting point."
+        "Har boet with siden describes a situation continuing from a starting point.",
+        "I’ve lived here since April."
       ],
       [
         "Fortæl, hvad der skete først.",
         "Da gæsterne kom,|havde|vi|allerede|dækket bord",
-        "Havde dækket marks an event completed before the guests arrived."
+        "Havde dækket marks an event completed before the guests arrived.",
+        "When the guests arrived, we’d already set the table."
       ],
       [
         "Fortæl, at en kollega er taget hjem.",
         "Min kollega|er|lige|taget hjem",
-        "Tage hjem indicates a change of place. Use er in the perfect here."
+        "Tage hjem indicates a change of place. Use er in the perfect here.",
+        "My colleague has just gone home."
       ],
       [
         "Brug et modalverbum i passiv.",
         "Ansøgningen|skal|sendes|inden fredag",
-        "A modal is followed by a bare infinitive. Sendes is the passive infinitive."
+        "A modal is followed by a bare infinitive. Sendes is the passive infinitive.",
+        "The application must be sent before Friday."
       ],
       [
         "Vis, hvad barnet er i gang med.",
         "Barnet|sidder|og|tegner",
-        "Sidde og plus another present tense describes an ongoing activity."
+        "Sidde og plus another present tense describes an ongoing activity.",
+        "The child is sitting and drawing."
       ],
       [
         "Brug infinitiv efter håber.",
         "Vi|håber|at få|svar",
-        "Håbe takes an infinitive with at when the subject remains the same."
+        "Håbe takes an infinitive with at when the subject remains the same.",
+        "We hope to get a reply."
       ],
       [
         "Beskriv en vane i fortiden.",
         "Som barn|plejede|jeg|at gå i skole",
-        "Plejede at describes a former habit. Som barn takes the first position."
+        "Plejede at describes a former habit. Som barn takes the first position.",
+        "As a child, I used to walk to school."
       ]
     ]
   ],
@@ -1484,42 +1500,50 @@ export const practiceTopics = [
       [
         "Sammenlign de to priser.",
         "Det nye kort|er|billigere|end det gamle",
-        "The definite phrase det gamle omits the repeated noun kort. Use end after a comparative."
+        "The definite phrase det gamle omits the repeated noun kort. Use end after a comparative.",
+        "The new card is cheaper than the old one."
       ],
       [
         "Vis, at begge klasser er lige store.",
         "Min klasse|er|lige så stor|som din",
-        "Use lige så … som for equality. Klasse takes the common-gender form stor."
+        "Use lige så … som for equality. Klasse takes the common-gender form stor.",
+        "My class is just as big as yours."
       ],
       [
         "Tal om et bestemt måltid.",
         "Børnene|spiser|det|varme|måltid",
-        "The definite noun phrase uses det and the adjective ending -e."
+        "The definite noun phrase uses det and the adjective ending -e.",
+        "The children eat the hot meal."
       ],
       [
         "Brug et adjektiv efter et intetkønsord.",
         "Forslaget|er|meget|interessant",
-        "Interessant is unchanged with a neuter subject because it already ends in -t."
+        "Interessant is unchanged with a neuter subject because it already ends in -t.",
+        "The proposal is very interesting."
       ],
       [
         "Sammenlign skolerne med et tillægsord i højeste grad.",
         "Det er|byens|ældste|skole",
-        "After the possessive byens, use the definite superlative ældste."
+        "After the possessive byens, use the definite superlative ældste.",
+        "It’s the oldest school in town."
       ],
       [
         "Brug jo og desto.",
         "Jo mere vi øver os,|desto lettere|bliver|det",
-        "The comparative phrase desto lettere fills the first slot, followed by bliver."
+        "The comparative phrase desto lettere fills the first slot, followed by bliver.",
+        "The more we practise, the easier it gets."
       ],
       [
         "Beskriv et godt samarbejde i flertal.",
         "De to grupper|er|gode|til at samarbejde",
-        "The plural subject takes gode, even when the adjective follows er."
+        "The plural subject takes gode, even when the adjective follows er.",
+        "The two groups are good at working together."
       ],
       [
         "Beskriv, hvordan hun forklarer reglerne.",
         "Hun|forklarer|reglerne|tydeligt",
-        "Tydeligt describes how she explains, so it functions as an adverb."
+        "Tydeligt describes how she explains, so it functions as an adverb.",
+        "She explains the rules clearly."
       ]
     ]
   ]

@@ -1,3 +1,4 @@
+import {sentenceSets} from './sentences.js'
 import {extensions, practiceTopics} from './practice.js'
 import {papers} from './papers.js'
 import {prompts} from './prompts.js'
@@ -10,12 +11,12 @@ export const skills = {
 }
 export const sets = [], bank = {}
 function add(skill,id,name,intro,rows,passage=''){
- const ids=[...rows,...(extensions[id]||[])].map((row,i)=>{
+ const ids=[...rows,...(extensions[id]||[]),...(sentenceSets[id]||[])].map((row,i)=>{
   const key=id+'-'+i
   if(skill==='build'){
-   const [prompt,sentence,tip,translation]=row
+   const [prompt,sentence,tip,translation,scene=key,pattern=key,end="."]=row
    const [start,...pieces]=sentence.split('|')
-   bank[key]={id:key,set:id,skill,prompt,start,pieces,answer:pieces.join(' '),tip,translation}
+   bank[key]={id:key,set:id,skill,prompt,start,pieces,answer:pieces.join(' '),tip,translation,scene,pattern,end}
   }else{
    const [prompt,a,b,c,tip,translation]=row
    bank[key]={id:key,set:id,skill,prompt,options:[a,b,c],answer:a,tip,translation}
@@ -101,7 +102,7 @@ add('build','reflexive','Refleksive verber','Match the reflexive pronoun to the 
 add('build','contrast','Hvorimod og derimod','Use “hvorimod” to introduce a contrast clause. “Derimod” is an adverb and can start a new main clause.',[
  ['Sammenlign to holdninger til karakterer.','Nora vil have karakterer, hvorimod|Ali|helst vil|have|skriftlig feedback','“Hvorimod” means “whereas”. Follow it with the subject, then the rest of the subordinate clause.','Nora wants grades, whereas Ali would prefer written feedback.'],
  ['Fortsæt med “derimod” først i sætningen.','Jeg kan lide gruppearbejde. Derimod|bryder|jeg|mig|ikke om prøver','When “derimod” opens a main clause, the finite verb comes before the subject.','I like group work. On the other hand, I don’t like tests.'],
- ['Sæt “ikke” i ledsætningen.','Nogle følger traditionerne, hvorimod|andre|ikke|gør|det','After “hvorimod”, the subordinate word order puts “ikke” before “gør”.','Some people follow the traditions, whereas others don’t.'],
+ ['Sæt “ikke” i ledsætningen med “hvorimod”.','Nogle følger traditionerne, hvorimod|andre|ikke|gør|det','After “hvorimod”, the subordinate word order puts “ikke” before “gør”.','Some people follow the traditions, whereas others don’t.'],
  ['Sæt “derimod” lige efter verbet.','Den første annonce viser kun mænd. Den anden|viser|derimod|både kvinder og mænd','With the subject first, put “derimod” after the finite verb “viser”.','The first advert shows only men. The second, by contrast, shows both women and men.'],
  ['Sammenlign to uddannelsesvalg.','Lea tog et sabbatår, hvorimod|hendes bror|begyndte|på universitetet med det samme','“Hvorimod” joins the two contrasting choices in a single sentence.','Lea took a gap year, whereas her brother started university straight away.'],
  ['Tal om kønsroller. Begynd med “Derimod”.','Filmen viser traditionelle kønsroller. Derimod|udfordrer|bogen|de gamle forestillinger','Starting the second sentence with “Derimod” triggers inversion. “Udfordrer” comes before “bogen”.','The film shows traditional gender roles. By contrast, the book challenges those old ideas.'],

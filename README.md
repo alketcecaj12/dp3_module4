@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong>Danskuddannelse 3 · Modul 4</strong><br>
-  364 activities in Danish with English explanations, plus 12 speaking topics.
+  1,692 activities in Danish with English explanations, plus 12 speaking topics.
 </p>
 
 <h3 align="center">
@@ -40,13 +40,15 @@ For a quick warm-up, open [Danskly](https://alketcecaj12.github.io/dp3_module4/)
 | Skill | Activities | What you'll do |
 | --- | ---: | --- |
 | [Vocabulary](https://alketcecaj12.github.io/dp3_module4/#skill/vocab) | 200 | Practise small words such as *jo* and *dog*, common expressions, pronouns and connectors in conversations about food, work, school and reuse. |
-| [Sentence building](https://alketcecaj12.github.io/dp3_module4/#skill/build) | 72 | Arrange chunks to form indirect questions and subordinate clauses. Practise tense, adjective endings, comparisons, passive and reflexive verbs. |
+| [Sentence building](https://alketcecaj12.github.io/dp3_module4/#skill/build) | 1,400 | Arrange chunks to form indirect questions and subordinate clauses. Practise tense, adjective endings, comparisons, passive and reflexive verbs. |
 | [Reading](https://alketcecaj12.github.io/dp3_module4/#skill/read) | 74 | Start with four short readings or try either of the two 29-question practice sets. |
 | [Timed writing](https://alketcecaj12.github.io/dp3_module4/#skill/write) | 18 | Write emails, complaints, debate posts, reviews and comments. Compare each draft with a sample answer. |
 
 Choose [De små dumme ord](https://alketcecaj12.github.io/dp3_module4/#topic/small) for **40** questions on Danish small words. From [Vocabulary](https://alketcecaj12.github.io/dp3_module4/#skill/vocab), **Quick 10** draws one question from each topic. **Shuffle all 200** gives you the whole bank, once each, in random order.
 
-**English translations** appear after you press **Check answer** on the 152 questions in the eight featured topics. These cover *De små dumme ord*, collocations, word order, passive constructions, reflexive verbs, education, *hvorimod* and *derimod*, and changes in figures. You can also find the translations in **Mistakes**.
+[Sentence building](https://alketcecaj12.github.io/dp3_module4/#skill/build) has **200 questions in each of seven topics**. Try **Quick 10** to mix all seven. In a single topic, new rounds favour unseen sentences, then mistakes, then solved questions. The shuffle spaces out related examples so you can switch between different constructions.
+
+**English translations** appear after **Check answer** for all 1,400 sentence exercises and 104 vocabulary questions on small words, collocations, education and trends. You can also find them in **Mistakes**.
 
 Opening a topic starts a new shuffled round. Every question gets a turn as the opener before any opener repeats. Choose **Resume** to keep your current question and order. Starting a new round replaces the active quiz but keeps your results and writing drafts.
 
@@ -92,6 +94,7 @@ The app uses HTML, CSS and JavaScript. No npm dependencies are required.
 | --- | --- |
 | [dist/course.js](dist/course.js) | Course structure, original exercises and stable activity IDs |
 | [dist/practice.js](dist/practice.js) | Additional vocabulary and sentence building |
+| [dist/sentences.js](dist/sentences.js) | Bilingual scenarios, phrase tiles, grammar explanations and sentence patterns |
 | [dist/papers.js](dist/papers.js) | Four-part reading sets, answer keys and explanations |
 | [dist/prompts.js](dist/prompts.js) | Writing tasks and sample answers |
 | [dist/oral.js](dist/oral.js) | Oral topics, keywords and follow-up questions |
