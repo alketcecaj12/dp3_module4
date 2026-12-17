@@ -6086,8 +6086,11 @@ function errors(results){return graded.filter(id=>results[id]&&!results[id].corr
 
 const $=q=>document.querySelector(q), main=$('#main'), dlg=$('#dialog')
 const key='danskly-jan27-v1'
-let state={results:{},days:{},drafts:{},written:{},name:'Alket',goal:10,session:null}
+const defaultName='Learner'
+let state={results:{},days:{},drafts:{},written:{},name:defaultName,goal:10,session:null}
 try{Object.assign(state,JSON.parse(localStorage.getItem(key))||{})}catch{$('#storage').hidden=false}
+// Older versions saved the original default name with every quiz result.
+if(!state.name||(state.name==='Alket'&&!state.nameChosen))state.name=defaultName
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{$('#storage').hidden=false}}
 const esc=value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
 const paths={
@@ -6125,7 +6128,7 @@ function showHead(){
  <nav aria-label="Study"><a href="#home" ${!['mistakes','progress'].includes(section)?'aria-current="page"':''}>${icon('practice')}Practice</a>
  <a href="#mistakes" ${section==='mistakes'?'aria-current="page"':''}>${icon('mistakes')}Mistakes${wrong?'<span class="badge">'+wrong+'</span>':''}</a>
  <a href="#progress" ${section==='progress'?'aria-current="page"':''}>${icon('progress')}Progress</a></nav>
- <div class="person"><span>${icon('calendar',18)}January 2027</span>${goBtn(esc(state.name[0].toUpperCase())+(state.name==='Alket'?'C':''),'settings','avatar','aria-label="Study settings" title="Study settings"')}</div>`
+ <div class="person"><span>${icon('calendar',18)}January 2027</span>${goBtn(esc(state.name[0].toUpperCase()),'settings','avatar','aria-label="Study settings" title="Study settings"')}</div>`
 }
 function card(s){
  const ids=all(s),complete=ids.filter(done).length
@@ -6163,7 +6166,7 @@ function home(){
  main.innerHTML=`
  <section class="hero"><div class="sky"></div><div class="hello">
  <div class="eyebrow">Danskuddannelse 3 <i></i> Modul 4</div>
- <h1 lang="da">Hej, ${esc(state.name)}!</h1>
+ <h1>Hey ${esc(state.name)}!</h1>
  <div class="start">${goBtn(icon('play',16)+'Start mixed practice','mix','primary red')}<span>10 questions</span></div></div></section>
  ${resumeBox()}
  ${last?`<a class="resume" href="#writing/${last.id}"><span>Writing draft &nbsp;·&nbsp; ${bank[last.id].title}</span><strong>Resume</strong></a>`:''}
@@ -6552,7 +6555,8 @@ document.addEventListener('click',e=>{
 dlg.addEventListener('submit',e=>{
  e.preventDefault()
  const form=new FormData(e.target)
- state.name=form.get('name').trim()||'Alket'
+ state.name=form.get('name').trim()||defaultName
+ state.nameChosen=true
  state.goal=Number(form.get('goal'));save();dlg.close();showHead()
  if(section==='home')home()
  if(section==='progress')progress()

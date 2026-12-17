@@ -81,7 +81,7 @@ Choose a duration before you start. The timer begins when you type or press **St
 
 ## Make it yours
 
-Select the initials in the top corner to change the greeting and set your daily goal. No account is needed. Your drafts and progress stay in your browser. Clearing site data can erase them.
+Danskly greets you with **Hey Learner!** by default. Select the initial in the top corner to personalise the greeting and set your daily goal. No account is needed. Your drafts and progress stay in your browser. Clearing site data can erase them.
 
 **Studying offline?** [Download the project ZIP](https://github.com/alketcecaj12/dp3_module4/archive/refs/heads/main.zip), extract it and open the top-level `index.html`. The online and offline editions keep separate progress records.
 

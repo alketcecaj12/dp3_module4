@@ -143,6 +143,21 @@ function offline(initial={}){
  const input=(value,id='answerWord',dataset={})=>events.input({target:{id,value,dataset,checked:true}})
  return {boot,go,click,input,el,content:()=>el('#main').innerHTML,state:()=>JSON.parse(data['danskly-jan27-v1'])}
 }
+test('New and returning learners get the generic greeting without losing their progress',()=>{
+ const results={'pairs-1':{correct:true,hits:1,tries:1,last:1}}
+ for(const initial of [{},{name:'Alket',results,goal:15}]){
+  const {content,el,go,state}=offline(initial)
+  assert.ok(content().includes('<h1>Hey Learner!</h1>'))
+  assert.match(el('#head').innerHTML,/>L<\/button>/)
+  go('topic/pairs')
+  assert.equal(state().name,'Learner')
+  assert.deepEqual(state().results,initial.results||{})
+  assert.equal(state().goal,initial.goal||10)
+ }
+ for(const initial of [{name:'Ida'},{name:'Alket',nameChosen:true}]){
+  assert.ok(offline(initial).content().includes('<h1>Hey '+initial.name+'!</h1>'))
+ }
+})
 test('Pages build can finish both reading runs and restore typed gaps mid-session',()=>{
  const {boot,go,click,input,content,state}=offline()
  assert.match(content(),/0 \/ 490 correct/)
