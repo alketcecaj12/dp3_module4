@@ -4,8 +4,8 @@ import {oralTopics} from './dist/oral.js'
 import {bank,topics,graded,sets,tasks,models,readingRuns} from './dist/course.js'
 import {freshRound,mixed,scrambled,countWords,writingChecks,errors,updateResult,localDay,matches,sample} from './dist/logic.js'
 test('Every exercise is reachable and every answer key is valid',()=>{
- assert.equal(graded.length,1964)
- assert.deepEqual(['vocab','build','read','write'].map(s=>Object.values(bank).filter(q=>q.skill===s).length),[490,1400,74,18])
+ assert.equal(graded.length,2014)
+ assert.deepEqual(['vocab','build','read','write'].map(s=>Object.values(bank).filter(q=>q.skill===s).length),[540,1400,74,18])
  assert.deepEqual(sets.flatMap(t=>t.ids),Object.keys(bank))
  for(const id of graded){
   const q=bank[id]
@@ -22,7 +22,7 @@ test('Every exercise is reachable and every answer key is valid',()=>{
     assert.ok(!matches(q,a+' mere'))
    }
   }else{
-   assert.equal(new Set(q.options).size,q.part===1?4:q.part===2?7:3)
+   assert.equal(new Set(q.options).size,q.word||q.part===1?4:q.part===2?7:3)
    assert.equal(q.options.filter(a=>a===q.answer).length,1)
   }
   if(q.skill==='read')assert.ok(q.part===4?q.passage.length>80:topics[q.set].passage.length>300)
@@ -122,7 +122,7 @@ test('Every oral topic has five distinct cues and five follow-ups',()=>{
 // Exercise the actual single-file Pages build, including the saved browser state.
 import vm from 'node:vm'
 import {readFileSync} from 'node:fs'
-function offline(initial={}){
+function offline(initial={},browserFeatures={}){
  const html=readFileSync(new URL('./index.html',import.meta.url),'utf8')
  const script=html.match(/<script>([\s\S]+?)<\/script>/)[1]
  assert.doesNotMatch(html,/<script[^>]+src=|href="(?!#|data:)|src="(?!data:|\$\{embeddedIcons)|url\("(?!data:)/)
@@ -132,7 +132,7 @@ function offline(initial={}){
  const move=(_,title,hash)=>{location.hash=hash}
  const listen=(k,f)=>{events[k]=f}
  const context={
-  document:{querySelector:el,addEventListener:listen},window:{addEventListener:listen,scrollTo(){}},
+  document:{querySelector:el,addEventListener:listen},window:{addEventListener:listen,scrollTo(){},...browserFeatures},
   location,history:{pushState:move,replaceState:move},clearInterval(){},setInterval(){},
   localStorage:{getItem:k=>data[k],setItem:(k,v)=>{data[k]=v}}
  }
@@ -160,7 +160,7 @@ test('New and returning learners get the generic greeting without losing their p
 })
 test('Pages build can finish both reading runs and restore typed gaps mid-session',()=>{
  const {boot,go,click,input,content,state}=offline()
- assert.match(content(),/0 \/ 490 correct/)
+ assert.match(content(),/0 \/ 540 correct/)
  for(const [i,run] of readingRuns.entries()){
   go('skill/read')
   click('paper/'+i)
@@ -220,14 +220,130 @@ test('A speaking round uses two timers, five questions and one completion',()=>{
  assert.equal(state().round,null)
 })
 const expandedVocabulary=['pairs','school','trends','food','repair','work','reference','linkers','culture']
-test('Nine vocabulary topics have 50 questions each and the small words topic keeps its 40',()=>{
+test('Ten vocabulary topics have 50 questions each and the small words topic keeps its 40',()=>{
  const vocab=sets.filter(t=>t.skill==='vocab')
- assert.deepEqual(vocab.map(t=>t.id),['small',...expandedVocabulary])
+ assert.deepEqual(vocab.map(t=>t.id),['words','small',...expandedVocabulary])
  assert.equal(topics.small.ids.length,40)
- for(const id of expandedVocabulary)assert.equal(topics[id].ids.length,50,id)
+ for(const id of ['words',...expandedVocabulary])assert.equal(topics[id].ids.length,50,id)
  const prompts=vocab.flatMap(t=>t.ids.map(id=>bank[id].prompt.trim().toLowerCase()))
- assert.equal(prompts.length,490)
- assert.equal(new Set(prompts).size,490)
+ assert.equal(prompts.length,540)
+ assert.equal(new Set(prompts).size,540)
+})
+test('Lær nye ord uses four English choices and five fresh rounds cover all 50 words',()=>{
+ const {go,boot,click,state,content,el}=offline()
+ go('skill/vocab')
+ assert.match(content(),/href="#topic\/words"/)
+ assert.match(content(),/Lær nye ord/)
+ assert.equal(new Set(topics.words.ids.map(k=>bank[k].word)).size,50)
+ go('topic/words')
+ const seen=new Set()
+ for(let n=0;n<5;n++){
+  const ids=state().session.ids
+  assert.equal(ids.length,10)
+  for(const id of ids){
+   const q=bank[id],s=state().session
+   const target=q.word.replace(/^(at|en|et) /,'')
+   assert.equal(s.ids[s.index],id)
+   assert.ok(!seen.has(id))
+   seen.add(id)
+   assert.deepEqual(new Set(s.order),new Set(q.options))
+   assert.equal((content().match(/data-action="pick/g)||[]).length,4)
+   assert.ok(content().includes(q.word))
+   assert.ok(content().includes('What does this word mean?'))
+   assert.doesNotMatch(content(),/wordFeedback|In a sentence|English translation|listen\/example/)
+   assert.ok(!content().includes(q.tip))
+   assert.ok(q.example.includes(target),q.word)
+   click('pick/'+s.order.indexOf(q.answer))
+   assert.match(content(),/Correct!/)
+   assert.ok(content().includes(q.tip)&&content().includes(q.translation),id)
+   assert.ok(content().includes(q.example.replace(target,'<b>'+target+'</b>')),id)
+   assert.ok(content().includes('listen/example'))
+   click('pick/0')
+   assert.equal(state().results[id].tries,1)
+   if(seen.size===1){
+    boot()
+    assert.ok(content().includes(q.translation))
+    assert.ok(el('#head').innerHTML.includes('<b>10</b> points'))
+   }
+   click('next')
+  }
+  assert.match(content(),/10 \/ 10 correct/)
+  if(n<4)click('again')
+ }
+ assert.equal(seen.size,50)
+ assert.deepEqual(state().wordStreak,{current:50,best:50})
+ assert.ok(el('#head').innerHTML.includes('<b>500</b> points'))
+})
+test('Danish playback uses the word or unlocked sentence and stops on navigation',()=>{
+ const spoken=[]
+ let cancelled=0
+ const {go,click,state}=offline({},{
+  SpeechSynthesisUtterance:class{constructor(text){this.text=text}},
+  speechSynthesis:{
+   getVoices(){return [{lang:'en-US'},{lang:'da-DK'}]},
+   speak(u){spoken.push([u.lang,u.voice.lang,u.text])},
+   cancel(){cancelled++}
+  }
+ })
+ go('topic/words')
+ const q=bank[state().session.ids[0]]
+ click('listen/example')
+ assert.equal(spoken.length,0)
+ click('listen/word')
+ assert.deepEqual(spoken,[['da-DK','da-DK',q.word]])
+ click('pick/0')
+ assert.equal(cancelled,1)
+ click('listen/example')
+ assert.deepEqual(spoken[1],['da-DK','da-DK',q.example])
+ click('next')
+ assert.equal(cancelled,2)
+ click('listen/word')
+ go('skill/vocab')
+ assert.equal(cancelled,3)
+})
+test('Each wrong choice reveals the right English definition and the example exactly once',()=>{
+ const {go,click,state,content}=offline()
+ go('topic/words')
+ const seen=new Set()
+ for(let n=0;n<5;n++){
+  for(const id of state().session.ids){
+   seen.add(id)
+   const q=bank[id],s=state().session
+   const wrong=s.order.findIndex(option=>option!==q.answer)
+   assert.ok(!content().includes(q.tip))
+   click('pick/'+wrong)
+   assert.ok(content().includes('Not quite. The answer is “'+q.answer+'”.'))
+   assert.ok(content().includes(q.tip)&&content().includes(q.translation))
+   assert.equal(state().results[id].tries,1)
+   click('next')
+  }
+  if(n<4)click('again')
+ }
+ assert.equal(seen.size,50)
+ assert.equal(errors(state().results).length,50)
+ go('mistakes')
+ const review=content()
+ for(const id of seen)assert.ok(review.includes(bank[id].translation))
+})
+test('Incorrect word answers reveal the meaning and example, stop the streak and can be retried',()=>{
+ const {go,click,content,state,el}=offline()
+ go('topic/words')
+ click('listen/word')
+ assert.match(el('#speechStatus').textContent,/Danish audio is unavailable/)
+ const [first,second]=state().session.ids.map(id=>bank[id])
+ click('pick/'+state().session.order.indexOf(first.answer))
+ click('next')
+ click('pick/'+state().session.order.findIndex(x=>x!==second.answer))
+ assert.ok(content().includes('Not quite')&&content().includes(second.answer))
+ assert.ok(content().includes(second.tip)&&content().includes(second.translation))
+ assert.deepEqual(state().wordStreak,{current:0,best:1})
+ go('mistakes')
+ assert.ok(content().includes(second.word)&&content().includes(second.translation))
+ click('retry/'+second.id)
+ assert.ok(!content().includes(second.translation))
+ click('pick/'+state().session.order.indexOf(second.answer))
+ assert.deepEqual(errors(state().results),[])
+ assert.equal(state().results[second.id].tries,2)
 })
 test('Saved scores carry over to 50 and fresh rounds favour unanswered vocabulary',()=>{
  const completed=[...topics.pairs.ids.slice(0,13),'food-0']
@@ -235,7 +351,7 @@ test('Saved scores carry over to 50 and fresh rounds favour unanswered vocabular
  results['pairs-22']={correct:false,tries:1,hits:0,last:2}
  const {go,boot,click,state,content}=offline({results})
  go('skill/vocab')
- assert.match(content(),/14 \/ 490 correct/)
+ assert.match(content(),/14 \/ 540 correct/)
  assert.match(content(),/13 \/ 50/)
  assert.match(content(),/1 \/ 50/)
  for(const id of expandedVocabulary){
@@ -390,11 +506,11 @@ test('Quick, mixed, skill and review starters vary even when leaving immediately
 test('The whole bank plays once each, then Practise again starts with a different prompt',()=>{
  const {go,click,content,state}=offline()
  go('skill/vocab')
- assert.match(content(),/Shuffle all 490/)
+ assert.match(content(),/Shuffle all 540/)
  click('all-vocab')
  const {ids}=state().session
- assert.equal(ids.length,490)
- assert.equal(new Set(ids).size,490)
+ assert.equal(ids.length,540)
+ assert.equal(new Set(ids).size,540)
  for(const id of ids){
   const s=state().session
   assert.equal(s.ids[s.index],id)
@@ -403,10 +519,10 @@ test('The whole bank plays once each, then Practise again starts with a differen
   click('check')
   click('next')
  }
- assert.match(content(),/490 \/ 490 correct/)
+ assert.match(content(),/540 \/ 540 correct/)
  click('again')
  assert.notEqual(state().session.ids[0],ids[0])
- assert.equal(state().session.ids.length,490)
+ assert.equal(state().session.ids.length,540)
 })
 test('Shuffled full runs preserve all four reading sections and numbered answers',()=>{
  const {el,go,click,state,content}=offline()
@@ -446,10 +562,10 @@ test('Repeating a speaking topic cycles through all five first follow-ups',()=>{
  assert.equal(starters.size,5)
 })
 const translatedTopics=sets.filter(t=>t.skill==='vocab'||t.skill==='build').map(t=>t.id)
-test('Translations cover all 1,400 sentences and 490 vocabulary questions',()=>{
+test('Translations cover all 1,400 sentences and 540 vocabulary questions',()=>{
  const ids=translatedTopics.flatMap(t=>topics[t].ids)
- assert.equal(ids.length,1890)
- assert.equal(new Set(ids.map(id=>bank[id].translation)).size,1890)
+ assert.equal(ids.length,1940)
+ assert.equal(new Set(ids.map(id=>bank[id].translation)).size,1940)
  assert.deepEqual(new Set(Object.keys(bank).filter(id=>bank[id].translation)),new Set(ids))
  assert.equal(bank['small-0'].translation,'I’d be happy to help you with your homework.')
  assert.equal(bank['passive-2'].translation,'The meeting was cancelled yesterday.')
@@ -475,8 +591,10 @@ test('Translations stay hidden until Check answer, then show for either result, 
       available[index]=null
      }
     }else click('pick/'+s.order.findIndex(option=>(option===q.answer)===correct))
-    assert.ok(!content().includes(translation))
-    click('check')
+    if(!q.word){
+     assert.ok(!content().includes(translation))
+     click('check')
+    }
     assert.ok(content().includes(correct?'Correct!':'Not quite'),id)
     assert.ok(content().includes('English translation</span>'+translation),id)
     assert.ok(content().indexOf(translation)>content().indexOf(q.tip))
@@ -489,7 +607,7 @@ test('Translations stay hidden until Check answer, then show for either result, 
    }
    if(!correct){
     go('mistakes')
-    for(const id of topics[topic].ids)assert.ok(content().includes(bank[id].translation))
+    for(const id of state().session.ids)assert.ok(content().includes(bank[id].translation))
     click('retry/'+topic+'-0')
     assert.doesNotMatch(content(),/English translation/)
    }

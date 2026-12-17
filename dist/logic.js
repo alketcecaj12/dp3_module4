@@ -109,8 +109,13 @@ export function localDay(date=new Date()){
  return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-')
 }
 export function updateResult(state,id,attempt){
- const old=state.results[id]
- state.results[id]={correct:matches(bank[id],attempt),answer:attempt,tries:(old?.tries||0)+1,hits:(old?.hits||0)+Number(matches(bank[id],attempt)),last:Date.now()}
+ const old=state.results[id],correct=matches(bank[id],attempt)
+ state.results[id]={correct,answer:attempt,tries:(old?.tries||0)+1,hits:(old?.hits||0)+Number(correct),last:Date.now()}
+ if(bank[id].word){
+  const streak=state.wordStreak??={current:0,best:0}
+  streak.current=correct?streak.current+1:0
+  streak.best=Math.max(streak.current,streak.best)
+ }
  state.days[localDay()]=(state.days[localDay()]||0)+1
 }
 export function errors(results){return graded.filter(id=>results[id]&&!results[id].correct).sort((a,b)=>results[b].last-results[a].last)}

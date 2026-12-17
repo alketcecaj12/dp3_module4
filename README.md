@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong>Danskuddannelse 3 · Modul 4</strong><br>
-  1,982 activities in Danish with English explanations, plus 12 speaking topics.
+  2,032 activities in Danish with English explanations, plus 12 speaking topics.
 </p>
 
 <h3 align="center">
@@ -39,16 +39,18 @@ For a quick warm-up, open [Danskly](https://alketcecaj12.github.io/dp3_module4/)
 
 | Skill | Activities | What you'll do |
 | --- | ---: | --- |
-| [Vocabulary](https://alketcecaj12.github.io/dp3_module4/#skill/vocab) | 490 | Practise small words such as *jo* and *dog*, common expressions, pronouns and connectors in conversations about food, work, school and reuse. |
+| [Vocabulary](https://alketcecaj12.github.io/dp3_module4/#skill/vocab) | 540 | Practise small words such as *jo* and *dog*, common expressions, pronouns and connectors in conversations about food, work, school and reuse. |
 | [Sentence building](https://alketcecaj12.github.io/dp3_module4/#skill/build) | 1,400 | Arrange chunks to form indirect questions and subordinate clauses. Practise tense, adjective endings, comparisons, passive and reflexive verbs. |
 | [Reading](https://alketcecaj12.github.io/dp3_module4/#skill/read) | 74 | Start with four short readings or try either of the two 29-question practice sets. |
 | [Timed writing](https://alketcecaj12.github.io/dp3_module4/#skill/write) | 18 | Write emails, complaints, debate posts, reviews and comments. Compare each draft with a sample answer. |
 
-Choose [De små dumme ord](https://alketcecaj12.github.io/dp3_module4/#topic/small) for **40** questions on Danish small words. The other nine topics have **50 questions each**. Fresh rounds favour questions you haven’t tried, then mistakes, then solved questions. From [Vocabulary](https://alketcecaj12.github.io/dp3_module4/#skill/vocab), **Quick 10** draws one question from each topic. **Shuffle all 490** gives you the whole bank, once each, in random order.
+**[Lær nye ord](https://alketcecaj12.github.io/dp3_module4/#topic/words)** gives you 10 words at a time from a set of 50. Tap one of four English meanings or press **1–4**. You’ll immediately see an explanation in English, a Danish example and its translation. The speaker buttons play the word and the sentence when a Danish voice is available on your device. Each correct word earns 10 points. The best streak counts consecutive correct word answers across rounds.
+
+Choose [De små dumme ord](https://alketcecaj12.github.io/dp3_module4/#topic/small) for **40** questions on Danish small words. The other ten topics have **50 questions each**. Fresh rounds favour questions you haven’t tried, then mistakes, then solved questions. From [Vocabulary](https://alketcecaj12.github.io/dp3_module4/#skill/vocab), **Quick 10** draws one question from each of ten different topics. **Shuffle all 540** gives you the whole bank, once each, in random order.
 
 [Sentence building](https://alketcecaj12.github.io/dp3_module4/#skill/build) has **200 questions in each of seven topics**. Try **Quick 10** to mix all seven. In a single topic, new rounds favour unseen sentences, then mistakes, then solved questions. The shuffle spaces out related examples so you can switch between different constructions.
 
-**English translations** appear after **Check answer** for all 1,400 sentence exercises and 490 vocabulary questions. You can also find them in **Mistakes**.
+**English translations** appear after you answer each vocabulary or sentence question. In *Lær nye ord*, selecting a meaning checks it immediately. For the other topics, press **Check answer**. You can revisit translations in **Mistakes**.
 
 Opening a topic starts a new shuffled round. Every question gets a turn as the opener before any opener repeats. Choose **Resume** to keep your current question and order. Starting a new round replaces the active quiz but keeps your results and writing drafts.
 
@@ -94,6 +96,7 @@ The app uses HTML, CSS and JavaScript. No npm dependencies are required.
 | --- | --- |
 | [dist/course.js](dist/course.js) | Course structure, original exercises and stable activity IDs |
 | [dist/practice.js](dist/practice.js) | Additional vocabulary and sentence building |
+| [dist/words.js](dist/words.js) | Danish words, English choices, explanations and bilingual examples |
 | [dist/sentences.js](dist/sentences.js) | Bilingual scenarios, phrase tiles, grammar explanations and sentence patterns |
 | [dist/papers.js](dist/papers.js) | Four-part reading sets, answer keys and explanations |
 | [dist/prompts.js](dist/prompts.js) | Writing tasks and sample answers |

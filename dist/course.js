@@ -1,3 +1,4 @@
+import {wordMeanings} from './words.js'
 import {sentenceSets} from './sentences.js'
 import {extensions, practiceTopics} from './practice.js'
 import {papers} from './papers.js'
@@ -13,7 +14,10 @@ export const sets = [], bank = {}
 function add(skill,id,name,intro,rows,passage=''){
  const ids=[...rows,...(extensions[id]||[]),...(sentenceSets[id]||[])].map((row,i)=>{
   const key=id+'-'+i
-  if(skill==='build'){
+  if(id==='words'){
+   const [word,options,tip,example,translation]=row
+   bank[key]={id:key,set:id,skill,word,prompt:`Hvad betyder “${word}”?`,options,answer:options[0],tip,example,translation}
+  }else if(skill==='build'){
    const [prompt,sentence,tip,translation,scene=key,pattern=key,end="."]=row
    const [start,...pieces]=sentence.split('|')
    bank[key]={id:key,set:id,skill,prompt,start,pieces,answer:pieces.join(' '),tip,translation,scene,pattern,end}
@@ -25,6 +29,7 @@ function add(skill,id,name,intro,rows,passage=''){
  })
  sets.push({id,skill,name,intro,ids,passage})
 }
+add('vocab','words','Lær nye ord','Learn new words in rounds of 10. Choose the English meaning, then hear the word in a Danish sentence.',wordMeanings)
 add('vocab','small','De små dumme ord','Choose the meaning that fits the context. Check your answer to see the English translation.',[
  ['Du vil tilbyde din hjælp. Hvilket ord viser, at du har lyst? “Jeg vil ___ hjælpe dig med lektierne.”','gerne','ellers','dog','“Vil gerne” expresses willingness. You are saying that you would be happy to help.','I’d be happy to help you with your homework.'],
  ['Vi skal skynde os, ___ kommer vi for sent til timen.','ellers','gerne','bare','“Ellers” means “otherwise”. The consequence follows with the verb before the subject.','We need to hurry or we’ll be late for class.'],

@@ -12,6 +12,7 @@ if(!state.name||(state.name==='Alket'&&!state.nameChosen))state.name=defaultName
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{$('#storage').hidden=false}}
 const esc=value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
 const paths={
+ sound:'<path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/>',
  practice:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
  mistakes:'<path d="M4 5v5h5M4 10a8.6 8.6 0 1 1 .8 7"/><path d="M12 8v5l3 2"/>',
  progress:'<path stroke-width="2.7" d="M5 19v-5m7 5V4m7 15v-9"/>',
@@ -42,11 +43,15 @@ const missed=()=>errors(state.results)
 let section='home',id='',timer=null,filter='all'
 function showHead(){
  const wrong=missed().length
+ const wordRound=section==='session'&&state.session?.mode==='words'
+ const status=wordRound
+  ?`<div class="wordScore"><div><b>${10*sum(topics.words.ids.map(k=>state.results[k]?.hits||0))}</b> points</div><div>Best streak <b>${state.wordStreak?.best||0}</b></div></div>`
+  :`<span>${icon('calendar',18)}January 2027</span>`
  $('#head').innerHTML=`<a class="brand" href="#home"><img src="art/flag.svg" alt="">Danskly</a>
  <nav aria-label="Study"><a href="#home" ${!['mistakes','progress'].includes(section)?'aria-current="page"':''}>${icon('practice')}Practice</a>
  <a href="#mistakes" ${section==='mistakes'?'aria-current="page"':''}>${icon('mistakes')}Mistakes${wrong?'<span class="badge">'+wrong+'</span>':''}</a>
  <a href="#progress" ${section==='progress'?'aria-current="page"':''}>${icon('progress')}Progress</a></nav>
- <div class="person"><span>${icon('calendar',18)}January 2027</span>${goBtn(esc(state.name[0].toUpperCase()),'settings','avatar','aria-label="Study settings" title="Study settings"')}</div>`
+ <div class="person">${status}${goBtn(esc(state.name[0].toUpperCase()),'settings','avatar','aria-label="Study settings" title="Study settings"')}</div>`
 }
 function card(s){
  const ids=all(s),complete=ids.filter(done).length
@@ -108,7 +113,7 @@ function skill(){
  ${id==='vocab'?`<div class="runs vocabRuns">
   ${goBtn(icon('play',15)+'Quick 10','blend')}
   ${goBtn('Shuffle all '+ids.length,'all-vocab','outline')}
- </div><p class="note">Quick 10 draws one question from each of the ${list.length} topics. Choose a topic below for a shuffled round that favours questions you haven’t tried.</p>`:''}
+ </div><p class="note">Quick 10 picks one question from 10 different topics. Choose a topic below for a shuffled round that favours questions you haven’t tried.</p>`:''}
  ${id==='build'?`<div class="runs vocabRuns">${goBtn(icon('play',15)+'Quick 10','blend')}</div>
  <p class="note">Mix 10 sentences from all seven topics, or choose a topic below for 200 shuffled questions. New rounds favour sentences you haven’t tried yet.</p>`:''}
  ${id==='write'?'<p class="muted note">Practise an email of at least 125 words or an opinion piece of at least 100 words with a headline. The six warm-ups at the end use shorter formats. Timers are adjustable.</p>':''}
@@ -127,7 +132,16 @@ function progress(){
  ${Object.keys(state.written).length?'<section class="sectiontitle"><h2>Reviewed writing</h2><div class="panel rows">'+Object.keys(state.written).map(k=>`<a class="row" href="#saved/${k}">${pill('write')}<strong class="grow">${bank[k].title}</strong>${state.written[k].date}${icon('right',16)}</a>`).join('')+'</div></section>':''}`
 }
 function fullAnswer(q,a=q.answer){return q.skill==='build'?q.start+' '+a+q.end:q.prompt.includes("___")?q.prompt.replace("___",a):a}
-function explanation(q){
+function explanation(q,audio=false){
+ if(q.word){
+  const focus=esc(q.word.replace(/^(at|en|et) /,''))
+  const example=esc(q.example).replace(focus,`<b>${focus}</b>`)
+  return `<div class="wordExplanation">
+   <p>${esc(q.tip)}</p><span class="exampleLabel">In a sentence</span>
+   <div class="wordSentence"><span lang="da">${example}</span> ${audio?listenButton('example'):''}</div>
+   <div class="wordEnglish"><span class="srOnly">English translation</span>${esc(q.translation)}</div>
+  </div>`
+ }
  const tip=`<p>${q.tip}</p>`
  if(!q.translation)return tip
  return tip+`<div class="translation" lang="en"><span>English translation</span>${esc(q.translation)}</div>`
@@ -141,7 +155,7 @@ function mistakes(){
   ${q.skill==='build'?'<p lang="da">'+q.start+' …</p>':''}
   <details><summary>See answer and explanation</summary>
   ${(q.passage||topics[q.set].passage)?'<p lang="da" class="passage">'+(q.passage||topics[q.set].passage)+'</p>':''}
-  <p>Your answer &nbsp; <span class="bad" lang="da">${esc(fullAnswer(q,state.results[k].answer))}</span></p><p>Correct answer &nbsp; <b lang="da" class="good">${fullAnswer(q)}</b></p>${explanation(q)}</details>
+  <p>Your answer &nbsp; <span class="bad" lang="${q.word?'en':'da'}">${esc(fullAnswer(q,state.results[k].answer))}</span></p><p>Correct answer &nbsp; <b lang="${q.word?'en':'da'}" class="good">${fullAnswer(q)}</b></p>${explanation(q)}</details>
   ${goBtn('Try again','retry/'+k,'outline')}</article>`
  }).join('')}</div>`:`<div class="empty panel">${art('read')}<h2>No mistakes to review</h2>${goBtn(icon('play',16)+'Start mixed practice','mix')}</div>`}</div>`
 }
@@ -180,6 +194,7 @@ function start(ids,title,mode,origin,shufflePaper=false){
  }else if(ids.length>1){
   ids=newDeck(ids,mode,prev?.ids[prev.index],prev?.ids[0])
  }
+ if(mode==='words')ids=ids.slice(0,10)
  state.session={ids,title,mode,origin,shufflePaper,index:0,correct:0,wrong:[],finished:false}
  prepare()
  navigate('session')
@@ -216,10 +231,81 @@ function readingPanel(q,t,s,passage){
   ${compact?`<div class="snippet"><p class="passage">${focus}</p><details><summary lang="en">Read the full text</summary><p class="passage">${highlighted}</p></details></div>`:''}
   <p class="passage ${compact?'whole':''}">${highlighted}</p></article>`
 }
+let danishSpeech=null
+function stopDanish(){
+ if(!danishSpeech)return
+ danishSpeech=null
+ window.speechSynthesis.cancel()
+}
+function speakDanish(text){
+ const note=$('#speechStatus')
+ const unavailable=()=>{note.textContent='Danish audio is unavailable. Try a browser or device with a Danish voice.'}
+ const synth=window.speechSynthesis
+ if(!synth||!window.SpeechSynthesisUtterance)return unavailable()
+ stopDanish()
+ note.textContent=''
+ const voices=synth.getVoices()
+ const voice=voices.find(v=>/^da(?:[-_]|$)/i.test(v.lang))
+ if(voices.length&&!voice)return unavailable()
+ const utterance=new window.SpeechSynthesisUtterance(text)
+ utterance.lang='da-DK'
+ utterance.rate=0.9
+ if(voice)utterance.voice=voice
+ danishSpeech=utterance
+ utterance.onend=()=>{if(danishSpeech===utterance)danishSpeech=null}
+ utterance.onerror=()=>{
+  if(danishSpeech!==utterance)return
+  danishSpeech=null
+  unavailable()
+ }
+ try{synth.speak(utterance)}catch{danishSpeech=null;unavailable()}
+}
+function listenButton(part){
+ const label=part==='word'?'Listen to the Danish word':'Listen to the Danish sentence'
+ return goBtn(icon('sound',part==='word'?23:17),'listen/'+part,'listen','aria-label="'+label+'" title="'+label+'"')
+}
+function wordQuestion(s,q){
+ window.speechSynthesis?.getVoices()
+ const picked=s.order[s.pick[0]],correct=picked===q.answer
+ const heading=s.mode==='words'||s.mode==='single'?'Learn new words':esc(s.title)
+ const progress=s.ids.length>20?bar(s.index+1,s.ids.length)
+  :'<div class="wordSteps" aria-hidden="true">'+s.ids.map((k,i)=>{
+   if(i>s.index)return '<i></i>'
+   return '<i class="'+(i===s.index&&!s.checked?'current':s.wrong.includes(k)?'miss':'hit')+'"></i>'
+  }).join('')+'</div>'
+ const answers=s.order.map((option,i)=>{
+  const mark=!s.checked?'':option===q.answer?'hit':picked===option?'miss':''
+  const flag=mark?icon(mark==='hit'?'check':'cross',18):''
+  return goBtn('<span>'+esc(option)+'</span>'+flag+'<kbd>'+(i+1)+'</kbd>','pick/'+i,'wordChoice '+mark,
+   'aria-keyshortcuts="'+(i+1)+'"'+(s.checked?' disabled':''))
+ }).join('')
+ const result=correct?'Correct!':'Not quite. The answer is “'+esc(q.answer)+'”.'
+ const feedback=s.checked?`<div class="wordFeedback ${correct?'hit':'miss'}">
+  <div role="status"><strong>${result}</strong>${explanation(q,true)}</div>
+  ${goBtn(s.index===s.ids.length-1?'See results':'Next','next')}
+ </div>`:''
+ main.innerHTML=`<div class="wordQuiz">
+  <div class="wordTop">
+   <a class="wordBack" href="#${s.origin}" aria-label="Leave session">${icon('back',20)}</a>
+   <div><h2>${heading}</h2><p><span lang="da">Lær nye ord</span> · Modul 4</p></div>
+   <b>${s.index+1} / ${s.ids.length}</b>
+  </div>
+  ${progress}
+  <section class="panel wordCard">
+   <p class="note">What does this word mean?</p>
+   <div class="wordTerm"><h1 lang="da">${esc(q.word)}</h1>${listenButton('word')}</div>
+   <p id="speechStatus" role="status"></p>
+   <div class="wordChoices">${answers}</div>
+   ${feedback}
+  </section>
+ </div>`
+}
+
 function quiz(){
  const s=state.session,q=bank[s.ids[s.index]],t=topics[q.set],building=!!q.pieces
  const passage=q.passage||t.passage, reading=!!passage
  if(s.finished)return summary()
+ if(q.word)return wordQuestion(s,q)
  const selected=()=>q.typed?s.entry.trim():s.pick.map(i=>s.order[i]).join(' ')
  let correct=s.checked&&matches(q,selected()),lock=s.checked?'disabled':''
  const complete=completeAnswer(q,s)
@@ -244,6 +330,8 @@ function quiz(){
 }
 function summary(){
  const s=state.session
+ const another=s.mode==='words'?goBtn('Next 10','again'):s.wrong.length?'':goBtn('Practise again','again')
+ const retry=s.wrong.length?goBtn('Retry mistakes ('+s.wrong.length+')','redo',another?'outline':'primary'):''
  main.innerHTML=`<div class="narrow"><div class="panel empty sessionend">${art(s.wrong.length?'vocab':'read')}<p class="eyebrow">${s.title}</p>
  <h1>${s.correct} / ${s.ids.length} correct</h1>
  ${s.mode.startsWith('paper-')?`<div class="breakdown">${[1,2,3,4].map(part=>{
@@ -251,12 +339,16 @@ function summary(){
   return `<div>Opgave ${part}<strong>${ids.filter(k=>!s.wrong.includes(k)).length} / ${ids.length}</strong></div>`
  }).join('')}</div>`:''}
  <p>${s.wrong.length?'Your missed questions are ready to review.':'Flot klaret! You answered every question correctly.'}</p>
- <div class="centered">${s.wrong.length?goBtn('Retry mistakes ('+s.wrong.length+')','redo'):goBtn('Practise again','again')}<a class="outline" href="#${s.origin}">Done</a></div></div></div>`
+ <div class="centered">${another}${retry}<a class="outline" href="#${s.origin}">Done</a></div></div></div>`
 }
 function quizAction(action,arg){
  const s=state.session
  if(!s)return
  const q=bank[s.ids[s.index]],i=Number(arg)
+ if(action==='listen'&&q.word&&!s.finished){
+  if(arg==='word'||(arg==='example'&&s.checked))speakDanish(q[arg])
+  return
+ }
  if(action==='again'){
   let ids=topics[s.mode]?.ids??s.ids
   if(s.mode==='mix')ids=mixed(state.results)
@@ -267,11 +359,18 @@ function quizAction(action,arg){
  if(action==='redo')return start(s.wrong,'Review mistakes','review',s.origin)
  if(s.finished)return
  if(action==='next'&&s.checked){
+  stopDanish()
   if(s.index===s.ids.length-1){s.finished=true;save();summary()}
   else {s.index++;prepare();quiz()}
   window.scrollTo(0,0);main.focus({preventScroll:true});return
  }
  if(s.checked)return
+ if(q.word&&action==='pick'){
+  if(!Number.isInteger(i)||i<0||i>=s.order.length)return
+  stopDanish()
+  s.pick=[i]
+  action='check'
+ }
  if(action==='pick'&&!s.pick.includes(i))s.pick=q.pieces?[...s.pick,i]:[i]
  if(action==='undo')s.pick.splice(i,1)
  if(action==='clear')s.pick=[]
@@ -293,7 +392,7 @@ function quizAction(action,arg){
  if(readingOpen&&$('.snippet details'))$('.snippet details').open=true
  if(s.checked){
   $('[data-action="next"]').focus({preventScroll:true})
-  $('.actions').scrollIntoView({block:'nearest'})
+  $(q.word?'.wordFeedback':'.actions').scrollIntoView({block:'nearest'})
  }else if(action==='pick'){
   const el=q.pieces?$('.pool .chunk:not(:disabled)'):$('[aria-pressed=true]')
   ;(el||$('[data-action="check"]')).focus({preventScroll:true})
@@ -551,6 +650,7 @@ function speakTick(){
 }
 
 function route(){
+ stopDanish()
  clearInterval(timer);if(dlg.open)dlg.close()
  ;[section,id]=location.hash.slice(1).split('/')
  if(!section||section==='main')section='home'

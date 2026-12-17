@@ -272,3 +272,66 @@ input[type=checkbox]{width:19px;height:19px;accent-color:#217962;margin:3px 0 0;
 .vocabRuns{margin:22px 0 12px}
 .paperOrder{display:flex;align-items:center;gap:8px;margin-top:16px;cursor:pointer;color:var(--muted);font-size:.96rem}
 .paperOrder input{width:17px;height:17px;accent-color:var(--ink);flex-shrink:0}
+
+/* Lær nye ord */
+.wordQuiz{--blue:#2549ae;--green:#16745c;--berry:#b03342;width:min(100%,836px);margin:7px auto 0}
+.wordScore{display:flex;gap:18px;font-size:.95rem;color:var(--muted);white-space:nowrap}
+.wordScore b{color:var(--ink)}
+.wordTop,.wordTerm,.wordChoice,.wordSteps,.wordFeedback{display:flex;align-items:center}
+.wordTop{gap:15px;margin-bottom:21px}
+.wordTop h2{font-size:1.28rem;letter-spacing:-.02em}
+.wordTop p{font-size:.96rem;margin-top:3px;color:var(--muted)}
+.wordTop>b{margin-left:auto;font-size:1.13rem;white-space:nowrap}
+.wordBack,.listen{border-radius:50%;display:inline-grid;place-items:center;flex:none;width:48px;height:48px;background:white;border:1px solid #cad3dc}
+.wordBack:hover,.listen:hover{background:#e5edfc;border-color:#96abda}
+.wordSteps{gap:4px}
+.wordSteps i{height:6px;border-radius:4px;background:#e1e6ef;flex:1}
+.wordSteps .current,.wordSteps .hit{background:var(--green)}
+.wordSteps .miss{background:var(--berry)}
+.panel.wordCard{margin-top:30px;padding:clamp(24px,4vw,44px);border-radius:22px;box-shadow:0 6px 18px #25354a08,0 1px 3px #25354a08}
+.wordTerm{margin-top:14px;gap:14px;flex-wrap:wrap}
+.wordTerm h1{font-size:clamp(2.15rem,4.7vw,3.55rem);line-height:1.12;letter-spacing:-.045em;color:var(--blue);overflow-wrap:anywhere}
+.listen{color:var(--blue);background:#f1f5fa;vertical-align:middle}
+#speechStatus:not(:empty){font-size:.9rem;color:var(--berry);margin-top:10px}
+.wordChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:30px}
+.wordChoice{border:1px solid #c9d2dc;border-radius:14px;font-size:1.19rem;line-height:1.25;font-weight:600;min-height:62px;padding:13px 17px;color:#465368;gap:10px;text-align:left;background:white}
+.wordChoice span{flex:1;overflow-wrap:anywhere}
+.wordChoice kbd{font:500 .84rem DM,Arial,sans-serif;display:grid;place-items:center;min-width:24px;height:24px;border:1px solid #cad2dc;border-radius:5px;color:var(--muted)}
+.wordChoice:not(:disabled):hover{background:#f2f6ff;border-color:#7792d5}
+.wordChoice.hit{background:#e3f7ef;border-color:var(--green);color:var(--green)}
+.wordChoice.miss{background:#ffefef;border-color:var(--berry);color:var(--berry)}
+.wordChoice.hit kbd,.wordChoice.miss kbd{color:inherit;border-color:currentColor}
+.wordFeedback{margin-top:24px;border-left:4px solid var(--green);background:#f0f4f9;border-radius:14px;padding:18px 21px;align-items:flex-end;gap:16px;justify-content:space-between}
+.wordFeedback.miss{border-color:var(--berry)}
+.wordFeedback strong{font-size:1.13rem}
+.wordFeedback .primary{background:var(--blue);min-height:50px;min-width:88px;flex:none}
+.wordFeedback .primary:hover{background:#173886}
+.wordExplanation p{margin:5px 0 11px;color:#394a61}
+.exampleLabel{font-weight:600;color:var(--muted);font-size:.92rem}
+.wordSentence{font-size:1.18rem;line-height:1.5;margin:2px 0 4px;color:var(--ink)}
+.wordSentence b{color:#2549ae;background:#e5ecfb;border-radius:4px}
+.wordSentence .listen{width:34px;height:34px;vertical-align:middle;margin-left:4px}
+.wordEnglish{font-size:1.05rem;font-style:italic;color:#53637a}
+.srOnly{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;white-space:nowrap;clip-path:inset(50%)}
+@media(min-width:761px) and (max-width:980px){
+ .head:has(.wordScore){grid-template-columns:auto 1fr auto}
+ .wordScore{display:block;font-size:.86rem}
+}
+@media(max-width:590px){
+ .wordQuiz{margin:0 auto}
+ .wordScore{display:block;text-align:right;font-size:.79rem}
+ .wordTop{gap:10px;margin-bottom:15px}
+ .wordTop h2{font-size:1.1rem}
+ .wordTop p{font-size:.82rem}
+ .wordTop>b{font-size:1rem}
+ .wordBack,.listen{width:40px;height:40px}
+ .panel.wordCard{border-radius:16px;padding:19px 16px;margin-top:18px}
+ .wordTerm{gap:9px;margin-top:10px}
+ .wordTerm h1{font-size:clamp(1.75rem,7.8vw,2.4rem)}
+ .wordChoices{margin-top:19px;gap:8px;grid-template-columns:1fr}
+ .wordChoice{font-size:1.04rem;min-height:48px;padding:10px 13px;border-radius:11px}
+ .wordFeedback{padding:14px;display:block;margin-top:16px}
+ .wordFeedback .primary{margin-top:13px;width:100%;min-height:44px}
+ .wordSentence{font-size:1.08rem}
+ .wordEnglish{font-size:.98rem}
+}

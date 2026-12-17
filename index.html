@@ -283,6 +283,69 @@ input[type=checkbox]{width:19px;height:19px;accent-color:#217962;margin:3px 0 0;
 .vocabRuns{margin:22px 0 12px}
 .paperOrder{display:flex;align-items:center;gap:8px;margin-top:16px;cursor:pointer;color:var(--muted);font-size:.96rem}
 .paperOrder input{width:17px;height:17px;accent-color:var(--ink);flex-shrink:0}
+
+/* Lær nye ord */
+.wordQuiz{--blue:#2549ae;--green:#16745c;--berry:#b03342;width:min(100%,836px);margin:7px auto 0}
+.wordScore{display:flex;gap:18px;font-size:.95rem;color:var(--muted);white-space:nowrap}
+.wordScore b{color:var(--ink)}
+.wordTop,.wordTerm,.wordChoice,.wordSteps,.wordFeedback{display:flex;align-items:center}
+.wordTop{gap:15px;margin-bottom:21px}
+.wordTop h2{font-size:1.28rem;letter-spacing:-.02em}
+.wordTop p{font-size:.96rem;margin-top:3px;color:var(--muted)}
+.wordTop>b{margin-left:auto;font-size:1.13rem;white-space:nowrap}
+.wordBack,.listen{border-radius:50%;display:inline-grid;place-items:center;flex:none;width:48px;height:48px;background:white;border:1px solid #cad3dc}
+.wordBack:hover,.listen:hover{background:#e5edfc;border-color:#96abda}
+.wordSteps{gap:4px}
+.wordSteps i{height:6px;border-radius:4px;background:#e1e6ef;flex:1}
+.wordSteps .current,.wordSteps .hit{background:var(--green)}
+.wordSteps .miss{background:var(--berry)}
+.panel.wordCard{margin-top:30px;padding:clamp(24px,4vw,44px);border-radius:22px;box-shadow:0 6px 18px #25354a08,0 1px 3px #25354a08}
+.wordTerm{margin-top:14px;gap:14px;flex-wrap:wrap}
+.wordTerm h1{font-size:clamp(2.15rem,4.7vw,3.55rem);line-height:1.12;letter-spacing:-.045em;color:var(--blue);overflow-wrap:anywhere}
+.listen{color:var(--blue);background:#f1f5fa;vertical-align:middle}
+#speechStatus:not(:empty){font-size:.9rem;color:var(--berry);margin-top:10px}
+.wordChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:30px}
+.wordChoice{border:1px solid #c9d2dc;border-radius:14px;font-size:1.19rem;line-height:1.25;font-weight:600;min-height:62px;padding:13px 17px;color:#465368;gap:10px;text-align:left;background:white}
+.wordChoice span{flex:1;overflow-wrap:anywhere}
+.wordChoice kbd{font:500 .84rem DM,Arial,sans-serif;display:grid;place-items:center;min-width:24px;height:24px;border:1px solid #cad2dc;border-radius:5px;color:var(--muted)}
+.wordChoice:not(:disabled):hover{background:#f2f6ff;border-color:#7792d5}
+.wordChoice.hit{background:#e3f7ef;border-color:var(--green);color:var(--green)}
+.wordChoice.miss{background:#ffefef;border-color:var(--berry);color:var(--berry)}
+.wordChoice.hit kbd,.wordChoice.miss kbd{color:inherit;border-color:currentColor}
+.wordFeedback{margin-top:24px;border-left:4px solid var(--green);background:#f0f4f9;border-radius:14px;padding:18px 21px;align-items:flex-end;gap:16px;justify-content:space-between}
+.wordFeedback.miss{border-color:var(--berry)}
+.wordFeedback strong{font-size:1.13rem}
+.wordFeedback .primary{background:var(--blue);min-height:50px;min-width:88px;flex:none}
+.wordFeedback .primary:hover{background:#173886}
+.wordExplanation p{margin:5px 0 11px;color:#394a61}
+.exampleLabel{font-weight:600;color:var(--muted);font-size:.92rem}
+.wordSentence{font-size:1.18rem;line-height:1.5;margin:2px 0 4px;color:var(--ink)}
+.wordSentence b{color:#2549ae;background:#e5ecfb;border-radius:4px}
+.wordSentence .listen{width:34px;height:34px;vertical-align:middle;margin-left:4px}
+.wordEnglish{font-size:1.05rem;font-style:italic;color:#53637a}
+.srOnly{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;white-space:nowrap;clip-path:inset(50%)}
+@media(min-width:761px) and (max-width:980px){
+ .head:has(.wordScore){grid-template-columns:auto 1fr auto}
+ .wordScore{display:block;font-size:.86rem}
+}
+@media(max-width:590px){
+ .wordQuiz{margin:0 auto}
+ .wordScore{display:block;text-align:right;font-size:.79rem}
+ .wordTop{gap:10px;margin-bottom:15px}
+ .wordTop h2{font-size:1.1rem}
+ .wordTop p{font-size:.82rem}
+ .wordTop>b{font-size:1rem}
+ .wordBack,.listen{width:40px;height:40px}
+ .panel.wordCard{border-radius:16px;padding:19px 16px;margin-top:18px}
+ .wordTerm{gap:9px;margin-top:10px}
+ .wordTerm h1{font-size:clamp(1.75rem,7.8vw,2.4rem)}
+ .wordChoices{margin-top:19px;gap:8px;grid-template-columns:1fr}
+ .wordChoice{font-size:1.04rem;min-height:48px;padding:10px 13px;border-radius:11px}
+ .wordFeedback{padding:14px;display:block;margin-top:16px}
+ .wordFeedback .primary{margin-top:13px;width:100%;min-height:44px}
+ .wordSentence{font-size:1.08rem}
+ .wordEnglish{font-size:.98rem}
+}
 </style>
 
 </head>
@@ -305,6 +368,211 @@ function changeUrl(method,hash){
     else location.hash=hash
   }
 }
+// Danish headword, four English meanings (answer first), explanation,
+// Danish example and English translation. Append new words to keep saved IDs.
+const wordMeanings = [
+  ["at udsætte", ["to postpone","to cancel","to confirm","to organise"],
+   "“At udsætte” means to postpone. The plan is still in place, but the date or time changes.",
+   "Vi er nødt til at udsætte mødet til på fredag.",
+   "We have to postpone the meeting until Friday."],
+  ["en frist", ["deadline","reminder","break","waiting list"],
+   "“En frist” is a deadline. It tells you how late you can submit something or respond.",
+   "Vi har fået en ny frist for at aflevere opgaven.",
+   "We’ve been given a new deadline for submitting the assignment."],
+  ["en kvittering", ["receipt","invoice","discount","price tag"],
+   "“En kvittering” is a receipt. It confirms payment and can help you return an item.",
+   "Må jeg få en kvittering for reparationen?",
+   "Could I have a receipt for the repair?"],
+  ["at fortryde", ["to regret","to forget","to promise","to refuse"],
+   "“At fortryde” means to regret a decision or change your mind about it.",
+   "Kan jeg fortryde mit køb, hvis jakken ikke passer?",
+   "Can I change my mind about the purchase if the jacket doesn’t fit?"],
+  ["en sodavand", ["fizzy drink","hen","bath","potato"],
+   "“En sodavand” is a fizzy soft drink, such as a cola or a lemonade.",
+   "Vil du have en sodavand?",
+   "Would you like a fizzy drink?"],
+  ["en mangel", ["defect","repair","advantage","replacement"],
+   "“En mangel” can mean a shortage or a defect. In a complaint, it often describes something wrong with a product.",
+   "Jeg har opdaget en mangel ved den nye sofa.",
+   "I’ve found a defect in the new sofa."],
+  ["at erstatte", ["to replace","to keep","to order","to borrow"],
+   "“At erstatte” means to replace. In “erstatte A med B”, B takes the place of A.",
+   "Kan vi erstatte kødet med linser i denne ret?",
+   "Can we replace the meat with lentils in this dish?"],
+  ["en udgift", ["expense","income","loan","saving"],
+   "“En udgift” is an expense, such as a bill or the cost of a repair.",
+   "En ny vaskemaskine er en stor udgift for os.",
+   "A new washing machine is a big expense for us."],
+  ["at afhente", ["to collect","to deliver","to send","to return"],
+   "“At afhente” means to pick something up from a particular place. You often see it in parcel notifications.",
+   "Du kan afhente din pakke i kiosken fra klokken ti.",
+   "You can pick up your parcel at the kiosk from ten o’clock."],
+  ["forsinket", ["delayed","cancelled","on time","early"],
+   "“Forsinket” means delayed. Something is happening later than expected.",
+   "Toget til Odense er forsinket med tyve minutter.",
+   "The train to Odense is delayed by twenty minutes."],
+  ["en omvej", ["detour","shortcut","junction","destination"],
+   "“En omvej” is a detour, a longer route you take to reach the same place.",
+   "Vi måtte tage en omvej, fordi broen var lukket.",
+   "We had to take a detour because the bridge was closed."],
+  ["at nå", ["to reach","to miss","to leave","to wait"],
+   "“At nå” can mean to reach something or manage to do it in time. With a train or bus, it often means to catch it.",
+   "Hvis vi går nu, kan vi nå bussen.",
+   "If we leave now, we can catch the bus."],
+  ["en tilladelse", ["permission","warning","requirement","invitation"],
+   "“En tilladelse” is permission or a permit. It means someone has given you the right to do something.",
+   "Vi skal have en tilladelse til at holde fest i gården.",
+   "We need permission to hold a party in the courtyard."],
+  ["en henvendelse", ["enquiry","agreement","delivery","payment"],
+   "“En henvendelse” is an enquiry or other contact with a person or organisation. It is common in formal replies.",
+   "Tak for din henvendelse om støj i ejendommen.",
+   "Thank you for your enquiry about noise in the building."],
+  ["at oplyse", ["to inform","to hide","to ask","to remember"],
+   "“At oplyse” means to inform someone or provide information. In a form or email, it often introduces a request for details.",
+   "Vil du oplyse dit ordrenummer, så vi kan finde din sag?",
+   "Could you provide your order number so we can find your case?"],
+  ["et afslag", ["rejection","invitation","approval","application"],
+   "“Et afslag” means a rejection or refusal when you apply for something. It can also mean a reduction in price in a shopping context.",
+   "Jeg fik et afslag på min ansøgning om en studieplads.",
+   "My application for a place on the course was turned down."],
+  ["at klage", ["to complain","to approve","to recommend","to apologise"],
+   "“At klage” means to complain. Use “klage over” to introduce the problem.",
+   "Jeg vil gerne klage over den lange ventetid.",
+   "I’d like to complain about the long wait."],
+  ["en anmeldelse", ["review","reservation","recipe","advertisement"],
+   "“En anmeldelse” can mean a review, such as an account of a restaurant visit with your opinion of the food and service.",
+   "Efter besøget skrev jeg en anmeldelse af restauranten.",
+   "After the visit, I wrote a review of the restaurant."],
+  ["at uddybe", ["to elaborate","to interrupt","to shorten","to repeat"],
+   "“At uddybe” means to elaborate. Someone asking you to do this wants more detail or an example.",
+   "Kan du uddybe, hvorfor du valgte det emne?",
+   "Could you explain in more detail why you chose that topic?"],
+  ["en begrundelse", ["justification","summary","decision","prediction"],
+   "“En begrundelse” is a reason or justification. It explains the thinking behind a choice, opinion or decision.",
+   "Læreren bad om en begrundelse for mit svar.",
+   "The teacher asked me to give a reason for my answer."],
+  ["en madpakke", ["packed lunch","shopping bag","dinner plate","menu"],
+   "“En madpakke” is a packed lunch, often made at home and taken to school or work.",
+   "Jeg smører en madpakke til min datter hver morgen.",
+   "I make a packed lunch for my daughter every morning."],
+  ["en ulempe", ["disadvantage","benefit","decision","opportunity"],
+   "“En ulempe” is a disadvantage or drawback. Pair it with “en fordel” when discussing pros and cons.",
+   "En ulempe ved at bo her er den lange vej til arbejde.",
+   "One drawback of living here is the long commute."],
+  ["at fremhæve", ["to emphasise","to forget","to remove","to ignore"],
+   "“At fremhæve” means to highlight or emphasise a particular point so that people notice it.",
+   "Jeg vil især fremhæve, at alle elever fik lov til at tale.",
+   "I’d especially like to highlight that all the pupils got a chance to speak."],
+  ["en påstand", ["claim","question","warning","request"],
+   "“En påstand” is a claim. A person presents it as true, but you may still need evidence to assess it.",
+   "Har du et eksempel, der støtter din påstand?",
+   "Do you have an example that supports your claim?"],
+  ["at deltage", ["to participate","to withdraw","to observe","to postpone"],
+   "“At deltage” means to take part. Use “deltage i” before the name of the activity.",
+   "Alle på holdet kan deltage i debatten om karakterer.",
+   "Everyone in the class can take part in the debate about grades."],
+  ["en forudsætning", ["prerequisite","consequence","conclusion","exception"],
+   "“En forudsætning” is a prerequisite. It describes a condition that has to be met first.",
+   "Et gyldigt pas er en forudsætning for at komme med på turen.",
+   "A valid passport is a requirement for joining the trip."],
+  ["at gennemføre", ["to complete","to postpone","to abandon","to consider"],
+   "“At gennemføre” means to carry out or complete something, such as a course or a project.",
+   "Hun fik støtte til at gennemføre sin uddannelse.",
+   "She received support to complete her education."],
+  ["grundig", ["thorough","careless","uncertain","impatient"],
+   "“Grundig” means thorough. It describes someone who pays close attention to detail, or work done with great care.",
+   "Vi fik en grundig forklaring på, hvordan prøven foregår.",
+   "We got a thorough explanation of how the test works."],
+  ["selvstændigt", ["independently","together","gradually","occasionally"],
+   "“Selvstændigt” means independently when it describes how you work. You can handle a task on your own.",
+   "I skal først arbejde selvstændigt og derefter tale sammen to og to.",
+   "First you’ll work independently and then talk in pairs."],
+  ["en cykelhjelm", ["bicycle helmet","bike lock","cycle path","bike light"],
+   "“En cykelhjelm” is a bicycle helmet. The word combines “cykel” (bike) and “hjelm” (helmet).",
+   "Jeg har glemt min cykelhjelm på skolen.",
+   "I’ve left my bicycle helmet at school."],
+  ["ledig", ["available","occupied","expensive","reserved"],
+   "“Ledig” means available or vacant when describing a seat or job. About a person, it can also mean unemployed.",
+   "Er der en ledig plads ved vinduet?",
+   "Is there a free seat by the window?"],
+  ["en ansøger", ["applicant","employer","colleague","manager"],
+   "“En ansøger” is an applicant, someone who has applied for a job, a place or another opportunity.",
+   "Hver ansøger får en mail, når stillingen er besat.",
+   "Each applicant gets an email once the position has been filled."],
+  ["at påtage sig", ["to take on","to turn down","to hand over","to give up"],
+   "“At påtage sig” means to take on a task or responsibility. The pronoun changes with the subject, as in “jeg påtager mig”.",
+   "Hvem vil påtage sig at byde de nye kolleger velkommen?",
+   "Who will take on the job of welcoming the new colleagues?"],
+  ["en indsats", ["effort","reward","break","salary"],
+   "“En indsats” is an effort. “At gøre en indsats” means to make an effort towards a goal.",
+   "Vi skal gøre en fælles indsats for at mindske madspild.",
+   "We need to make a joint effort to reduce food waste."],
+  ["en færdighed", ["skill","habit","preference","mistake"],
+   "“En færdighed” is a skill, an ability developed through practice or training.",
+   "At lytte til andre er en vigtig færdighed i mit job.",
+   "Listening to others is an important skill in my job."],
+  ["en andel", ["proportion","total","peak","difference"],
+   "“En andel” is a share or proportion of a whole. It can be expressed as a fraction or percentage.",
+   "Hvor stor en andel af eleverne cykler i skole?",
+   "What proportion of the pupils cycle to school?"],
+  ["en stigning", ["increase","decrease","comparison","average"],
+   "“En stigning” is an increase or rise. Use “en stigning på” before the size of the change.",
+   "Vi har set en stigning på ti procent i antallet af besøgende.",
+   "We’ve seen a ten per cent increase in visitor numbers."],
+  ["et låg", ["lid","bowl","shelf","spoon"],
+   "“Et låg” is a lid that covers a container, such as a jar, a pot or a lunch box.",
+   "Har du et låg, der passer til gryden?",
+   "Do you have a lid that fits the pot?"],
+  ["omtrent", ["approximately","exactly","at most","at least"],
+   "“Omtrent” means approximately. The real number may be a little higher or lower.",
+   "Det tager omtrent en halv time at cykle til skolen.",
+   "It takes about half an hour to cycle to school."],
+  ["gradvist", ["gradually","suddenly","immediately","rarely"],
+   "“Gradvist” means gradually. The change happens in small steps over time.",
+   "Jeg forstår gradvist mere af det, mine kolleger siger.",
+   "I’m gradually understanding more of what my colleagues say."],
+  ["en årsag", ["cause","consequence","opinion","example"],
+   "“En årsag” is a cause or reason. It answers the question “Why did this happen?”",
+   "En mulig årsag til faldet er de højere priser.",
+   "One possible reason for the decline is the higher prices."],
+  ["en undersøgelse", ["investigation","decision","agreement","opinion"],
+   "“En undersøgelse” is a study, survey or investigation. It involves finding out more by gathering information.",
+   "Vi lavede en undersøgelse af elevernes søvnvaner.",
+   "We carried out a study of the pupils’ sleep habits."],
+  ["at påvirke", ["to influence","to compare","to describe","to predict"],
+   "“At påvirke” means to influence or affect. It describes how one thing can change another.",
+   "Støj kan påvirke vores evne til at koncentrere os.",
+   "Noise can affect our ability to concentrate."],
+  ["en vane", ["habit","wish","choice","exception"],
+   "“En vane” is a habit, something you do repeatedly, often without thinking about it.",
+   "Det er blevet en vane for mig at læse dansk i toget.",
+   "Reading Danish on the train has become a habit for me."],
+  ["et fællesskab", ["community","privacy","competition","neighbourhood"],
+   "“Et fællesskab” is a community or sense of belonging based on something people share.",
+   "I løbeklubben er jeg blevet en del af et fællesskab.",
+   "I’ve become part of a community at the running club."],
+  ["at savne", ["to miss","to worry","to enjoy","to forget"],
+   "“At savne” means to miss someone or something you wish you had with you.",
+   "Man kan godt savne sin familie, selv om man er glad for at bo i Danmark.",
+   "You can miss your family even if you’re happy living in Denmark."],
+  ["at undgå", ["to avoid","to discover","to accept","to repeat"],
+   "“At undgå” means to avoid. You can avoid a thing or use “undgå at” before an action.",
+   "Vi tog et tidligere tog for at undgå myldretiden.",
+   "We took an earlier train to avoid rush hour."],
+  ["at genbruge", ["to reuse","to discard","to purchase","to borrow"],
+   "“At genbruge” means to reuse an item. The prefix “gen-” often means again.",
+   "Vi kan genbruge de gamle syltetøjsglas til krydderier.",
+   "We can reuse the old jam jars for spices."],
+  ["holdbar", ["durable","disposable","portable","affordable"],
+   "“Holdbar” means durable or long-lasting. It describes how well something lasts over time.",
+   "Jeg vil hellere købe en holdbar taske end en ny hvert år.",
+   "I’d rather buy a durable bag than a new one every year."],
+  ["en skraldespand", ["rubbish bin","dishwasher","laundry basket","vacuum cleaner"],
+   "“En skraldespand” is a rubbish bin. “Skrald” is an everyday word for rubbish or trash.",
+   "Der står en skraldespand ved busstoppestedet.",
+   "There’s a rubbish bin by the bus stop."]
+]
+
 // Bilingual scenario banks for the seven sentence topics. Keep row order stable:
 // each scene adds two or four permanent activity IDs after the earlier published items.
 // A vertical bar separates the fixed lead and the movable phrase tiles.
@@ -5709,6 +5977,7 @@ const oralTopics = [
 
 
 
+
 // Short multiple-choice items use the first option as the key. The full papers store explicit answer indices.
 const skills = {
   vocab: {label:'Vocabulary', hint:'Choose the word or phrase that best fits the Danish context.'},
@@ -5720,7 +5989,10 @@ const sets = [], bank = {}
 function add(skill,id,name,intro,rows,passage=''){
  const ids=[...rows,...(extensions[id]||[]),...(sentenceSets[id]||[])].map((row,i)=>{
   const key=id+'-'+i
-  if(skill==='build'){
+  if(id==='words'){
+   const [word,options,tip,example,translation]=row
+   bank[key]={id:key,set:id,skill,word,prompt:`Hvad betyder “${word}”?`,options,answer:options[0],tip,example,translation}
+  }else if(skill==='build'){
    const [prompt,sentence,tip,translation,scene=key,pattern=key,end="."]=row
    const [start,...pieces]=sentence.split('|')
    bank[key]={id:key,set:id,skill,prompt,start,pieces,answer:pieces.join(' '),tip,translation,scene,pattern,end}
@@ -5732,6 +6004,7 @@ function add(skill,id,name,intro,rows,passage=''){
  })
  sets.push({id,skill,name,intro,ids,passage})
 }
+add('vocab','words','Lær nye ord','Learn new words in rounds of 10. Choose the English meaning, then hear the word in a Danish sentence.',wordMeanings)
 add('vocab','small','De små dumme ord','Choose the meaning that fits the context. Check your answer to see the English translation.',[
  ['Du vil tilbyde din hjælp. Hvilket ord viser, at du har lyst? “Jeg vil ___ hjælpe dig med lektierne.”','gerne','ellers','dog','“Vil gerne” expresses willingness. You are saying that you would be happy to help.','I’d be happy to help you with your homework.'],
  ['Vi skal skynde os, ___ kommer vi for sent til timen.','ellers','gerne','bare','“Ellers” means “otherwise”. The consequence follows with the verb before the subject.','We need to hurry or we’ll be late for class.'],
@@ -6073,8 +6346,13 @@ function localDay(date=new Date()){
  return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-')
 }
 function updateResult(state,id,attempt){
- const old=state.results[id]
- state.results[id]={correct:matches(bank[id],attempt),answer:attempt,tries:(old?.tries||0)+1,hits:(old?.hits||0)+Number(matches(bank[id],attempt)),last:Date.now()}
+ const old=state.results[id],correct=matches(bank[id],attempt)
+ state.results[id]={correct,answer:attempt,tries:(old?.tries||0)+1,hits:(old?.hits||0)+Number(correct),last:Date.now()}
+ if(bank[id].word){
+  const streak=state.wordStreak??={current:0,best:0}
+  streak.current=correct?streak.current+1:0
+  streak.best=Math.max(streak.current,streak.best)
+ }
  state.days[localDay()]=(state.days[localDay()]||0)+1
 }
 function errors(results){return graded.filter(id=>results[id]&&!results[id].correct).sort((a,b)=>results[b].last-results[a].last)}
@@ -6094,6 +6372,7 @@ if(!state.name||(state.name==='Alket'&&!state.nameChosen))state.name=defaultName
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{$('#storage').hidden=false}}
 const esc=value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
 const paths={
+ sound:'<path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/>',
  practice:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
  mistakes:'<path d="M4 5v5h5M4 10a8.6 8.6 0 1 1 .8 7"/><path d="M12 8v5l3 2"/>',
  progress:'<path stroke-width="2.7" d="M5 19v-5m7 5V4m7 15v-9"/>',
@@ -6124,11 +6403,15 @@ const missed=()=>errors(state.results)
 let section='home',id='',timer=null,filter='all'
 function showHead(){
  const wrong=missed().length
+ const wordRound=section==='session'&&state.session?.mode==='words'
+ const status=wordRound
+  ?`<div class="wordScore"><div><b>${10*sum(topics.words.ids.map(k=>state.results[k]?.hits||0))}</b> points</div><div>Best streak <b>${state.wordStreak?.best||0}</b></div></div>`
+  :`<span>${icon('calendar',18)}January 2027</span>`
  $('#head').innerHTML=`<a class="brand" href="#home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MiAzOCI+PHBhdGggZmlsbD0iI2VkNDU0OSIgZD0iTTEgNkMxNS00IDI3IDEyIDQxIDNWMzFDMjcgNDAgMTQgMjQgMSAzNFoiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTIgMy4xcTEuOS4wNiA0IC41NnYyOHEtMi0uNS00LS41NloiLz48cGF0aCBkPSJNMSAxOEMxNSA4IDI3IDI0IDQxIDE1VjE5QzI3IDI4IDE0IDEyIDEgMjJaIiBmaWxsPSIjZmZmIi8+PC9zdmc+Cg==" alt="">Danskly</a>
  <nav aria-label="Study"><a href="#home" ${!['mistakes','progress'].includes(section)?'aria-current="page"':''}>${icon('practice')}Practice</a>
  <a href="#mistakes" ${section==='mistakes'?'aria-current="page"':''}>${icon('mistakes')}Mistakes${wrong?'<span class="badge">'+wrong+'</span>':''}</a>
  <a href="#progress" ${section==='progress'?'aria-current="page"':''}>${icon('progress')}Progress</a></nav>
- <div class="person"><span>${icon('calendar',18)}January 2027</span>${goBtn(esc(state.name[0].toUpperCase()),'settings','avatar','aria-label="Study settings" title="Study settings"')}</div>`
+ <div class="person">${status}${goBtn(esc(state.name[0].toUpperCase()),'settings','avatar','aria-label="Study settings" title="Study settings"')}</div>`
 }
 function card(s){
  const ids=all(s),complete=ids.filter(done).length
@@ -6190,7 +6473,7 @@ function skill(){
  ${id==='vocab'?`<div class="runs vocabRuns">
   ${goBtn(icon('play',15)+'Quick 10','blend')}
   ${goBtn('Shuffle all '+ids.length,'all-vocab','outline')}
- </div><p class="note">Quick 10 draws one question from each of the ${list.length} topics. Choose a topic below for a shuffled round that favours questions you haven’t tried.</p>`:''}
+ </div><p class="note">Quick 10 picks one question from 10 different topics. Choose a topic below for a shuffled round that favours questions you haven’t tried.</p>`:''}
  ${id==='build'?`<div class="runs vocabRuns">${goBtn(icon('play',15)+'Quick 10','blend')}</div>
  <p class="note">Mix 10 sentences from all seven topics, or choose a topic below for 200 shuffled questions. New rounds favour sentences you haven’t tried yet.</p>`:''}
  ${id==='write'?'<p class="muted note">Practise an email of at least 125 words or an opinion piece of at least 100 words with a headline. The six warm-ups at the end use shorter formats. Timers are adjustable.</p>':''}
@@ -6209,7 +6492,16 @@ function progress(){
  ${Object.keys(state.written).length?'<section class="sectiontitle"><h2>Reviewed writing</h2><div class="panel rows">'+Object.keys(state.written).map(k=>`<a class="row" href="#saved/${k}">${pill('write')}<strong class="grow">${bank[k].title}</strong>${state.written[k].date}${icon('right',16)}</a>`).join('')+'</div></section>':''}`
 }
 function fullAnswer(q,a=q.answer){return q.skill==='build'?q.start+' '+a+q.end:q.prompt.includes("___")?q.prompt.replace("___",a):a}
-function explanation(q){
+function explanation(q,audio=false){
+ if(q.word){
+  const focus=esc(q.word.replace(/^(at|en|et) /,''))
+  const example=esc(q.example).replace(focus,`<b>${focus}</b>`)
+  return `<div class="wordExplanation">
+   <p>${esc(q.tip)}</p><span class="exampleLabel">In a sentence</span>
+   <div class="wordSentence"><span lang="da">${example}</span> ${audio?listenButton('example'):''}</div>
+   <div class="wordEnglish"><span class="srOnly">English translation</span>${esc(q.translation)}</div>
+  </div>`
+ }
  const tip=`<p>${q.tip}</p>`
  if(!q.translation)return tip
  return tip+`<div class="translation" lang="en"><span>English translation</span>${esc(q.translation)}</div>`
@@ -6223,7 +6515,7 @@ function mistakes(){
   ${q.skill==='build'?'<p lang="da">'+q.start+' …</p>':''}
   <details><summary>See answer and explanation</summary>
   ${(q.passage||topics[q.set].passage)?'<p lang="da" class="passage">'+(q.passage||topics[q.set].passage)+'</p>':''}
-  <p>Your answer &nbsp; <span class="bad" lang="da">${esc(fullAnswer(q,state.results[k].answer))}</span></p><p>Correct answer &nbsp; <b lang="da" class="good">${fullAnswer(q)}</b></p>${explanation(q)}</details>
+  <p>Your answer &nbsp; <span class="bad" lang="${q.word?'en':'da'}">${esc(fullAnswer(q,state.results[k].answer))}</span></p><p>Correct answer &nbsp; <b lang="${q.word?'en':'da'}" class="good">${fullAnswer(q)}</b></p>${explanation(q)}</details>
   ${goBtn('Try again','retry/'+k,'outline')}</article>`
  }).join('')}</div>`:`<div class="empty panel">${art('read')}<h2>No mistakes to review</h2>${goBtn(icon('play',16)+'Start mixed practice','mix')}</div>`}</div>`
 }
@@ -6262,6 +6554,7 @@ function start(ids,title,mode,origin,shufflePaper=false){
  }else if(ids.length>1){
   ids=newDeck(ids,mode,prev?.ids[prev.index],prev?.ids[0])
  }
+ if(mode==='words')ids=ids.slice(0,10)
  state.session={ids,title,mode,origin,shufflePaper,index:0,correct:0,wrong:[],finished:false}
  prepare()
  navigate('session')
@@ -6298,10 +6591,81 @@ function readingPanel(q,t,s,passage){
   ${compact?`<div class="snippet"><p class="passage">${focus}</p><details><summary lang="en">Read the full text</summary><p class="passage">${highlighted}</p></details></div>`:''}
   <p class="passage ${compact?'whole':''}">${highlighted}</p></article>`
 }
+let danishSpeech=null
+function stopDanish(){
+ if(!danishSpeech)return
+ danishSpeech=null
+ window.speechSynthesis.cancel()
+}
+function speakDanish(text){
+ const note=$('#speechStatus')
+ const unavailable=()=>{note.textContent='Danish audio is unavailable. Try a browser or device with a Danish voice.'}
+ const synth=window.speechSynthesis
+ if(!synth||!window.SpeechSynthesisUtterance)return unavailable()
+ stopDanish()
+ note.textContent=''
+ const voices=synth.getVoices()
+ const voice=voices.find(v=>/^da(?:[-_]|$)/i.test(v.lang))
+ if(voices.length&&!voice)return unavailable()
+ const utterance=new window.SpeechSynthesisUtterance(text)
+ utterance.lang='da-DK'
+ utterance.rate=0.9
+ if(voice)utterance.voice=voice
+ danishSpeech=utterance
+ utterance.onend=()=>{if(danishSpeech===utterance)danishSpeech=null}
+ utterance.onerror=()=>{
+  if(danishSpeech!==utterance)return
+  danishSpeech=null
+  unavailable()
+ }
+ try{synth.speak(utterance)}catch{danishSpeech=null;unavailable()}
+}
+function listenButton(part){
+ const label=part==='word'?'Listen to the Danish word':'Listen to the Danish sentence'
+ return goBtn(icon('sound',part==='word'?23:17),'listen/'+part,'listen','aria-label="'+label+'" title="'+label+'"')
+}
+function wordQuestion(s,q){
+ window.speechSynthesis?.getVoices()
+ const picked=s.order[s.pick[0]],correct=picked===q.answer
+ const heading=s.mode==='words'||s.mode==='single'?'Learn new words':esc(s.title)
+ const progress=s.ids.length>20?bar(s.index+1,s.ids.length)
+  :'<div class="wordSteps" aria-hidden="true">'+s.ids.map((k,i)=>{
+   if(i>s.index)return '<i></i>'
+   return '<i class="'+(i===s.index&&!s.checked?'current':s.wrong.includes(k)?'miss':'hit')+'"></i>'
+  }).join('')+'</div>'
+ const answers=s.order.map((option,i)=>{
+  const mark=!s.checked?'':option===q.answer?'hit':picked===option?'miss':''
+  const flag=mark?icon(mark==='hit'?'check':'cross',18):''
+  return goBtn('<span>'+esc(option)+'</span>'+flag+'<kbd>'+(i+1)+'</kbd>','pick/'+i,'wordChoice '+mark,
+   'aria-keyshortcuts="'+(i+1)+'"'+(s.checked?' disabled':''))
+ }).join('')
+ const result=correct?'Correct!':'Not quite. The answer is “'+esc(q.answer)+'”.'
+ const feedback=s.checked?`<div class="wordFeedback ${correct?'hit':'miss'}">
+  <div role="status"><strong>${result}</strong>${explanation(q,true)}</div>
+  ${goBtn(s.index===s.ids.length-1?'See results':'Next','next')}
+ </div>`:''
+ main.innerHTML=`<div class="wordQuiz">
+  <div class="wordTop">
+   <a class="wordBack" href="#${s.origin}" aria-label="Leave session">${icon('back',20)}</a>
+   <div><h2>${heading}</h2><p><span lang="da">Lær nye ord</span> · Modul 4</p></div>
+   <b>${s.index+1} / ${s.ids.length}</b>
+  </div>
+  ${progress}
+  <section class="panel wordCard">
+   <p class="note">What does this word mean?</p>
+   <div class="wordTerm"><h1 lang="da">${esc(q.word)}</h1>${listenButton('word')}</div>
+   <p id="speechStatus" role="status"></p>
+   <div class="wordChoices">${answers}</div>
+   ${feedback}
+  </section>
+ </div>`
+}
+
 function quiz(){
  const s=state.session,q=bank[s.ids[s.index]],t=topics[q.set],building=!!q.pieces
  const passage=q.passage||t.passage, reading=!!passage
  if(s.finished)return summary()
+ if(q.word)return wordQuestion(s,q)
  const selected=()=>q.typed?s.entry.trim():s.pick.map(i=>s.order[i]).join(' ')
  let correct=s.checked&&matches(q,selected()),lock=s.checked?'disabled':''
  const complete=completeAnswer(q,s)
@@ -6326,6 +6690,8 @@ function quiz(){
 }
 function summary(){
  const s=state.session
+ const another=s.mode==='words'?goBtn('Next 10','again'):s.wrong.length?'':goBtn('Practise again','again')
+ const retry=s.wrong.length?goBtn('Retry mistakes ('+s.wrong.length+')','redo',another?'outline':'primary'):''
  main.innerHTML=`<div class="narrow"><div class="panel empty sessionend">${art(s.wrong.length?'vocab':'read')}<p class="eyebrow">${s.title}</p>
  <h1>${s.correct} / ${s.ids.length} correct</h1>
  ${s.mode.startsWith('paper-')?`<div class="breakdown">${[1,2,3,4].map(part=>{
@@ -6333,12 +6699,16 @@ function summary(){
   return `<div>Opgave ${part}<strong>${ids.filter(k=>!s.wrong.includes(k)).length} / ${ids.length}</strong></div>`
  }).join('')}</div>`:''}
  <p>${s.wrong.length?'Your missed questions are ready to review.':'Flot klaret! You answered every question correctly.'}</p>
- <div class="centered">${s.wrong.length?goBtn('Retry mistakes ('+s.wrong.length+')','redo'):goBtn('Practise again','again')}<a class="outline" href="#${s.origin}">Done</a></div></div></div>`
+ <div class="centered">${another}${retry}<a class="outline" href="#${s.origin}">Done</a></div></div></div>`
 }
 function quizAction(action,arg){
  const s=state.session
  if(!s)return
  const q=bank[s.ids[s.index]],i=Number(arg)
+ if(action==='listen'&&q.word&&!s.finished){
+  if(arg==='word'||(arg==='example'&&s.checked))speakDanish(q[arg])
+  return
+ }
  if(action==='again'){
   let ids=topics[s.mode]?.ids??s.ids
   if(s.mode==='mix')ids=mixed(state.results)
@@ -6349,11 +6719,18 @@ function quizAction(action,arg){
  if(action==='redo')return start(s.wrong,'Review mistakes','review',s.origin)
  if(s.finished)return
  if(action==='next'&&s.checked){
+  stopDanish()
   if(s.index===s.ids.length-1){s.finished=true;save();summary()}
   else {s.index++;prepare();quiz()}
   window.scrollTo(0,0);main.focus({preventScroll:true});return
  }
  if(s.checked)return
+ if(q.word&&action==='pick'){
+  if(!Number.isInteger(i)||i<0||i>=s.order.length)return
+  stopDanish()
+  s.pick=[i]
+  action='check'
+ }
  if(action==='pick'&&!s.pick.includes(i))s.pick=q.pieces?[...s.pick,i]:[i]
  if(action==='undo')s.pick.splice(i,1)
  if(action==='clear')s.pick=[]
@@ -6375,7 +6752,7 @@ function quizAction(action,arg){
  if(readingOpen&&$('.snippet details'))$('.snippet details').open=true
  if(s.checked){
   $('[data-action="next"]').focus({preventScroll:true})
-  $('.actions').scrollIntoView({block:'nearest'})
+  $(q.word?'.wordFeedback':'.actions').scrollIntoView({block:'nearest'})
  }else if(action==='pick'){
   const el=q.pieces?$('.pool .chunk:not(:disabled)'):$('[aria-pressed=true]')
   ;(el||$('[data-action="check"]')).focus({preventScroll:true})
@@ -6633,6 +7010,7 @@ function speakTick(){
 }
 
 function route(){
+ stopDanish()
  clearInterval(timer);if(dlg.open)dlg.close()
  ;[section,id]=location.hash.slice(1).split('/')
  if(!section||section==='main')section='home'
