@@ -105,7 +105,7 @@ function skill(){
  ${id==='vocab'?`<div class="runs vocabRuns">
   ${goBtn(icon('play',15)+'Quick 10','blend')}
   ${goBtn('Shuffle all '+ids.length,'all-vocab','outline')}
- </div><p class="note">Both rounds draw from all ${list.length} topics. Choose a topic below for a new shuffled round on that topic alone.</p>`:''}
+ </div><p class="note">Quick 10 draws one question from each of the ${list.length} topics. Choose a topic below for a shuffled round that favours questions you haven’t tried.</p>`:''}
  ${id==='build'?`<div class="runs vocabRuns">${goBtn(icon('play',15)+'Quick 10','blend')}</div>
  <p class="note">Mix 10 sentences from all seven topics, or choose a topic below for 200 shuffled questions. New rounds favour sentences you haven’t tried yet.</p>`:''}
  ${id==='write'?'<p class="muted note">Practise an email of at least 125 words or an opinion piece of at least 100 words with a headline. The six warm-ups at the end use shorter formats. Timers are adjustable.</p>':''}

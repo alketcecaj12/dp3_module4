@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong>Danskuddannelse 3 · Modul 4</strong><br>
-  1,692 activities in Danish with English explanations, plus 12 speaking topics.
+  1,982 activities in Danish with English explanations, plus 12 speaking topics.
 </p>
 
 <h3 align="center">
@@ -39,16 +39,16 @@ For a quick warm-up, open [Danskly](https://alketcecaj12.github.io/dp3_module4/)
 
 | Skill | Activities | What you'll do |
 | --- | ---: | --- |
-| [Vocabulary](https://alketcecaj12.github.io/dp3_module4/#skill/vocab) | 200 | Practise small words such as *jo* and *dog*, common expressions, pronouns and connectors in conversations about food, work, school and reuse. |
+| [Vocabulary](https://alketcecaj12.github.io/dp3_module4/#skill/vocab) | 490 | Practise small words such as *jo* and *dog*, common expressions, pronouns and connectors in conversations about food, work, school and reuse. |
 | [Sentence building](https://alketcecaj12.github.io/dp3_module4/#skill/build) | 1,400 | Arrange chunks to form indirect questions and subordinate clauses. Practise tense, adjective endings, comparisons, passive and reflexive verbs. |
 | [Reading](https://alketcecaj12.github.io/dp3_module4/#skill/read) | 74 | Start with four short readings or try either of the two 29-question practice sets. |
 | [Timed writing](https://alketcecaj12.github.io/dp3_module4/#skill/write) | 18 | Write emails, complaints, debate posts, reviews and comments. Compare each draft with a sample answer. |
 
-Choose [De små dumme ord](https://alketcecaj12.github.io/dp3_module4/#topic/small) for **40** questions on Danish small words. From [Vocabulary](https://alketcecaj12.github.io/dp3_module4/#skill/vocab), **Quick 10** draws one question from each topic. **Shuffle all 200** gives you the whole bank, once each, in random order.
+Choose [De små dumme ord](https://alketcecaj12.github.io/dp3_module4/#topic/small) for **40** questions on Danish small words. The other nine topics have **50 questions each**. Fresh rounds favour questions you haven’t tried, then mistakes, then solved questions. From [Vocabulary](https://alketcecaj12.github.io/dp3_module4/#skill/vocab), **Quick 10** draws one question from each topic. **Shuffle all 490** gives you the whole bank, once each, in random order.
 
 [Sentence building](https://alketcecaj12.github.io/dp3_module4/#skill/build) has **200 questions in each of seven topics**. Try **Quick 10** to mix all seven. In a single topic, new rounds favour unseen sentences, then mistakes, then solved questions. The shuffle spaces out related examples so you can switch between different constructions.
 
-**English translations** appear after **Check answer** for all 1,400 sentence exercises and 104 vocabulary questions on small words, collocations, education and trends. You can also find them in **Mistakes**.
+**English translations** appear after **Check answer** for all 1,400 sentence exercises and 490 vocabulary questions. You can also find them in **Mistakes**.
 
 Opening a topic starts a new shuffled round. Every question gets a turn as the opener before any opener repeats. Choose **Resume** to keep your current question and order. Starting a new round replaces the active quiz but keeps your results and writing drafts.
 

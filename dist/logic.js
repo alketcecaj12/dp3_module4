@@ -34,6 +34,11 @@ function spaceSentences(deck,results){
 export function freshRound(ids,history=[],current,results={}){
  const deck=shuffle(ids)
  if(deck.length<2)return {deck,history:deck.slice()}
+ // Stable sorting preserves the shuffle inside each group. Keep fresh
+ // vocabulary ahead of mistakes and previously solved questions.
+ if(deck.every(id=>bank[id]?.skill==='vocab')){
+  deck.sort((a,b)=>priority(a,results)-priority(b,results))
+ }
  const used=new Set(history)
  const unused=deck.filter(id=>!used.has(id))
  const candidates=unused.length?unused:deck.filter(id=>id!==history.at(-1))
@@ -46,8 +51,8 @@ export function freshRound(ids,history=[],current,results={}){
    ||Number(recent.has(bank[a].scene))-Number(recent.has(bank[b].scene)))
  }
  const first=candidates.find(id=>id!==current)??candidates[0]
- const at=deck.indexOf(first)
- ;[deck[at],deck[0]]=[deck[0],deck[at]]
+ deck.splice(deck.indexOf(first),1)
+ deck.unshift(first)
  if(sentences)spaceSentences(deck,results)
  return {deck,history:[...(unused.length?history:[]),first]}
 }

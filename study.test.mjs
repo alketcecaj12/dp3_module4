@@ -4,8 +4,8 @@ import {oralTopics} from './dist/oral.js'
 import {bank,topics,graded,sets,tasks,models,readingRuns} from './dist/course.js'
 import {freshRound,mixed,scrambled,countWords,writingChecks,errors,updateResult,localDay,matches,sample} from './dist/logic.js'
 test('Every exercise is reachable and every answer key is valid',()=>{
- assert.equal(graded.length,1674)
- assert.deepEqual(['vocab','build','read','write'].map(s=>Object.values(bank).filter(q=>q.skill===s).length),[200,1400,74,18])
+ assert.equal(graded.length,1964)
+ assert.deepEqual(['vocab','build','read','write'].map(s=>Object.values(bank).filter(q=>q.skill===s).length),[490,1400,74,18])
  assert.deepEqual(sets.flatMap(t=>t.ids),Object.keys(bank))
  for(const id of graded){
   const q=bank[id]
@@ -145,7 +145,7 @@ function offline(initial={}){
 }
 test('Pages build can finish both reading runs and restore typed gaps mid-session',()=>{
  const {boot,go,click,input,content,state}=offline()
- assert.match(content(),/0 \/ 200 correct/)
+ assert.match(content(),/0 \/ 490 correct/)
  for(const [i,run] of readingRuns.entries()){
   go('skill/read')
   click('paper/'+i)
@@ -204,13 +204,52 @@ test('A speaking round uses two timers, five questions and one completion',()=>{
  assert.equal(state().days[localDay()],1)
  assert.equal(state().round,null)
 })
-test('The 200 distinct vocabulary questions include 40 small-word prompts',()=>{
+const expandedVocabulary=['pairs','school','trends','food','repair','work','reference','linkers','culture']
+test('Nine vocabulary topics have 50 questions each and the small words topic keeps its 40',()=>{
  const vocab=sets.filter(t=>t.skill==='vocab')
- assert.equal(vocab.length,10)
+ assert.deepEqual(vocab.map(t=>t.id),['small',...expandedVocabulary])
  assert.equal(topics.small.ids.length,40)
+ for(const id of expandedVocabulary)assert.equal(topics[id].ids.length,50,id)
  const prompts=vocab.flatMap(t=>t.ids.map(id=>bank[id].prompt.trim().toLowerCase()))
- assert.equal(prompts.length,200)
- assert.equal(new Set(prompts).size,200)
+ assert.equal(prompts.length,490)
+ assert.equal(new Set(prompts).size,490)
+})
+test('Saved scores carry over to 50 and fresh rounds favour unanswered vocabulary',()=>{
+ const completed=[...topics.pairs.ids.slice(0,13),'food-0']
+ const results=Object.fromEntries(completed.map(k=>[k,{correct:true,tries:1,hits:1,last:1}]))
+ results['pairs-22']={correct:false,tries:1,hits:0,last:2}
+ const {go,boot,click,state,content}=offline({results})
+ go('skill/vocab')
+ assert.match(content(),/14 \/ 490 correct/)
+ assert.match(content(),/13 \/ 50/)
+ assert.match(content(),/1 \/ 50/)
+ for(const id of expandedVocabulary){
+  go('topic/'+id)
+  const {ids}=state().session
+  assert.deepEqual(new Set(ids),new Set(topics[id].ids))
+  assert.equal(ids.length,50)
+  const unseen=ids.filter(k=>!results[k]).length
+  assert.ok(ids.slice(0,unseen).every(k=>!results[k]))
+  if(id==='pairs')assert.equal(ids[unseen],'pairs-22')
+  click('pick/1')
+  const saved=state().session
+  go('skill/vocab')
+  boot()
+  click('resume')
+  assert.deepEqual(state().session,saved)
+  assert.deepEqual(state().results,results)
+ }
+})
+test('A saved 16-question run keeps its order until the learner starts a fresh topic',()=>{
+ const ids=topics.food.ids.slice(0,16).reverse()
+ const old={ids,index:3,correct:3,wrong:[],pick:[],order:bank[ids[3]].options,
+  checked:false,title:topics.food.name,mode:'food',origin:'skill/vocab',finished:false}
+ const {go,click,state}=offline({session:old})
+ click('resume')
+ assert.deepEqual(state().session,old)
+ go('topic/food')
+ assert.equal(state().session.ids.length,50)
+ assert.notEqual(state().session.ids[0],ids[0])
 })
 test('Seven sentence topics have 200 distinct prompts and answers each',()=>{
  const groups=sets.filter(t=>t.skill==='build')
@@ -336,11 +375,11 @@ test('Quick, mixed, skill and review starters vary even when leaving immediately
 test('The whole bank plays once each, then Practise again starts with a different prompt',()=>{
  const {go,click,content,state}=offline()
  go('skill/vocab')
- assert.match(content(),/Shuffle all 200/)
+ assert.match(content(),/Shuffle all 490/)
  click('all-vocab')
  const {ids}=state().session
- assert.equal(ids.length,200)
- assert.equal(new Set(ids).size,200)
+ assert.equal(ids.length,490)
+ assert.equal(new Set(ids).size,490)
  for(const id of ids){
   const s=state().session
   assert.equal(s.ids[s.index],id)
@@ -349,10 +388,10 @@ test('The whole bank plays once each, then Practise again starts with a differen
   click('check')
   click('next')
  }
- assert.match(content(),/200 \/ 200 correct/)
+ assert.match(content(),/490 \/ 490 correct/)
  click('again')
  assert.notEqual(state().session.ids[0],ids[0])
- assert.equal(state().session.ids.length,200)
+ assert.equal(state().session.ids.length,490)
 })
 test('Shuffled full runs preserve all four reading sections and numbered answers',()=>{
  const {el,go,click,state,content}=offline()
@@ -391,11 +430,11 @@ test('Repeating a speaking topic cycles through all five first follow-ups',()=>{
  }
  assert.equal(starters.size,5)
 })
-const translatedTopics=['small','pairs','order','passive','reflexive','school','contrast','trends','questions','time','comparison']
-test('Translations cover all 1,400 sentences and 104 vocabulary questions',()=>{
+const translatedTopics=sets.filter(t=>t.skill==='vocab'||t.skill==='build').map(t=>t.id)
+test('Translations cover all 1,400 sentences and 490 vocabulary questions',()=>{
  const ids=translatedTopics.flatMap(t=>topics[t].ids)
- assert.equal(ids.length,1504)
- assert.equal(new Set(ids.map(id=>bank[id].translation)).size,1504)
+ assert.equal(ids.length,1890)
+ assert.equal(new Set(ids.map(id=>bank[id].translation)).size,1890)
  assert.deepEqual(new Set(Object.keys(bank).filter(id=>bank[id].translation)),new Set(ids))
  assert.equal(bank['small-0'].translation,'I’d be happy to help you with your homework.')
  assert.equal(bank['passive-2'].translation,'The meeting was cancelled yesterday.')
